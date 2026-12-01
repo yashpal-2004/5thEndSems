@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Learning Midsem (C1)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%232f2d28'/%3E%3Cstop offset='1' stop-color='%23171614'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M14 42 25 20l11 22 7-14 7 14' fill='none' stroke='%23f2b93f' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='42' r='3' fill='%23fbf8ef'/%3E%3Ccircle cx='25' cy='20' r='3' fill='%23fbf8ef'/%3E%3Ccircle cx='36' cy='42' r='3' fill='%23fbf8ef'/%3E%3Ccircle cx='43' cy='28' r='3' fill='%23fbf8ef'/%3E%3Ccircle cx='50' cy='42' r='3' fill='%23fbf8ef'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="dashboard-head integrated-header">
+  <div class="integrated-brand">
+    <h1>DL Midsem (C1) Dashboard</h1>
+    <p>Deep Learning · Lectures 9–14 · theory + formulas + MCQs</p>
+  </div>
+  <div class="integrated-tools">
+    <a class="home-dashboard-link" href="../index.html" aria-label="Back to main dashboard" title="Back to main dashboard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9m-9 11v-7h4v7"/></svg><span>Home</span></a>
+    <div class="scorebox" id="scorebox">MCQ: <b id="answered-count">0/48</b> · <b id="correct-count">0</b> correct</div>
+    <label class="searchbox"><span aria-hidden="true">⌕</span><input id="concept-search" type="search" placeholder="Search a concept..."></label>
+    <button id="expand-all" type="button">Expand</button>
+    <button id="collapse-all" type="button">Collapse</button>
+    <button id="back-to-notes" class="dark-button" type="button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6M9 12h11"/></svg><span>Practice Hub</span></button>
+    <button id="reset-quiz" type="button">Reset quiz</button>
+  </div>
+  <div class="integrated-progress"><div id="quiz-progress"></div></div>
+</header>
+
+<nav class="topic-nav integrated-links" aria-label="Main navigation">
+  <a class="plan-link" href="#practice-hub-section">Plan</a>
+  <a href="#unit-1">9 Regularization·BV</a>
+  <a href="#unit-2">10 Reg Methods</a>
+  <a href="#unit-3">11 Norm·Init</a>
+  <a href="#unit-4">12 CNNs</a>
+  <a href="#unit-5">13 Classic CNNs</a>
+  <a href="#unit-6">14 Deep CNNs·ResNet</a>
+</nav>
+
+<main>
+<section id="practice-hub-section" class="practice-hub">
+  <h2>Practice Hub</h2>
+  <div class="hub-tabs">
+    <button id="hub-quizzes-tab" class="hub-tab active" type="button">Quizzes (MCQs)</button>
+    <button id="hub-numericals-tab" class="hub-tab" type="button">Numericals</button>
+  </div>
+  <p class="hub-description">Every MCQ in one place, grouped by lecture. Pick a lecture, or open a set straight from the cards.</p>
+
+  <section class="dashboard-overview" id="dashboard-overview">
+    <div class="overview-heading"><div><h3>Lecture progress</h3><p>Notes completion and quiz results at a glance.</p></div></div>
+    <div id="unit-progress-grid" class="unit-progress-grid"></div>
+  </section>
+
+  <section id="study-mode-panel" class="study-mode-panel" hidden>
+    <div class="study-mode-heading">
+      <div><p class="eyebrow">STUDY MODE</p><h3 id="study-mode-title"></h3></div>
+      <button id="back-to-overview" type="button">Back to dashboard</button>
+    </div>
+    <div class="study-mode-tabs">
+      <button class="study-mode-tab active" data-study-view="notes" type="button">Notes</button>
+      <button class="study-mode-tab" data-study-view="formulas" type="button">Formula Sheet</button>
+      <button id="study-mode-quiz" class="study-mode-tab" type="button">Quiz</button>
+      <button id="mark-notes-done" class="mark-notes-done" type="button">Mark notes done</button>
+    </div>
+    <div id="study-notes-view" class="study-view"></div>
+    <div id="study-formulas-view" class="study-view" hidden></div>
+  </section>
+
+  <div class="hub-filters" id="hub-filters">
+    <button class="hub-filter active" data-topic="all" type="button">All lectures</button>
+    <button class="hub-filter" data-topic="unit-1" type="button">L9 · Regularization &amp; Bias-Variance</button>
+    <button class="hub-filter" data-topic="unit-2" type="button">L10 · Regularization Methods</button>
+    <button class="hub-filter" data-topic="unit-3" type="button">L11 · Normalization &amp; Initialization</button>
+    <button class="hub-filter" data-topic="unit-4" type="button">L12 · CNNs</button>
+    <button class="hub-filter" data-topic="unit-5" type="button">L13 · Classic CNN Architectures</button>
+    <button class="hub-filter" data-topic="unit-6" type="button">L14 · Deep CNNs &amp; ResNet</button>
+  </div>
+
+  <div id="quiz-topic-cards" class="practice-links">
+    <a href="#unit-1" data-topic-card="unit-1" data-kind="quiz"><small>8 questions</small><b>L9 · Regularization &amp; Bias-Variance</b><span>MCQ practice</span></a>
+    <a href="#unit-2" data-topic-card="unit-2" data-kind="quiz"><small>8 questions</small><b>L10 · Regularization Methods</b><span>MCQ practice</span></a>
+    <a href="#unit-3" data-topic-card="unit-3" data-kind="quiz"><small>8 questions</small><b>L11 · Normalization &amp; Initialization</b><span>MCQ practice</span></a>
+    <a href="#unit-4" data-topic-card="unit-4" data-kind="quiz"><small>8 questions</small><b>L12 · CNNs</b><span>MCQ practice</span></a>
+    <a href="#unit-5" data-topic-card="unit-5" data-kind="quiz"><small>8 questions</small><b>L13 · Classic CNN Architectures</b><span>MCQ practice</span></a>
+    <a href="#unit-6" data-topic-card="unit-6" data-kind="quiz"><small>8 questions</small><b>L14 · Deep CNNs &amp; ResNet</b><span>MCQ practice</span></a>
+  </div>
+
+  <div id="numerical-topic-cards" class="practice-links" hidden>
+    <a href="#unit-3" data-topic-card="unit-3" data-kind="numerical"><small>Includes variance calc</small><b>L11 · Normalization &amp; Initialization</b><span>He &amp; Xavier variance formulas</span></a>
+    <a href="#unit-4" data-topic-card="unit-4" data-kind="numerical"><small>Includes size &amp; RF calcs</small><b>L12 · CNNs</b><span>Output dimensions &amp; receptive field</span></a>
+  </div>
+
+  <div id="practice-quiz-player" class="practice-quiz-player" hidden>
+    <div class="quiz-player-heading"><h3></h3><button class="back-to-quiz-list" type="button">Back to quizzes</button></div>
+    <div class="quiz-mount"></div>
+  </div>
+</section>
+
+<section id="unit-1" class="lesson">
+  <p class="eyebrow">LECTURE 9 · EXAM-ORIENTED HINGLISH NOTES</p>
+  <h2>Lecture 9: Regularization &amp; Bias-Variance Analysis</h2>
+
+  <h3>1. Regularization Techniques in Neural Networks</h3>
+  <p>Regularization ek technique hai jo model ko training data par unnecessarily complex patterns learn karne se rokne mein help karti hai, taaki unseen data par bhi achha perform kare. <b>Main goal:</b> Overfitting reduce karna aur generalization improve karna.</p>
+  <div class="formula-list">
+    <article>
+      <h4>A. L1 Regularization (Lasso)</h4>
+      \[L_{\text{total}}=L_{\text{data}}+\lambda\sum_i|w_i|\]
+      <ul>
+        <li>Weights ke absolute values penalize hote hain.</li>
+        <li>Kuch weights exactly zero ho sakte hain.</li>
+        <li>Feature/weight selection mein useful.</li>
+      </ul>
+    </article>
+    <article>
+      <h4>B. L2 Regularization (Weight Decay)</h4>
+      \[L_{\text{total}}=L_{\text{data}}+\lambda\sum_i w_i^2\]
+      <ul>
+        <li>Large weights ko penalize karta hai aur weights ko generally smaller rakhta hai.</li>
+        <li>Standard L2 penalty usually weights par apply hoti hai, biases par zaroori nahi.</li>
+        <li>Here, \(\lambda\) regularization strength hai. Larger \(\lambda\) means stronger penalty, but excessively high value underfitting cause kar sakti hai.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="grid">
+    <article>
+      <h4>C. Dropout</h4>
+      <p>Training ke time randomly selected neurons ko temporarily deactivate kiya jata hai.</p>
+      <ul>
+        <li>Neurons par excessive dependency reduce hoti hai.</li>
+        <li>Overfitting reduce karne mein help karta hai.</li>
+        <li>Inverted dropout implementations mein inference ke waqt dropout usually off hota hai.</li>
+      </ul>
+    </article>
+    <article>
+      <h4>D. Early Stopping</h4>
+      <p>Validation loss monitor karo aur jab validation performance improve hona band ho ya degrade hone lage, training stop kar do.</p>
+    </article>
+    <article>
+      <h4>E. Data Augmentation</h4>
+      <p>Training examples ke modified versions create karna, jaise images ko flip, crop ya rotate karna (task ke according).</p>
+    </article>
+    <article>
+      <h4>F. Label Smoothing</h4>
+      <p>Classification mein hard targets, jaise \([1,0]\), ko slightly softened targets mein convert karna. Isse model ki excessive confidence reduce ho sakti hai.</p>
+    </article>
+  </div>
+  <p class="callout"><b>Exam distinction:</b> L1/L2 loss mein penalty add karte hain; dropout neurons temporarily deactivate karta hai; early stopping training duration control karta hai.</p>
+
+  <h3>2. Bias-Variance Analysis</h3>
+  <p>Model ki prediction errors ko samajhne ke liye bias aur variance important concepts hain.</p>
+  <div class="grid">
+    <article>
+      <h4>Bias</h4>
+      <p><b>Bias</b> = Model ki assumptions ki wajah se systematic error.</p>
+      <ul>
+        <li>High bias: Model overly simple hai.</li>
+        <li>Complex relationships capture nahi kar pata.</li>
+        <li>Usually underfitting se associated hai.</li>
+      </ul>
+    </article>
+    <article>
+      <h4>Variance</h4>
+      <p><b>Variance</b> = Training data change hone par model ki predictions kitni change hoti hain.</p>
+      <p>\(Var(X) = E(X^2) - [E(X)]^2\) (for a normal curve with \(\sigma = 1.4\), \(Var(X)=\sigma^2=(1.4)^2=1.96\)).</p>
+      <ul>
+        <li>High variance: Model training data ke small changes ke liye sensitive hai.</li>
+        <li>Training data ko excessively fit kar sakta hai (usually overfitting se associated).</li>
+      </ul>
+    </article>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>High Bias</th><th>High Variance</th></tr></thead>
+      <tbody>
+        <tr><td>Model too simple</td><td>Model too sensitive/complex</td></tr>
+        <tr><td>Underfitting</td><td>Overfitting</td></tr>
+        <tr><td>Training error often high</td><td>Training error low ho sakta hai</td></tr>
+        <tr><td>Validation error high</td><td>Validation error training error se kaafi higher ho sakta hai</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. Underfitting</h3>
+  <p><b>Definition:</b> Jab model training data ke patterns bhi properly learn nahi pata, toh underfitting hoti hai.</p>
+  <div class="grid">
+    <article><h4>Causes</h4><ul><li>Model too simple</li><li>Insufficient training</li><li>Excessively strong regularization</li><li>Poor features ya unsuitable model</li></ul></article>
+    <article><h4>Signs</h4><ul><li>Training error high</li><li>Validation/test error high</li></ul></article>
+    <article><h4>Solutions</h4><ul><li>Model capacity increase karo</li><li>Better features use karo</li><li>Training improve karo</li><li>Excessive regularization reduce karo</li></ul></article>
+  </div>
+
+  <h3>4. Overfitting</h3>
+  <p><b>Definition:</b> Jab model training data ko bahut closely fit karta hai, including noise, lekin unseen data par poor perform karta hai.</p>
+  <div class="grid">
+    <article><h4>Causes</h4><ul><li>Model unnecessarily complex</li><li>Limited training data</li><li>Training too long in some cases</li><li>Insufficient regularization</li></ul></article>
+    <article><h4>Signs</h4><ul><li>Training error very low</li><li>Validation/test error comparatively high</li><li>Train-validation performance gap large</li></ul></article>
+    <article><h4>Solutions</h4><ul><li>Dropout, L1/L2 regularization</li><li>Early stopping</li><li>Data augmentation / more representative data</li><li>Model complexity reduce karna</li></ul></article>
+  </div>
+  <p class="callout"><b>Important:</b> Overfitting ka matlab sirf high training accuracy nahi hai; key sign unseen data par poor generalization hai.</p>
+
+  <h3>5. Bias-Variance Tradeoff</h3>
+  <p>Model complexity change karne par bias aur variance ke beech balance maintain karna hota hai:</p>
+  <ul>
+    <li>Model too simple → high bias, low variance.</li>
+    <li>Model too complex → low bias, high variance.</li>
+    <li>Appropriate complexity → good generalization.</li>
+  </ul>
+  <p>Classical decomposition, squared-error regression ke suitable assumptions ke under:</p>
+  \[\mathbb{E}[(\hat f(x)-f(x))^2] = \operatorname{Bias}^2 + \operatorname{Variance} + \text{Irreducible Noise}\]
+  <p>Irreducible noise data ki inherent randomness hai, jise model completely eliminate nahi kar sakta. Goal bias ya variance ko individually zero karna nahi, balki overall test/generalization error minimize karna hai.</p>
+
+  <h3>6. Double Descent</h3>
+  <p>Classical bias-variance theory suggest karti hai ki model complexity badhne par pehle test error decrease ho sakta hai, phir overfitting ki wajah se increase. Double descent mein test error ka pattern isse aage jaakar dobara decrease kar sakta hai (schematic conceptual pattern):</p>
+  <ol>
+    <li><b>Under-parameterized region:</b> Model capacity badhne se test error generally decreases.</li>
+    <li><b>Interpolation threshold:</b> Model training data ko almost perfectly fit kar sakta hai; is region ke paas test error peak kar sakta hai.</li>
+    <li><b>Highly over-parameterized region:</b> Kuch settings mein capacity aur badhne par test error phir decrease hota hai.</li>
+  </ol>
+  <p><b>Why important?</b> More parameters ka matlab har situation mein worse generalization nahi hota. Double descent traditional bias-variance intuition ko extend karta hai.</p>
+  <p class="callout"><b>Exam trap:</b> Double descent means test error can decrease, then increase, and then decrease again as model capacity increases. Ye har model/dataset mein guaranteed nahi hota.</p>
+
+  <h3>Quick Revision — Lecture 9</h3>
+  <ul>
+    <li><b>L1:</b> Absolute weights penalty; sparsity.</li>
+    <li><b>L2:</b> Squared weights penalty; smaller weights.</li>
+    <li><b>Dropout:</b> Randomly deactivate neurons during training.</li>
+    <li><b>Early stopping:</b> Stop based on validation performance.</li>
+    <li><b>Underfitting:</b> High training error, high bias.</li>
+    <li><b>Overfitting:</b> Low training error but relatively high validation error.</li>
+    <li><b>Bias-variance tradeoff:</b> Balance model simplicity and sensitivity.</li>
+    <li><b>Double descent:</b> Test error can decrease → increase → decrease.</li>
+  </ul>
+
+  <h3>MCQ Practice — Lecture 9</h3>
+  <p>8 questions · Exam-oriented, medium and tricky.</p>
+  <form id="unit1-quiz"></form>
+  <button class="unit-submit" data-quiz="unit1-quiz" data-result="unit1-result" type="button" disabled>Submit answers</button>
+  <div id="unit1-result" aria-live="polite"></div>
+</section>
+
+<section id="unit-2" class="lesson">
+  <p class="eyebrow">LECTURE 10 · EXAM-ORIENTED HINGLISH NOTES</p>
+  <h2>Lecture 10: Regularization Methods</h2>
+
+  <h3>1. Regularization Methods</h3>
+  <p>Regularization techniques model ko training data par overfit hone se rokne aur unseen data par performance improve karne mein help karti hain. Is lecture ke 5 topics: <b>L1, L2, Dropout, Batch Normalization, Early Stopping</b>.</p>
+
+  <div class="formula-list">
+    <article>
+      <h4>2. L1 Regularization</h4>
+      <p>L1 regularization loss function mein weights ke absolute values ka penalty add karti hai.</p>
+      \[L_{\text{total}}=L_{\text{data}}+\lambda\sum_i|w_i|\]
+      <ul>
+        <li>Large weights ko penalize karta hai; kuch weights exactly zero ho sakte hain.</li>
+        <li>Sparse model aur feature selection mein useful.</li>
+        <li>Excessively high \(\lambda\) underfitting cause kar sakta hai.</li>
+      </ul>
+      <p><b>Remember:</b> L1 → Absolute values → Sparsity.</p>
+    </article>
+    <article>
+      <h4>3. L2 Regularization</h4>
+      <p>L2 regularization loss mein squared weights ka penalty add karti hai.</p>
+      \[L_{\text{total}}=L_{\text{data}}+\lambda\sum_iw_i^2\]
+      <ul>
+        <li>Large weights ko strongly penalize karta hai.</li>
+        <li>Weights generally small rakhta hai, but usually exactly zero nahi banata.</li>
+        <li>Overfitting reduce karne mein help karta hai.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h4>L1 vs L2 — Important MCQ</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>L1</th><th>L2</th></tr></thead>
+      <tbody>
+        <tr><td>\(\sum |w_i|\)</td><td>\(\sum w_i^2\)</td></tr>
+        <tr><td>Sparse weights</td><td>Small weights</td></tr>
+        <tr><td>Some weights exactly zero ho sakte hain</td><td>Weights generally shrink hote hain</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4. Dropout</h3>
+  <p>Dropout training ke time randomly selected neurons/activations ko temporarily deactivate karta hai. Agar dropout rate \(p=0.3\), toh approximately 30% eligible activations training ke ek pass mein drop hoti hain.</p>
+  <ul>
+    <li>Neurons ki co-adaptation reduce hoti hai aur overfitting reduce kar sakta hai.</li>
+    <li>Training ke time active; inference ke time normally off.</li>
+    <li>Inverted dropout mein scaling training time handle hoti hai.</li>
+  </ul>
+  <p class="callout"><b>Exam trap:</b> Dropout neurons ko permanently delete nahi karta.</p>
+
+  <h3>5. Batch Normalization</h3>
+  <p>Batch Normalization (BN) mini-batch ke activations ko normalize karta hai, phir learnable scale \(\gamma\) aur shift \(\beta\) apply karta hai.</p>
+  <div class="formula-list">
+    <article>
+      <h4>Normalization &amp; Affine Transform</h4>
+      \[\hat{x}=\frac{x-\mu_B}{\sqrt{\sigma_B^2+\epsilon}}\]
+      \[y=\gamma\hat{x}+\beta\]
+      <ul>
+        <li>\(\mu_B\): Mini-batch mean; \(\sigma_B^2\): Mini-batch variance</li>
+        <li>\(\epsilon\): Numerical stability ke liye small constant</li>
+        <li>\(\gamma,\beta\): Learnable parameters</li>
+      </ul>
+    </article>
+    <article>
+      <h4>Benefits &amp; Training vs Inference</h4>
+      <ul>
+        <li>Training ko more stable bana sakta hai aur often higher learning rates use karne mein help karta hai.</li>
+        <li>Optimization ko easier bana sakta hai. Some regularization effect ho sakta hai due to batch statistics, but BN is primarily a normalization technique.</li>
+        <li><b>Training:</b> Current mini-batch statistics generally use hote hain.</li>
+        <li><b>Inference:</b> Usually stored running mean/variance use hote hain.</li>
+      </ul>
+    </article>
+  </div>
+  <p class="callout"><b>Important distinction:</b> BN aur Dropout same nahi hain. BN activations normalize karta hai; Dropout randomly activations deactivate karta hai.</p>
+
+  <h3>6. Early Stopping</h3>
+  <p>Early stopping mein training ke saath validation performance monitor karte hain. Jab validation loss improve hona band ho jaaye ya consistently increase ho, training stop kar sakte hain. Best validation checkpoint ke weights restore karna common practice hai.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Epoch</th><th>Training loss</th><th>Validation loss</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>0.80</td><td>0.85</td></tr>
+        <tr><td>2</td><td>0.55</td><td>0.60</td></tr>
+        <tr><td>3</td><td>0.35</td><td>0.42</td></tr>
+        <tr><td>4</td><td>0.20</td><td>0.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Epoch 4 par training loss improve hui, but validation loss increase hui. Best checkpoint <b>Epoch 3</b> ka hai.</p>
+  <p class="callout"><b>Exam point:</b> Training loss alone ke basis par early stopping decide nahi karni chahiye; validation performance important hai.</p>
+
+  <h3>7. Comparison Table</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>Mechanism</th><th>Main purpose</th></tr></thead>
+      <tbody>
+        <tr><td>L1</td><td>Absolute weight penalty</td><td>Sparsity</td></tr>
+        <tr><td>L2</td><td>Squared weight penalty</td><td>Weight shrinkage</td></tr>
+        <tr><td>Dropout</td><td>Randomly deactivate activations</td><td>Reduce overfitting</td></tr>
+        <tr><td>Batch Normalization</td><td>Normalize activations</td><td>Stable/easier optimization</td></tr>
+        <tr><td>Early Stopping</td><td>Stop based on validation performance</td><td>Limit overtraining</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Quick Revision — Lecture 10</h3>
+  <ul>
+    <li><b>L1:</b> Absolute penalty; sparsity.</li>
+    <li><b>L2:</b> Squared penalty; small weights.</li>
+    <li><b>Dropout:</b> Random activation deactivation during training.</li>
+    <li><b>Batch Normalization:</b> Normalize using batch statistics during training; running statistics during inference.</li>
+    <li><b>Early Stopping:</b> Stop when validation performance stops improving.</li>
+  </ul>
+
+  <h3>MCQ Practice — Lecture 10</h3>
+  <p>8 questions · Exam-oriented, medium and tricky.</p>
+  <form id="unit2-quiz"></form>
+  <button class="unit-submit" data-quiz="unit2-quiz" data-result="unit2-result" type="button" disabled>Submit answers</button>
+  <div id="unit2-result" aria-live="polite"></div>
+</section>
+
+<section id="unit-3" class="lesson">
+  <p class="eyebrow">LECTURE 11 · EXAM-ORIENTED HINGLISH NOTES</p>
+  <h2>Lecture 11: Normalization &amp; Initialization</h2>
+
+  <h3>1. Weight Initialization kya hai?</h3>
+  <p>Neural network training start karne se pehle weights ko initial values dena weight initialization kehlata hai. Correct initialization important hai because:</p>
+  <ul>
+    <li>Training stable aur faster ho sakti hai.</li>
+    <li>Gradients vanish ya explode hone ka risk reduce ho sakta hai.</li>
+    <li>Neurons ko different features learn karne mein help milti hai.</li>
+  </ul>
+
+  <div class="grid">
+    <article>
+      <h4>2. Zero Initialization</h4>
+      \[W=0\]
+      <p><b>Problem — Symmetry:</b> Agar same layer ke saare neurons ke weights identical zero hon, toh unhe same gradients mil sakte hain. Woh identical updates lete hain aur different features learn nahi kar paate.</p>
+      <ul>
+        <li>Hidden-layer weights ko all-zero initialize karna generally avoid karte hain.</li>
+        <li>Biases ko zero initialize karna often acceptable hota hai.</li>
+      </ul>
+      <p><b>Exam trap:</b> Zero initialization ka major issue symmetry breaking hai, not simply that weights are zero.</p>
+    </article>
+    <article>
+      <h4>3. Constant Initialization</h4>
+      \[W_{ij}=c\]
+      <p>Isme saare weights ko same constant value, jaise \(0.5\), assign karte hain. Same layer ke neurons identical initial weights se start karte hain, so symmetry break nahi hoti aur neurons similar learning kar sakte hain. Randomized, properly scaled initialization preferred hai.</p>
+    </article>
+  </div>
+
+  <h3>4. Random Initialization</h3>
+  <p>Weights ko random values se initialize kiya jaata hai, often a suitable distribution se: \(W_{ij}\sim U(-a,a)\), jahan \(U\) uniform distribution hai.</p>
+  <ul>
+    <li><b>Advantages:</b> Neurons ki symmetry break hoti hai; different neurons different features learn kar sakte hain.</li>
+    <li><b>Limitation:</b> Random initialization mein scale important hai. Values bahut large hui toh exploding activations/gradients, aur bahut small hui toh vanishing signals ho sakte hain. Isi problem ko address karne ke liye Xavier aur He initialization use hote hain.</li>
+  </ul>
+
+  <div class="formula-list">
+    <article>
+      <h4>5. Xavier Initialization (Glorot)</h4>
+      <p>Weights ka scale \(\text{fan-in}\) (layer mein input connections) aur \(\text{fan-out}\) (layer se output connections) ke basis par choose karta hai.</p>
+      <p><b>Uniform Xavier:</b></p>
+      \[W\sim U\left(-\sqrt{\frac{6}{fan_{in}+fan_{out}}},\sqrt{\frac{6}{fan_{in}+fan_{out}}}\right)\]
+      <p><b>Normal Xavier:</b></p>
+      \[\operatorname{Var}(W)=\frac{2}{fan_{in}+fan_{out}}\]
+      <p><b>Purpose:</b> Forward activations aur backward gradients ke scale ko layers ke across reasonably stable rakhna. <b>Best suited:</b> Sigmoid aur tanh activations.</p>
+    </article>
+    <article>
+      <h4>6. He Initialization (Kaiming)</h4>
+      <p>He initialization specially ReLU-family activations ke liye designed hai.</p>
+      \[\operatorname{Var}(W)=\frac{2}{fan_{in}}\]
+      <p>Equivalent standard deviation:</p>
+      \[\sigma=\sqrt{\frac{2}{fan_{in}}}\]
+      <p><b>Purpose:</b> ReLU negative inputs ko zero kar deta hai, so He initialization weight variance ko accordingly adjust karta hai. <b>Best suited:</b> ReLU aur Leaky ReLU.</p>
+    </article>
+  </div>
+
+  <h3>7. Xavier vs He vs Zero</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Xavier</th><th>He</th><th>Zero</th></tr></thead>
+      <tbody>
+        <tr><td>Main basis</td><td>\(fan_{in}+fan_{out}\)</td><td>\(fan_{in}\)</td><td>No scaling</td></tr>
+        <tr><td>Typical variance</td><td>\(\frac{2}{fan_{in}+fan_{out}}\)</td><td>\(\frac{2}{fan_{in}}\)</td><td>0</td></tr>
+        <tr><td>Common use</td><td>Tanh/sigmoid</td><td>ReLU family</td><td>Hidden weights ke liye avoid</td></tr>
+        <tr><td>Main concern</td><td>Activation-dependent suitability</td><td>Activation-dependent suitability</td><td>Symmetry problem</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="callout"><b>Memory trick:</b> Xavier: \(fan_{in}+fan_{out}\); He: \(2 / fan_{in}\); Zero/constant: hidden neurons ki symmetry break nahi karte.</p>
+
+  <h3>8. Normalization — Quick Revision</h3>
+  <p>Normalization activations ya input features ko controlled scale par laane ki technique hai. Batch Normalization ka formula:</p>
+  \[\hat{x}=\frac{x-\mu_B}{\sqrt{\sigma_B^2+\epsilon}}, \quad y=\gamma\hat{x}+\beta\]
+  <ul>
+    <li>\(\mu_B\): Batch mean; \(\sigma_B^2\): Batch variance; \(\gamma\): Learnable scale; \(\beta\): Learnable shift.</li>
+    <li><b>Initialization vs Normalization:</b> Initialization training ke start mein weights ko values deta hai; Normalization inputs/activations ke scale ko normalize karta hai during training or inference.</li>
+  </ul>
+
+  <h3>Quick Revision — Lecture 11</h3>
+  <ul>
+    <li><b>Zero initialization:</b> Hidden weights ke liye symmetry issue.</li>
+    <li><b>Constant initialization:</b> Same weights → neurons similar learning.</li>
+    <li><b>Random initialization:</b> Symmetry break karta hai.</li>
+    <li><b>Xavier:</b> Variance \(2/(fan_{in}+fan_{out})\).</li>
+    <li><b>He:</b> Variance \(2/fan_{in}\).</li>
+    <li><b>Normalization:</b> Activations/features ka scale control karti hai.</li>
+  </ul>
+
+  <h3>MCQ Practice — Lecture 11</h3>
+  <p>8 questions · Exam-oriented, medium and tricky.</p>
+  <form id="unit3-quiz"></form>
+  <button class="unit-submit" data-quiz="unit3-quiz" data-result="unit3-result" type="button" disabled>Submit answers</button>
+  <div id="unit3-result" aria-live="polite"></div>
+</section>
+
+<section id="unit-4" class="lesson">
+  <p class="eyebrow">LECTURE 12 · EXAM-ORIENTED HINGLISH NOTES</p>
+  <h2>Lecture 12: Convolutional Neural Networks (CNNs)</h2>
+
+  <h3>1. CNN Fundamentals</h3>
+  <p>Convolutional Neural Network (CNN) ek deep learning architecture hai jo especially images aur spatial data process karne ke liye use hoti hai. Images mein nearby pixels ke beech relationships hote hain. CNN filters use karke edges, textures, shapes aur eventually objects jaise patterns learn karta hai.</p>
+  <div class="example">
+    <b>Typical CNN pipeline</b>
+    <p>Input Image → Convolution → Activation (ReLU) → Pooling → Fully Connected Layer → Output</p>
+    <ul>
+      <li><b>Convolution:</b> Features detect karta hai.</li>
+      <li><b>ReLU:</b> Non-linearity introduce karta hai.</li>
+      <li><b>Pooling:</b> Spatial dimensions reduce karta hai.</li>
+      <li><b>Fully Connected Layer:</b> Features ke basis par final prediction karta hai.</li>
+    </ul>
+  </div>
+  <p><b>CNN vs Fully Connected Network:</b> CNN local connections aur shared filters use karta hai, jabki fully connected layer mein har input unit next layer ke har neuron se connected hota hai. CNN image processing mein parameters aur computation reduce kar sakta hai.</p>
+
+  <h3>2. Filters / Kernels</h3>
+  <p>Filter (kernel) ek small matrix hota hai jo image par slide karke patterns detect karta hai. Example: \(3\times3\) kernel image ke \(3\times3\) region ke saath element-wise multiply hota hai, phir products ka sum calculate hota hai:</p>
+  \[Y(i,j)=\sum_m\sum_n X(i+m,j+n)K(m,n)\]
+  <p>Yahan \(X\) input image, \(K\) kernel aur \(Y\) output feature map hai. (Deep-learning libraries mein convolution operation commonly cross-correlation ke form mein implement hota hai.)</p>
+  <ul>
+    <li>Early layers: edges, lines, textures; deeper layers: complex shapes aur object parts.</li>
+    <li>Filters ke weights training ke through learn hote hain.</li>
+  </ul>
+  <p class="callout"><b>Exam point:</b> Same filter image ke different locations par reuse hota hai. Isko <b>weight sharing</b> kehte hain.</p>
+
+  <div class="formula-list">
+    <article>
+      <h4>3. Stride &amp; Output Size</h4>
+      <p>Stride batata hai ki filter har operation ke baad kitne pixels move karega. Stride = 1 se output comparatively larger, Stride = 2 se output smaller hota hai.</p>
+      \[O=\left\lfloor\frac{N+2P-F}{S}\right\rfloor+1\]
+      <p>\(N\): Input size; \(P\): Padding; \(F\): Filter size; \(S\): Stride; \(O\): Output size.</p>
+      <p><b>Numerical:</b> Input \(7\times7\), filter \(3\times3\), padding \(0\), stride \(2\): \(O=\lfloor(7-3)/2\rfloor+1=3\) → Output = \(3\times3\).</p>
+    </article>
+    <article>
+      <h4>4. Padding</h4>
+      <p>Padding means input image ke borders ke around extra values, commonly zeros, add karna (border information preserve aur dimensions control karne ke liye).</p>
+      <ul>
+        <li><b>Valid padding:</b> No padding (\(P=0\)); output shrinks.</li>
+        <li><b>Same padding:</b> Stride 1 par output spatial size input ke equal rakhta hai. For odd-sized filters and stride 1: \(P=\frac{F-1}{2}\).</li>
+      </ul>
+      <p>Example (\(5\times5\) input, \(3\times3\) filter, stride 1): Valid → \(3\times3\); Same (\(P=1\)) → \(5\times5\).</p>
+    </article>
+  </div>
+
+  <h3>5. Feature Maps</h3>
+  <p>Feature map convolution ke baad milne wala output matrix hai. High response ka matlab filter ka learned pattern strongly present ho sakta hai; low response ka matlab weakly present. Multiple filters → multiple feature maps (e.g., 32 filters → 32 feature-map channels).</p>
+
+  <h3>6. Pooling</h3>
+  <p>Pooling feature map ki spatial dimensions reduce karta hai, usually small regions ko summarize karke.</p>
+  <div class="grid">
+    <article>
+      <h4>Example: \(2\times2\) Max Pooling, stride 2</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th colspan="4">4×4 Input</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>3</td><td>2</td><td>4</td></tr>
+            <tr><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+            <tr><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+            <tr><td>9</td><td>2</td><td>6</td><td>5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Max pooled output (2×2):</b> Top-left = <b>6</b>, Top-right = <b>8</b>, Bottom-left = <b>9</b>, Bottom-right = <b>5</b>.</p>
+    </article>
+    <article>
+      <h4>Types &amp; Benefits</h4>
+      <ul>
+        <li><b>Max pooling:</b> Region ki maximum value choose karta hai.</li>
+        <li><b>Average pooling:</b> Region ki average value calculate karta hai.</li>
+        <li>Spatial size aur computation reduce hote hain, aur small shifts ke against some robustness mil sakti hai.</li>
+      </ul>
+      <p class="callout"><b>Exam trap:</b> Pooling generally learnable weights use nahi karta, unlike convolution filters.</p>
+    </article>
+  </div>
+
+  <h3>7. Receptive Field</h3>
+  <p>Receptive field input image ka woh region hai jo kisi particular neuron/feature-map value ko influence karta hai. Early layers ka receptive field small hota hai; deeper layers mein larger ho sakta hai, jisse network broader spatial context capture karta hai. Do stacked \(3\times3\) convolution layers (stride 1, no dilation) ka theoretical receptive field \(5\times5\) ho jata hai.</p>
+  \[r_l=r_{l-1}+(k_l-1)j_{l-1}, \quad j_l=j_{l-1}s_l\]
+  <p>\(r_l\): current receptive-field size; \(k_l\): kernel size; \(s_l\): stride; \(j_l\): input pixels ke beech effective spacing (jump).</p>
+
+  <h3>8. Translation Invariance</h3>
+  <p>Translation ka matlab image/object ka position shift hona. CNNs translation-related properties ko do main reasons se handle karte hain:</p>
+  <ul>
+    <li><b>Equivariance (Convolution):</b> Weight sharing ki wajah se input shift hone par feature map bhi correspondingly shift hota hai.</li>
+    <li><b>Invariance (Pooling):</b> Input shift hone par final representation/output approximately same rehta hai (small shifts ke against approximate invariance).</li>
+  </ul>
+  <p>CNN automatically perfect translation invariance guarantee nahi karta.</p>
+
+  <h3>Quick Revision — Lecture 12</h3>
+  <ul>
+    <li><b>CNN:</b> Spatial data, especially images, ke liye neural network.</li>
+    <li><b>Filter/kernel:</b> Patterns detect karta hai; weights shared hote hain.</li>
+    <li><b>Stride &amp; Padding:</b> Output spatial size aur borders control karte hain.</li>
+    <li><b>Feature map:</b> Convolution ka output; <b>Pooling:</b> Spatial dimensions reduce karta hai.</li>
+    <li><b>Receptive field:</b> Input ka region influencing a neuron.</li>
+    <li><b>Equivariance vs Invariance:</b> Feature map shifts vs output stays approximately same.</li>
+  </ul>
+
+  <h3>MCQ Practice — Lecture 12</h3>
+  <p>8 questions · Exam-oriented, medium and tricky.</p>
+  <form id="unit4-quiz"></form>
+  <button class="unit-submit" data-quiz="unit4-quiz" data-result="unit4-result" type="button" disabled>Submit answers</button>
+  <div id="unit4-result" aria-live="polite"></div>
+</section>
+
+<section id="unit-5" class="lesson">
+  <p class="eyebrow">LECTURE 13 · EXAM-ORIENTED HINGLISH NOTES</p>
+  <h2>Lecture 13: Classic CNN Architectures</h2>
+  <p>Classic CNN architectures explain karte hain ki CNNs time ke saath kaise improve hue — simple networks se deeper networks aur computationally efficient designs tak.</p>
+
+  <div class="grid">
+    <article>
+      <h3>1. LeNet-5</h3>
+      <p>Early CNN architectures mein se ek, developed by Yann LeCun and colleagues for handwritten digit recognition (ZIP codes, digits 0–9).</p>
+      <p><b>Pipeline:</b> Input (\(32\times32\) grayscale) → Convolution → Average Pooling → Convolution → Average Pooling → Fully Connected → Output (10 classes).</p>
+      <p>Original LeNet-5 mein tanh/sigmoid-type activations aur average subsampling use hua.</p>
+      <p><b>Exam keyword:</b> Early CNN, digit recognition, average pooling/subsampling.</p>
+    </article>
+    <article>
+      <h3>2. AlexNet</h3>
+      <p>2012 ImageNet Large Scale Visual Recognition Challenge (ILSVRC) mein major breakthrough achieve kiya.</p>
+      <ul>
+        <li>Deep CNN: 5 convolutional layers + 3 fully connected layers.</li>
+        <li>ReLU activation (faster optimization than sigmoid/tanh).</li>
+        <li>Dropout in FC layers, Max pooling, Data augmentation, Two-GPU training.</li>
+      </ul>
+      <p><b>Exam keyword:</b> 2012 ImageNet, ReLU, dropout, GPU training.</p>
+    </article>
+    <article>
+      <h3>3. VGGNet (VGG)</h3>
+      <p>Visual Geometry Group (Oxford) ka central idea: deeper network mein repeated small \(3\times3\) convolution filters use karna.</p>
+      <ul>
+        <li><b>VGG-16:</b> 16 weight layers (13 convolutional + 3 fully connected).</li>
+        <li>Simple, uniform design with Max Pooling.</li>
+        <li><b>Limitation:</b> Large number of parameters (especially original FC layers mein), high memory &amp; compute cost.</li>
+      </ul>
+      <p><b>Exam keyword:</b> Small \(3\times3\) filters, deep uniform architecture, VGG-16.</p>
+    </article>
+    <article>
+      <h3>4. GoogLeNet / InceptionNet</h3>
+      <p>Inception v1 ne 2014 ImageNet challenge mein strong performance achieve ki. Key idea: ek hi module mein multiple filter sizes (\(1\times1\), \(3\times3\), \(5\times5\)) aur pooling branch ko parallel execute karke channel dimension par concatenate karna.</p>
+      <ul>
+        <li><b>Why \(1\times1\) conv?</b> Channel dimension &amp; compute reduce karna (bottleneck) aur extra non-linearity add karna.</li>
+        <li>Original GoogLeNet mein auxiliary classifiers training ko support karte the.</li>
+      </ul>
+      <p><b>Exam keyword:</b> Parallel multi-scale branches, \(1\times1\) bottleneck convolutions.</p>
+    </article>
+  </div>
+
+  <h3>5. Architecture Comparison — Must Learn</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>LeNet-5</th><th>AlexNet</th><th>VGG-16</th><th>GoogLeNet / Inception v1</th></tr></thead>
+      <tbody>
+        <tr><td>Era</td><td>1990s</td><td>2012</td><td>2014</td><td>2014</td></tr>
+        <tr><td>Main use/benchmark</td><td>Digit recognition</td><td>ImageNet</td><td>ImageNet</td><td>ImageNet</td></tr>
+        <tr><td>Core idea</td><td>Early CNN design</td><td>Deep CNN + ReLU</td><td>Repeated \(3\times3\) filters</td><td>Parallel multi-scale branches</td></tr>
+        <tr><td>Pooling</td><td>Average subsampling</td><td>Max pooling</td><td>Max pooling</td><td>Inception branches include pooling</td></tr>
+        <tr><td>Distinctive feature</td><td>Handwritten digits</td><td>ReLU + dropout + GPU</td><td>Simple but parameter-heavy</td><td>\(1\times1\) bottlenecks</td></tr>
+        <tr><td>Main tradeoff</td><td>Limited capacity</td><td>Large compute cost</td><td>Many parameters</td><td>More complex module design</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="callout"><b>Easy memory trick:</b> LeNet → Letters/digits · AlexNet → ReLU + 2012 ImageNet · VGG → Very deep, repeated \(3\times3\) · Inception → Multiple filter sizes in parallel.</p>
+
+  <h3>Quick Revision — Lecture 13</h3>
+  <ul>
+    <li><b>LeNet-5:</b> Early CNN; handwritten digits; average subsampling.</li>
+    <li><b>AlexNet:</b> 2012 ImageNet; ReLU, dropout, GPU training.</li>
+    <li><b>VGG-16:</b> 13 convolutional + 3 fully connected layers; \(3\times3\) filters; most parameter-heavy here.</li>
+    <li><b>GoogLeNet/Inception v1:</b> Parallel multi-scale branches; \(1\times1\) bottlenecks.</li>
+  </ul>
+
+  <h3>MCQ Practice — Lecture 13</h3>
+  <p>8 questions · Exam-oriented, medium and tricky.</p>
+  <form id="unit5-quiz"></form>
+  <button class="unit-submit" data-quiz="unit5-quiz" data-result="unit5-result" type="button" disabled>Submit answers</button>
+  <div id="unit5-result" aria-live="polite"></div>
+</section>
+
+<section id="unit-6" class="lesson">
+  <p class="eyebrow">LECTURE 14 · EXAM-ORIENTED HINGLISH NOTES</p>
+  <h2>Lecture 14: Deep CNN Architectures</h2>
+
+  <h3>1. Deep CNN Architectures</h3>
+  <p>Deep CNNs mein multiple convolutional layers hoti hain: early layers edges/lines/textures, middle layers shapes/object parts, aur deeper layers complex object-level representations learn karti hain. Network ko bahut deep karne par gradients weak ho sakte hain, optimization slow ho sakti hai, aur training error bhi unexpectedly increase kar sakta hai. Isi problem ko address karne ke liye residual connections aur ResNet introduce hue.</p>
+
+  <h3>2. The Shattered Gradients Problem</h3>
+  <p>Shattered gradients ka idea hai ki deep networks mein backpropagation ke dauraan gradients highly irregular, noisy ya weakly correlated ho sakte hain, jisse optimization difficult hoti hai. Backpropagation mein chain rule apply hota hai:</p>
+  \[\frac{\partial L}{\partial x}=\frac{\partial L}{\partial h_n}\prod_{i=1}^{n}\frac{\partial h_i}{\partial h_{i-1}}\]
+  <ul>
+    <li><b>Vanishing gradients:</b> Gradients bahut small ho jaate hain; early layers slowly learn karti hain.</li>
+    <li><b>Exploding gradients:</b> Gradients bahut large ho jaate hain; training unstable ho sakti hai.</li>
+    <li><b>Shattered gradients:</b> Gradients highly irregular/noisy ho sakte hain (issue sirf magnitude nahi, gradient signal ki irregularity bhi hai).</li>
+  </ul>
+
+  <h3>3. Residual Connections (Skip Connections)</h3>
+  <p>Residual connection mein input \(x\) ko kuch layers (Conv → ReLU → Conv, learning residual \(F(x)\)) bypass karke directly unke output ke saath add kiya jata hai:</p>
+  \[\boxed{y=F(x)+x}\]
+  <ul>
+    <li>Gradients ke liye additional direct path provide karta hai aur deep networks ki optimization easier banata hai.</li>
+    <li><b>Identity mapping:</b> Agar desired transformation input ko unchanged pass karna hai, toh ideally \(F(x)=0\), so \(y=x\).</li>
+    <li><b>Dimension mismatch:</b> Agar \(x\) aur \(F(x)\) ke dimensions same nahi hain, projection shortcut (commonly \(1\times1\) convolution) use kiya ja sakta hai.</li>
+  </ul>
+  <p class="callout"><b>Exam trap:</b> Residual connection input ko output mein <b>add</b> karta hai; concatenation alag operation hai.</p>
+
+  <h3>4. ResNet (Residual Network)</h3>
+  <p>ResNet, introduced by Kaiming He and colleagues in 2015, ne ImageNet classification challenge mein major breakthrough achieve kiya. Network multiple residual blocks se build hota hai.</p>
+  <ul>
+    <li><b>Degradation problem:</b> Plain network ko deeper banane par training error bhi increase ho sakta hai. Ye sirf overfitting nahi hai; deeper network ko optimize karna difficult ho sakta hai. Residual connections degradation problem ko mitigate karte hain.</li>
+    <li><b>ResNet-18 / ResNet-34:</b> Basic residual blocks.</li>
+    <li><b>ResNet-50 / ResNet-101 / ResNet-152:</b> Bottleneck residual blocks (\(1\times1\), \(3\times3\), \(1\times1\) convolutions) to manage computation.</li>
+  </ul>
+
+  <h3>5. Shattered Gradients vs Vanishing Gradients vs Degradation</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Concept</th><th>Main problem</th></tr></thead>
+      <tbody>
+        <tr><td>Vanishing gradients</td><td>Gradient magnitude becomes very small</td></tr>
+        <tr><td>Exploding gradients</td><td>Gradient magnitude becomes very large</td></tr>
+        <tr><td>Shattered gradients</td><td>Gradient signals become highly irregular/noisy</td></tr>
+        <tr><td>Degradation</td><td>Plain deeper network has higher training error than a shallower counterpart</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Quick Revision — Lecture 14</h3>
+  <ul>
+    <li><b>Shattered gradients:</b> Highly irregular/noisy gradient signals.</li>
+    <li><b>Residual connection:</b> \(y=F(x)+x\); identity mapping when \(F(x)=0 \Rightarrow y=x\).</li>
+    <li><b>ResNet:</b> Deep residual network architecture (2015); mitigates degradation.</li>
+    <li><b>Projection shortcut:</b> \(1\times1\) convolution to match dimensions; <b>ResNet-50:</b> Bottleneck residual blocks.</li>
+  </ul>
+
+  <h3>MCQ Practice — Lecture 14</h3>
+  <p>8 questions · Exam-oriented, medium and tricky.</p>
+  <form id="unit6-quiz"></form>
+  <button class="unit-submit" data-quiz="unit6-quiz" data-result="unit6-result" type="button" disabled>Submit answers</button>
+  <div id="unit6-result" aria-live="polite"></div>
+</section>
+</main>
+
+<dialog id="reset-dialog" class="reset-dialog">
+  <h2>Reset quiz progress?</h2>
+  <p id="reset-dialog-copy"></p>
+  <div class="reset-dialog-actions">
+    <button id="reset-current-topic" class="dark-button" type="button">Reset this topic</button>
+    <button id="reset-all-topics" type="button">Reset all topics</button>
+    <button id="cancel-reset" type="button">Cancel</button>
+  </div>
+</dialog>
+</body>
+</html>
