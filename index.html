@@ -323,14 +323,15 @@
     .intro{margin:clamp(10px,2.2vh,26px) 0 clamp(10px,2vh,20px)}
     .intro h1{font-size:clamp(38px,5.4vw,64px);margin:7px 0 8px}
     section[aria-labelledby="spaces-title"]{flex:1;min-height:0;display:flex;flex-direction:column}
-    .cards{flex:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:13px}
+    .cards{flex:1;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:13px}
     .card{grid-column:auto;grid-row:auto;min-height:0;padding:16px 18px;border-radius:15px}
-    .card:first-child{background:#f3f7f0}
+    .card:first-child{grid-column:span 2;background:#f3f7f0}
     .card:nth-child(2){background:#f5f3fb}
     .card:nth-child(3){background:#fbf4eb}
     .card:nth-child(4){background:#f1f7f5}
     .card:nth-child(5){background:#f7f4ed}
     .card:nth-child(6){background:#f2f5fa}
+    .card:nth-child(7){background:#f4f0f7}
     .card h3{font-size:clamp(17px,1.55vw,21px);margin:12px 0 4px}
     .card p{font-size:12px;line-height:1.4}
     .card-bottom{padding-top:10px}
@@ -338,8 +339,9 @@
     @media(max-width:1100px){
       .shell{padding:16px 24px}
       .intro{margin:12px 0}
-      .cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
-      .card,.card:first-child{grid-column:auto;grid-row:auto;padding:14px}
+      .cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+      .card{grid-column:auto;grid-row:auto;padding:14px}
+      .card:first-child{grid-column:span 2;grid-row:auto}
       .card h3{font-size:18px;margin:10px 0 4px}
       .card p{font-size:12px}
     }
@@ -351,8 +353,9 @@
       .intro p{font-size:12.5px;line-height:1.35;max-width:34em}
       .kicker{font-size:9px}
       .section-head{margin-bottom:6px}
-      .cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:7px}
-      .card,.card:first-child{grid-column:auto;grid-row:auto;min-height:0;padding:10px;border-radius:12px}
+      .cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:7px}
+      .card{grid-column:auto;grid-row:auto;min-height:0;padding:10px;border-radius:12px}
+      .card:first-child{grid-column:1/-1;grid-row:auto}
       .card-top{margin:0 0 4px}
       .icon{width:28px;height:28px;border-radius:9px}
       .icon svg{width:16px;height:16px}
@@ -402,7 +405,8 @@
       { title: 'MCA EndSem', description: 'A complete revision hub for digital logic, computer architecture and MIPS.', folder: 'mca-endsem', label: 'Modern Computer Architecture', icon: 'computer', detail: 'Lectures · code · practice' },
       { title: 'MCA Contest 2', description: 'A beginner-friendly revision guide for Computer Architecture Contest 2.', folder: 'mca-contest-2', label: 'Modern COMPUTER ARCHITECTURE', icon: 'computer', detail: 'Topic notes · worked practice' },
       { title: 'CN EndSem', description: 'Computer Networks notes and exam revision in one place.', folder: 'cn-endsem', label: 'COMPUTER NETWORKS', icon: 'network', detail: 'Lectures · quizzes · numericals' },
-      { title: 'AML EndSem', description: 'Advanced Machine Learning notes and exam revision across 16 lectures.', folder: 'aml-endsem', label: 'MACHINE LEARNING', icon: 'neural', detail: '16 lectures · code · practice hub' }
+      { title: 'AML EndSem', description: 'Advanced Machine Learning notes and exam revision across 16 lectures.', folder: 'aml-endsem', label: 'MACHINE LEARNING', icon: 'neural', detail: '16 lectures · code · practice hub' },
+      { title: 'AML Post-Mid Sem', description: 'Advanced Machine Learning post-midsem worksheets, code and practice hub.', folder: 'aml-post-midsem', label: 'MACHINE LEARNING', icon: 'neural', detail: 'Worksheets 16–21 · 15 MCQs' }
     ];
     const container = document.querySelector('#spaces');
     const icons = {
