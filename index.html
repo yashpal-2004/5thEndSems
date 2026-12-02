@@ -391,7 +391,7 @@
     .subject-group[data-subject="tools"]{grid-column:1/-1;padding:12px 16px;flex-direction:row;align-items:center;gap:18px;background:#fffefa}
     .subject-group[data-subject="tools"] .subject-heading{min-width:190px}
     .resource-wrap{position:relative;min-width:0}
-    .resource-entry{height:100%;min-height:112px;display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #e7e5dc;border-radius:11px;background:#fffefa;transition:border-color .16s,transform .16s}
+    .resource-entry{height:100%;min-height:92px;display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #e7e5dc;border-radius:11px;background:#fffefa;transition:border-color .16s,transform .16s}
     .resource-entry:hover{border-color:#bfcdbf;transform:translateY(-1px)}
     .resource-title{display:flex;justify-content:space-between;align-items:center;gap:7px;font-size:14px;line-height:1.25;font-weight:650;letter-spacing:-.02em}.resource-arrow svg{display:block;width:15px;height:15px;fill:none;stroke:#687064;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .resource-arrow{color:#697466;white-space:nowrap}
@@ -400,6 +400,10 @@
     .top-nav{display:flex;align-items:center;gap:8px}.top-nav-link{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fffefa;font-size:12px;font-weight:600;color:var(--ink);transition:background .16s,border-color .16s}.top-nav-link:hover{background:#e2eee5;border-color:#c9d2c6}.top-nav-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     @media(max-width:760px){#spaces.cards{grid-template-columns:1fr;grid-auto-rows:auto}.subject-group[data-subject="tools"]{grid-column:auto;flex-direction:column;align-items:stretch;gap:12px}.subject-group[data-subject="tools"] .subject-heading{min-width:0}}
     @media(max-width:520px){.resource-list{grid-template-columns:1fr}.subject-group[data-subject="cn"] .resource-list,.subject-group[data-subject="tools"] .resource-list{grid-template-columns:1fr}.resource-entry{min-height:96px}.subject-heading h3{font-size:16px}}
+    .resource-description{display:none}
+    .resource-status{display:flex;gap:12px;align-items:center;margin-top:6px;padding-top:6px;border-top:1px solid #eeece4;color:#73786f;font-size:10px;line-height:1.2}
+    .resource-status span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+    .resource-status svg{width:12px;height:12px;fill:none;stroke:#667b68;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   </style>
 </head>
 
@@ -418,14 +422,14 @@
   <script>
     // Add future study areas to this list; each card links to its folder's index.html.
     const studySpaces = [
-      { title: 'Deep Learning Midsem (C1)', description: 'Exam-oriented Hinglish notes, formulas and MCQ practice for Lectures 9–14.', folder: 'dl-c1-midsem', label: 'DEEP LEARNING', icon: 'neural', detail: '6 lectures · 48 MCQs' },
-      { title: 'Deep Learning Contest 2', description: 'Theory, numericals and MCQ practice across seven deep learning units.', folder: 'deep-learning-contest-2', label: 'DEEP LEARNING', icon: 'neural', detail: '7 units · quizzes · numericals' },
-      { title: 'MCA EndSem', description: 'A complete revision hub for digital logic, computer architecture and MIPS.', folder: 'mca-endsem', label: 'Modern Computer Architecture', icon: 'computer', detail: 'Lectures · code · practice' },
-      { title: 'MCA Contest 2', description: 'A beginner-friendly revision guide for Computer Architecture Contest 2.', folder: 'mca-contest-2', label: 'Modern COMPUTER ARCHITECTURE', icon: 'computer', detail: 'Topic notes · worked practice' },
-      { title: 'CN EndSem', description: 'Computer Networks notes and exam revision in one place.', folder: 'cn-endsem', label: 'COMPUTER NETWORKS', icon: 'network', detail: 'Lectures · quizzes · numericals' },
-      { title: 'AML EndSem', description: 'Advanced Machine Learning notes and exam revision across 16 lectures.', folder: 'aml-endsem', label: 'MACHINE LEARNING', icon: 'neural', detail: '16 lectures · code · practice hub' },
-      { title: 'Exam Tracker', description: 'Track lecture completion across AML, Computer Networks, Deep Learning and MCA.', href: './exam-tracker.html', label: 'EXAM PREPARATION', icon: 'tracker', detail: '4 subjects · synced lecture progress' },
-      { title: 'AML Derivations', description: 'A single library for AML derivations across the available worksheet sets.', folder: 'aml-derivations', label: 'MACHINE LEARNING', icon: 'derivations', detail: '3 files ready · 1 planned' }
+      { title: 'Deep Learning Midsem (C1)', description: 'Exam-oriented Hinglish notes, formulas and MCQ practice for Lectures 9–14.', folder: 'dl-c1-midsem', label: 'DEEP LEARNING', icon: 'neural', detail: '6 lectures · 48 MCQs', progress: { key: 'dl-c1-midsem-notes-done', ids: ['unit-1','unit-2','unit-3','unit-4','unit-5','unit-6'] } },
+      { title: 'Deep Learning Contest 2', description: 'Theory, numericals and MCQ practice across seven deep learning units.', folder: 'deep-learning-contest-2', label: 'DEEP LEARNING', icon: 'neural', detail: '7 units · 140 MCQs · 11 numericals', progress: { key: 'dl-contest-2-notes-done', ids: ['unit-1','unit-2','unit-3','unit-4','unit-5','unit-6','unit-7'] } },
+      { title: 'MCA EndSem', description: 'A complete revision hub for digital logic, computer architecture and MIPS.', folder: 'mca-endsem', label: 'Modern Computer Architecture', icon: 'computer', detail: '18 lectures', progress: { key: 'mca_endsem_completed_lectures', ids: ['boolean','simplification','kmap','demorgan','muxdemux','adders','numsys','seqbasics','registers','shiftregs','regfile','fsm','memory','architecture','riscmips','mipsprog','parallelism','realchips'] } },
+      { title: 'MCA Contest 2', description: 'A beginner-friendly revision guide for Computer Architecture Contest 2.', folder: 'mca-contest-2', label: 'Modern COMPUTER ARCHITECTURE', icon: 'computer', detail: '9 topics · 35 MCQs', progress: { key: 'mca-contest-2-topics-done', ids: ['pipe','data','branch','perf','wall','cache','policy','vm','mesi'] } },
+      { title: 'CN EndSem', description: 'Computer Networks notes and exam revision in one place.', folder: 'cn-endsem', label: 'COMPUTER NETWORKS', icon: 'network', detail: '17 lectures', progress: { key: 'cn-endsem-lectures-done', ids: ['lec1','lec2','lec3','lec4','lec5','lec6','lec7','lec8','lec9','lec10','lec11','lec12','lec13','lec14','lec15','lec16','lec17'] } },
+      { title: 'AML EndSem', description: 'Advanced Machine Learning notes and exam revision across 16 lectures.', folder: 'aml-endsem', label: 'MACHINE LEARNING', icon: 'neural', detail: '21 lectures', progress: { prefix: 'aml-done-', ids: ['lifecycle','slr','mlr','bgd','sgd','metrics','poly','biasvar','featsel','pca','reg','ts','logit','gdlog','scratch','codelab','aml16','aml17','aml18','aml19','aml21'] } },
+      { title: 'Exam Tracker', description: 'Track lecture completion across AML, Computer Networks, Deep Learning and MCA.', href: './exam-tracker.html', label: 'EXAM PREPARATION', icon: 'tracker', detail: '4 subjects · 87 tracked topics', progress: { parts: [{ key: 'aml-done-', prefix: true, ids: ['lifecycle','slr','mlr','bgd','sgd','metrics','poly','biasvar','featsel','pca','reg','ts','logit','gdlog','scratch','codelab','aml16','aml17','aml18','aml19','aml21'] }, { key: 'cn-endsem-lectures-done', ids: ['lec1','lec2','lec3','lec4','lec5','lec6','lec7','lec8','lec9','lec10','lec11','lec12','lec13','lec14','lec15','lec16','lec17'] }, { key: 'dl-c1-midsem-notes-done', ids: ['unit-1','unit-2','unit-3','unit-4','unit-5','unit-6'] }, { key: 'dl-contest-2-notes-done', ids: ['unit-1','unit-2','unit-3','unit-4','unit-5','unit-6','unit-7'] }, { key: 'dl-exam-lectures-done', ids: ['L01','L02','L03','L04','L05','L06','L07','L08','L13'] }, { key: 'mca_endsem_completed_lectures', ids: ['boolean','simplification','kmap','demorgan','muxdemux','adders','numsys','seqbasics','registers','shiftregs','regfile','fsm','memory','architecture','riscmips','mipsprog','parallelism','realchips'] }, { key: 'mca-contest-2-topics-done', ids: ['pipe','data','branch','perf','wall','cache','policy','vm','mesi'] }] } },
+      { title: 'AML Derivations', description: 'A single library for AML derivations across the available worksheet sets.', folder: 'aml-derivations', label: 'MACHINE LEARNING', icon: 'derivations', detail: '3 files available · 1 pending' }
     ];
     const container = document.querySelector('#spaces');
     const icons = {
@@ -443,13 +447,34 @@
       { title: 'Computer Networks', key: 'cn', icon: 'network', spaces: studySpaces.filter(space => space.title.startsWith('CN ')) },
       { title: 'Study tools', key: 'tools', icon: 'tracker', spaces: studySpaces.filter(space => space.title === 'Exam Tracker') }
     ];
-    container.innerHTML = subjectGroups.map(group => {
+    const readMap = key => { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (_) { return {}; } };
+    const countProgressPart = part => {
+      const values = part.prefix ? null : readMap(part.key);
+      const done = part.ids.filter(id => part.prefix ? localStorage.getItem(part.key + id) === '1' : !!values[id]).length;
+      return { done, total: part.ids.length };
+    };
+    const getProgress = space => {
+      if (!space.progress) return null;
+      const parts = space.progress.parts || [space.progress];
+      return parts.reduce((sum, part) => { const item = countProgressPart(part); sum.done += item.done; sum.total += item.total; return sum; }, { done: 0, total: 0 });
+    };
+    const progressMarkup = space => {
+      const p = getProgress(space);
+      if (!p) return '';
+      return `<span class="resource-status"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>${p.done} done</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>${p.total-p.done} pending</span></span>`;
+    };
+    function renderDashboardGroups(){
+      container.innerHTML = subjectGroups.map(group => {
       const resources = group.spaces.map(space => {
         const href = space.href || ('./' + encodeURIComponent(space.folder).replace(/%2F/gi, '/') + '/index.html');
-        return `<div class="resource-wrap"><a class="resource-entry" href="${href}"><span class="resource-title">${escapeHtml(space.title)}<span class="resource-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span><span class="resource-description">${escapeHtml(space.description)}</span><span class="resource-meta">${escapeHtml(space.detail)}</span></a></div>`;
+        return `<div class="resource-wrap"><a class="resource-entry" href="${href}"><span class="resource-title">${escapeHtml(space.title)}<span class="resource-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span><span class="resource-meta">${escapeHtml(space.detail)}</span>${progressMarkup(space)}</a></div>`;
       }).join('');
       return `<article class="subject-group" data-subject="${group.key}"><header class="subject-heading"><span class="subject-icon">${icons[group.icon]}</span><div><h3>${escapeHtml(group.title)}</h3><p>${group.spaces.length} ${group.spaces.length === 1 ? 'space' : 'spaces'}</p></div></header><div class="resource-list">${resources}</div></article>`;
-    }).join('');
+      }).join('');
+    }
+    renderDashboardGroups();
+    const dashboardStorageKeys = new Set(['dl-c1-midsem-notes-done','dl-contest-2-notes-done','mca_endsem_completed_lectures','mca-contest-2-topics-done','cn-endsem-lectures-done','dl-exam-lectures-done']);
+    window.addEventListener('storage', event => { if (!event.key || dashboardStorageKeys.has(event.key) || event.key.startsWith('aml-done-')) renderDashboardGroups(); });
   </script>
 </body>
 
