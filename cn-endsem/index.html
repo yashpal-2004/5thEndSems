@@ -8427,4 +8427,12 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(ro
 <!--claude-mermaid-runtime-end-->
 <style>@import url("polish.css");</style>
 <script src="polish.js"></script>
+<style>
+  .lec-bar .nav-pill.exam-done::after{content:"";display:inline-block;width:.75em;height:.75em;margin-left:.35em;vertical-align:-.05em;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237451AE' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")}
+  #examTrackerProgress{margin-left:auto;padding:.25rem .55rem;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:.72rem;color:var(--text3);white-space:nowrap}
+  @media(max-width:600px){#examTrackerProgress{font-size:.65rem;padding:.18rem .4rem}}
+</style>
+<script>
+(()=>{const key='cn-endsem-lectures-done',ids=Array.from({length:17},(_,i)=>'lec'+(i+1)),bar=document.querySelector('.lec-bar');if(!bar)return;const count=document.createElement('span');count.id='examTrackerProgress';count.setAttribute('aria-live','polite');bar.appendChild(count);function sync(){let done={};try{done=JSON.parse(localStorage.getItem(key)||'{}')}catch(_){}let n=0;ids.forEach(id=>{const on=!!done[id],link=bar.querySelector('a[href="#'+id+'"]');if(on)n++;if(link)link.classList.toggle('exam-done',on)});count.textContent='Completed: '+n+'/'+ids.length}sync();window.addEventListener('storage',e=>{if(e.key===key)sync()})})();
+</script>
 </body></html>

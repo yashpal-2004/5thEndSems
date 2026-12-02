@@ -5035,7 +5035,7 @@ function updateProgress(){var n=0;lectureSecs.forEach(function(s){var d=$('input
 lectureSecs.forEach(function(s){var cb=$('input.done',s);if(!cb)return;cb.checked=store.get('aml-done-'+s.id)==='1';
   cb.addEventListener('click',function(e){e.stopPropagation();});cb.addEventListener('change',function(){store.set('aml-done-'+s.id,cb.checked?'1':'0');updateProgress();});
   cb.parentElement.addEventListener('click',function(e){e.stopPropagation();});});
-updateProgress();
+updateProgress();window.addEventListener('storage',function(e){if(!e.key||e.key.indexOf('aml-done-')!==0)return;lectureSecs.forEach(function(s){var cb=$('input.done',s);if(cb)cb.checked=store.get('aml-done-'+s.id)==='1';});updateProgress();});
 /* quiz: score counts unique questions once */
 var ans={},TOTAL=new Set($$('.mcq-block[data-qk]').map(function(b){return b.dataset.qk})).size;
 function updateScore(){var k=Object.keys(ans),c=k.filter(function(x){return ans[x]}).length;$('#scoreDisplay').textContent='MCQ answered: '+k.length+'/'+TOTAL+' · correct: '+c;}

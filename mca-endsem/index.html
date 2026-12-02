@@ -13932,7 +13932,7 @@ Stalls per instr = accesses_per_instr * <span class="fn">MR</span> * <span class
             }
           }
         });
-        updateLectureUI();
+        updateLectureUI();window.addEventListener('storage',e=>{if(e.key==='mca_endsem_completed_lectures'){try{completedLectures=JSON.parse(localStorage.getItem(LEC_STORAGE_KEY)||'{}')}catch(_){completedLectures={}}NON_LECTURE_TOPICS.forEach(id=>delete completedLectures[id]);updateLectureUI()}});
         const st = $('#stick'), mm = () => document.documentElement.style.setProperty('--stickyH', st.offsetHeight + 'px');
         mm(); addEventListener('resize', mm); if (window.ResizeObserver) new ResizeObserver(mm).observe(st);
         const rm = root => { if (!window.mermaid || !root) return; const n = $$('.mermaid:not([data-processed])', root).filter(e => e.offsetParent); if (n.length) try { mermaid.run({ nodes: n }).catch(() => { }) } catch (e) { } };

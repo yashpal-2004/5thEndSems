@@ -405,17 +405,19 @@
       { title: 'MCA EndSem', description: 'A complete revision hub for digital logic, computer architecture and MIPS.', folder: 'mca-endsem', label: 'Modern Computer Architecture', icon: 'computer', detail: 'Lectures · code · practice' },
       { title: 'MCA Contest 2', description: 'A beginner-friendly revision guide for Computer Architecture Contest 2.', folder: 'mca-contest-2', label: 'Modern COMPUTER ARCHITECTURE', icon: 'computer', detail: 'Topic notes · worked practice' },
       { title: 'CN EndSem', description: 'Computer Networks notes and exam revision in one place.', folder: 'cn-endsem', label: 'COMPUTER NETWORKS', icon: 'network', detail: 'Lectures · quizzes · numericals' },
-      { title: 'AML EndSem', description: 'Advanced Machine Learning notes and exam revision across 16 lectures.', folder: 'aml-endsem', label: 'MACHINE LEARNING', icon: 'neural', detail: '16 lectures · code · practice hub' }
+      { title: 'AML EndSem', description: 'Advanced Machine Learning notes and exam revision across 16 lectures.', folder: 'aml-endsem', label: 'MACHINE LEARNING', icon: 'neural', detail: '16 lectures · code · practice hub' },
+      { title: 'Exam Tracker', description: 'Track lecture completion across AML, Computer Networks, Deep Learning and MCA.', href: './exam-tracker.html', label: 'EXAM PREPARATION', icon: 'tracker', detail: '4 subjects · synced lecture progress' }
     ];
     const container = document.querySelector('#spaces');
     const icons = {
       neural: '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="m7.7 7.3 2.9 3.4m5.7-3.4-2.9 3.4m-3.4 2-2.9 3.4m7.2-3.4 2.9 3.4"/></svg>',
       computer: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-5-9 3-3-3-3m6 6h4"/></svg>',
-      network: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m10.8 7.2-4.5 8.6m6.9-8.6 4.5 8.6M7.5 18h9"/></svg>'
+      network: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m10.8 7.2-4.5 8.6m6.9-8.6 4.5 8.6M7.5 18h9"/></svg>',
+      tracker: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M8.5 10h7m-7 4h7m-7 4h4"/></svg>'
     };
     const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     container.innerHTML = studySpaces.map(space => {
-      const href = './' + encodeURIComponent(space.folder).replace(/%2F/gi, '/') + '/index.html';
+      const href = space.href || ('./' + encodeURIComponent(space.folder).replace(/%2F/gi, '/') + '/index.html');
       const planned = space.ready === false;
       const external = space.title === "Deep Learning Contest 2" ? `<a class="external-open" href="https://nst5.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open Deep Learning Contest 2 website in a new tab" title="Open website in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></a>` : "";
       const tag = planned ? 'COMING SOON' : escapeHtml(space.label);
