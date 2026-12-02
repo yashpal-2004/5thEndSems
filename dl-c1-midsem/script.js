@@ -183,7 +183,18 @@ lessonSections.forEach(section => {
   const label = document.createElement("span");
   label.className = "topic-label";
   label.textContent = "theory · revision";
-  summary.append(icon, name, label);
+  const doneBtn = document.createElement("button");
+  doneBtn.type = "button";
+  doneBtn.className = "topic-done";
+  doneBtn.dataset.unit = section.id;
+  doneBtn.setAttribute("aria-pressed", "false");
+  doneBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6" opacity="0"/></svg><span>Done</span>';
+  doneBtn.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+    toggleNotesDone(section.id);
+  });
+  summary.append(icon, name, label, doneBtn);
   const content = document.createElement("div");
   content.className = "topic-content";
   [...section.childNodes].forEach(node => {
@@ -237,6 +248,41 @@ allQuizForms.forEach(form => {
 
 function readNotesDone() {
   try { return JSON.parse(localStorage.getItem(notesDoneKey) || "{}"); } catch (_) { return {}; }
+}
+
+function syncNotesDoneUI() {
+  const done = readNotesDone();
+  const units = [...document.querySelectorAll(".topic-card.lesson")];
+  let completed = 0;
+  units.forEach(unit => {
+    const isDone = Boolean(done[unit.id]);
+    if (isDone) completed++;
+    unit.classList.toggle("done", isDone);
+    const btn = unit.querySelector(".topic-done");
+    if (btn) {
+      btn.classList.toggle("done", isDone);
+      btn.setAttribute("aria-pressed", String(isDone));
+      const checkPath = btn.querySelector("path");
+      if (checkPath) checkPath.setAttribute("opacity", isDone ? "1" : "0");
+    }
+    const navLink = document.querySelector(`.topic-nav a[href="#${unit.id}"]`);
+    if (navLink) navLink.classList.toggle("done", isDone);
+  });
+  const countEl = document.getElementById("completion-count");
+  if (countEl) countEl.textContent = `Completed: ${completed}/${units.length}`;
+  if (currentStudyUnit) {
+    const studyBtn = document.getElementById("mark-notes-done");
+    if (studyBtn) studyBtn.textContent = done[currentStudyUnit] ? "Mark notes not done" : "Mark notes done";
+  }
+}
+
+function toggleNotesDone(unitId) {
+  if (!unitId) return;
+  const done = readNotesDone();
+  done[unitId] = !done[unitId];
+  try { localStorage.setItem(notesDoneKey, JSON.stringify(done)); } catch (_) {}
+  syncNotesDoneUI();
+  renderUnitOverview();
 }
 
 function renderUnitOverview() {
@@ -341,11 +387,7 @@ document.getElementById("back-to-overview").addEventListener("click", () => {
 });
 document.querySelectorAll(".study-mode-tab[data-study-view]").forEach(button => button.addEventListener("click", () => setStudyView(button.dataset.studyView)));
 document.getElementById("mark-notes-done").addEventListener("click", () => {
-  const done = readNotesDone();
-  done[currentStudyUnit] = !done[currentStudyUnit];
-  try { localStorage.setItem(notesDoneKey, JSON.stringify(done)); } catch (_) {}
-  document.getElementById("mark-notes-done").textContent = done[currentStudyUnit] ? "Mark notes not done" : "Mark notes done";
-  renderUnitOverview();
+  toggleNotesDone(currentStudyUnit);
 });
 
 function openPracticeQuiz(topic) {
@@ -563,6 +605,7 @@ document.querySelector(".topic-nav").addEventListener("click", event => {
   document.querySelectorAll(".topic-nav a").forEach(item => item.classList.toggle("active-filter", item === link));
 });
 
+syncNotesDoneUI();
 updateDashboardProgress();
 renderMath();
 
