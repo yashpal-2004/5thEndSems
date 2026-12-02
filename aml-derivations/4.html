@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AML Post-Mid Sem: Derivations</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#5b6675;--line:#dfe3e8;--acc:#2f5bd8;--accbg:#eaf0ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+header h1{font-size:18px;margin:0}header span{color:var(--mute);font-size:13px}
+nav{display:flex;gap:8px;padding:12px 20px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--card)}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;font:inherit;font-size:14px}
+nav button.on{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:900px;margin:0 auto;padding:16px 20px 40px}
+input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.bar button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px}
+.bar button:hover{border-color:var(--acc);color:var(--acc)}
+section{display:none}section.on{display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{padding:11px 14px;cursor:pointer;font-weight:600}
+summary b{color:var(--acc);margin-right:8px}
+.m{padding:2px 14px 12px;overflow-x:auto;font-size:15px}
+mjx-container{margin:0!important}
+:root{--bg:#FDF8EC;--card:#EEE8D4;--ink:#151515;--mute:#5a5648;--line:#E3DCC6;--acc:#7451AE;--accbg:#ECE4F6;--dark:#2C2C2C;--yel:#FFBB1E}
+body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:500;letter-spacing:-0.01em}
+header,nav{background:var(--bg);border-color:var(--line)}
+header h1{font-weight:600;letter-spacing:-0.02em}
+header svg{width:36px;height:36px;padding:6px;border:1px solid var(--dark);border-radius:2px;color:var(--dark)!important;background:transparent}
+nav button,.bar button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:2px;font-family:inherit;font-weight:500;letter-spacing:-0.01em}
+nav button:hover,.bar button:hover{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+nav button.on{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:500}
+nav button.on:hover{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+.bar button{background:var(--dark);border-color:var(--dark);color:#fff}
+input{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:2px;font-family:inherit;font-weight:500}
+input:focus{outline:2px solid var(--acc);outline-offset:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:2px}
+summary{font-weight:500;letter-spacing:-0.01em}
+summary b{color:var(--acc);font-weight:600}
+</style>
+<script>window.MathJax={tex:{macros:{f:['{\\tfrac{#1}{#2}}',2]}},svg:{fontCache:'global'},startup:{typeset:false}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</head><body>
+<header>
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--acc)"><path d="M18 4H6l7 8-7 8h12"/></svg>
+<div><h1>AML Post-Mid Sem: Derivations</h1><span>Worksheets 16, 17, 18, 19, 21</span></div>
+</header>
+<nav id="nav"></nav>
+<main>
+<div class="bar"><input id="q" placeholder="Filter by title..."><button id="ex">Expand all</button><button id="co">Collapse all</button></div>
+
+<section id="w16">
+<details open><summary>Parent Gini (employment, 6 E / 4 U)</summary><div class="m">
+G(D)=1-\sum_{k=1}^{K}p_k^2
+p_E=\f{6}{10},\quad p_U=\f{4}{10}
+G(D)=1-\left(\f{6}{10}\right)^2-\left(\f{4}{10}\right)^2=\f{12}{25}=0.48
+</div></details>
+<details><summary>Weighted impurity of a split</summary><div class="m">
+J=\f{n_Y}{n}H(D_Y)+\f{n_N}{n}H(D_N),\qquad n_Y+n_N=n
+</div></details>
+<details><summary>Field = Science</summary><div class="m">
+\text{Yes: 5 rows, 4E/1U}\qquad\text{No: 5 rows, 2E/3U}
+G_Y=1-\left(\f45\right)^2-\left(\f15\right)^2=\f{8}{25}=0.3200
+G_N=1-\left(\f25\right)^2-\left(\f35\right)^2=\f{12}{25}=0.4800
+J_G=\f{5}{10}\left(\f{8}{25}\right)+\f{5}{10}\left(\f{12}{25}\right)=\f25=0.4000
+\Delta G=\f{12}{25}-\f25=\f{2}{25}=0.0800
+\text{Field = Arts gives the same children reversed: } 0.4
+</div></details>
+<details><summary>Degree = UG</summary><div class="m">
+\text{Yes: 4 rows, 1E/3U}\qquad\text{No: 6 rows, 5E/1U}
+G_Y=1-\left(\f14\right)^2-\left(\f34\right)^2=\f38=0.3750
+G_N=1-\left(\f56\right)^2-\left(\f16\right)^2=\f{5}{18}=0.2778
+J_G=\f{4}{10}\left(\f38\right)+\f{6}{10}\left(\f{5}{18}\right)=\f{19}{60}=0.3167
+\Delta G=\f{12}{25}-\f{19}{60}=\f{49}{300}=0.1633
+\text{Other Degree questions: PG}=\f{10}{21}=0.4762,\quad\text{PhD}=\f{12}{35}=0.3429
+</div></details>
+<details><summary>Grade thresholds (midpoints)</summary><div class="m">
+\text{Sorted: }85,86,88,89,90,92,93,94,95,98
+\f{85+86}{2}=85.5,\ 87,\ 88.5,\ 89.5,\ 91,\ 92.5,\ 93.5,\ 94.5
+\f{95+98}{2}=96.5
+</div></details>
+<details><summary>Grade &gt; 85.5</summary><div class="m">
+\text{Yes: 9 rows, 5E/4U}\qquad\text{No: 1 row, 1E/0U}
+G_Y=1-\left(\f59\right)^2-\left(\f49\right)^2=\f{40}{81}=0.4938
+G_N=1-\left(\f11\right)^2-\left(\f01\right)^2=0
+J_G=\f{9}{10}\left(\f{40}{81}\right)+\f{1}{10}(0)=\f49=0.4444
+\Delta G=\f{12}{25}-\f49=\f{8}{225}=0.0356
+</div></details>
+<details><summary>Grade &gt; 87 and remaining thresholds</summary><div class="m">
+\text{Yes: 8 rows, 4E/4U}\qquad\text{No: 2 rows, 2E/0U}
+G_Y=1-\left(\f48\right)^2-\left(\f48\right)^2=\f12=0.5000
+G_N=1-\left(\f22\right)^2-\left(\f02\right)^2=0
+J_G=\f{8}{10}\left(\f12\right)+\f{2}{10}(0)=\f25=0.4000
+\Delta G=\f{12}{25}-\f25=\f{2}{25}=0.0800
+\text{Grade}\gt88.5:\ \f{10}{21}=0.4762,\quad \gt89.5:\ \f{9}{20}=0.4500,\quad \gt91:\ \f25=0.4000
+\gt92.5:\ \f{7}{15}=0.4667,\quad \gt93.5:\ \f{44}{105}=0.4190,\quad \gt94.5:\ \f{19}{40}=0.4750,\quad \gt96.5:\ \f25=0.4000
+</div></details>
+<details><summary>Root choice (smallest weighted Gini)</summary><div class="m">
+\text{Field = Science: } \f25=0.4000
+\text{Degree = UG: } \f{19}{60}=0.3167\ \text{(selected)}
+\text{Degree = PG: } \f{10}{21}=0.4762,\qquad \text{Degree = PhD: } \f{12}{35}=0.3429
+\text{Best Grade (87, 91 or 96.5): } \f25=0.4000
+G_{\text{tree}}=\sum_{\ell}\f{n_\ell}{10}G_\ell=0
+</div></details>
+<details><summary>Gini via fruit draws (3 oranges, 2 apples)</summary><div class="m">
+P(\text{match})=\left(\f35\right)^2+\left(\f25\right)^2=\f{13}{25}
+G=P(\text{mismatch})=1-\f{13}{25}=\f{12}{25}=0.48
+\text{Matches: }3\times3+2\times2=13,\qquad\text{Mismatches: }3\times2+2\times3=12
+\text{Five equal classes: } G=1-5\left(\f15\right)^2=\f45=0.8
+P(\text{match})=\f{5}{25}=\f15,\qquad P(\text{mismatch})=\f{20}{25}=\f45
+\max G=1-\f1K\quad(\text{two classes: }0.5)
+\text{Majority-class error }\f25=0.4\ \text{ vs Gini }0.48
+</div></details>
+<details><summary>Regression: parent MSE</summary><div class="m">
+\bar y=\f1n\sum_{i=1}^{n}y_i,\qquad \text{MSE}=\f1n\sum_{i=1}^{n}(y_i-\bar y)^2
+\bar y_P=72.375,\qquad \text{MSE}_P=\f{6559}{64}=102.4844
+J=\f{n_Y}{n}\text{MSE}_Y+\f{n_N}{n}\text{MSE}_N,\qquad \Delta=\text{MSE}_P-J
+\bar y=\f{a}{b}:\quad y_i-\bar y=\f{by_i-a}{b},\quad (y_i-\bar y)^2=\f{(by_i-a)^2}{b^2}
+</div></details>
+<details><summary>Subject = Math</summary><div class="m">
+\text{Yes rows }\{0,3\}:\ [59,60]
+\mu_Y=\f{59+60}{2}=\f{119}{2}=59.5
+\text{MSE}_Y=\f{(59-59.5)^2+(60-59.5)^2}{2}=\f{0.25+0.25}{2}=\f14=0.25
+\text{No rows }\{1,2,4,5,6,7\}:\ [82,81,73,85,61,78]
+\mu_N=\f{82+81+73+85+61+78}{6}=\f{230}{3}=76.6667
+\text{MSE}_N=\f{16^2+13^2+(-11)^2+25^2+(-47)^2+4^2}{6\cdot3^2}=\f{566}{9}=62.8889
+J=\f28\left(\f14\right)+\f68\left(\f{566}{9}\right)=\f{2267}{48}=47.2292
+\Delta=\f{6559}{64}-\f{2267}{48}=\f{10609}{192}=55.2552
+\text{Grade: Freshman }\f{3059}{32}=95.5938,\ \text{Junior }\f{2827}{30}=94.2333,\ \text{Sophomore }\f{717}{7}=102.4286
+</div></details>
+<details><summary>Hours &le; 2</summary><div class="m">
+\text{Midpoints: }\f{1+3}{2}=2,\ \f{3+4}{2}=3.5,\ \f{4+6}{2}=5,\ \f{6+9}{2}=7.5
+\text{Yes rows }\{1,4\}:\ [82,73]
+\mu_Y=\f{82+73}{2}=\f{155}{2}=77.5
+\text{MSE}_Y=\f{(82-77.5)^2+(73-77.5)^2}{2}=\f{20.25+20.25}{2}=\f{81}{4}=20.25
+\text{No rows }\{0,2,3,5,6,7\}:\ [59,81,60,85,61,78]
+\mu_N=\f{59+81+60+85+61+78}{6}=\f{212}{3}=70.6667
+\text{MSE}_N=\f{(-35)^2+31^2+(-32)^2+43^2+(-29)^2+22^2}{6\cdot3^2}=\f{1064}{9}=118.2222
+J=\f28\left(\f{81}{4}\right)+\f68\left(\f{1064}{9}\right)=\f{4499}{48}=93.7292
+\Delta=\f{6559}{64}-\f{4499}{48}=\f{1681}{192}=8.7552
+\le3.5:\ \f{338}{5}=67.6000,\quad \le5:\ \f{1579}{16}=98.6875,\quad \le7.5:\ \f{2743}{28}=97.9643
+</div></details>
+<details><summary>Regression root choice</summary><div class="m">
+\text{Subject = Math: } \f{2267}{48}=47.2292\ \text{(selected)}
+\text{Grade = Junior: } \f{2827}{30}=94.2333
+\text{Hours}\le3.5:\ \f{338}{5}=67.6000
+\text{Leaf predictions at the root split: }59.5\ (\text{Math}),\ 76.6667\ (\text{Physics})
+</div></details>
+</section>
+
+<section id="w17">
+<details open><summary>Entropy</summary><div class="m">
+H(D)=-\sum_k p_k\log_2 p_k
+H(D)=-p_E\log_2 p_E-p_U\log_2 p_U
+\text{Rows 0, 1, 8 (1 E, 2 U): } p_E=\f13,\ p_U=\f23
+H=-\f13\log_2\f13-\f23\log_2\f23=0.9183\ \text{bits}
+</div></details>
+<details><summary>Information gain dry run (rows 0, 1, 8; split on Field)</summary><div class="m">
+\log_2\f13=-1.5850,\qquad \log_2\f23=-0.5850
+H(D)=0.5283+0.3900=0.9183\ \text{bits}
+\text{Science}=\text{row 0 (E): entropy }0.\qquad \text{Arts}=\text{rows 1, 8 (U, U): entropy }0.
+H_{\text{after}}=\sum_v\f{|D_v|}{|D|}H(D_v)=\f13(0)+\f23(0)=0
+IG(D,A)=H(D)-\sum_v\f{|D_v|}{|D|}H(D_v)
+IG=0.9183-0=0.9183\ \text{bits}
+</div></details>
+<details><summary>Degree on all ten rows</summary><div class="m">
+H(D)=-\f{6}{10}\log_2\f{6}{10}-\f{4}{10}\log_2\f{4}{10}\approx0.9710
+\text{UG }\{0,1,6,8\}:\ 1E/3U\quad \text{PG }\{2,4,7\}:\ 2E/1U\quad \text{PhD }\{3,5,9\}:\ 3E/0U
+H(UG)=-\f14\log_2\f14-\f34\log_2\f34=0.8113
+H(PG)=-\f23\log_2\f23-\f13\log_2\f13=0.9183,\qquad H(PhD)=0
+UG:\ \f{4}{10}H(UG)\approx0.3245,\quad PG:\ \f{3}{10}H(PG)\approx0.2755,\quad PhD:\ \f{3}{10}H(PhD)=0
+H_{\text{after}}(\text{Degree})=\f{4}{10}H(UG)+\f{3}{10}H(PG)+\f{3}{10}H(PhD)=0.6000
+IG(D,\text{Degree})\approx0.9710-0.6000=0.3710\ \text{bits}
+</div></details>
+<details><summary>Field on all ten rows and root choice</summary><div class="m">
+\text{Science }\{0,2,3,6,9\}:\ 4E/1U\qquad \text{Arts }\{1,4,5,7,8\}:\ 2E/3U
+H(\text{Science})=-\f45\log_2\f45-\f15\log_2\f15=0.7219
+H(\text{Arts})=-\f25\log_2\f25-\f35\log_2\f35=0.9710
+H_{\text{after}}(\text{Field})=\f{5}{10}H(\text{Science})+\f{5}{10}H(\text{Arts})\approx0.8464
+IG(D,\text{Field})=H(D)-H_{\text{after}}(\text{Field})\approx0.1245
+\text{Degree: }H_{\text{after}}=0.6000,\ IG=0.3710\qquad \text{Field: }H_{\text{after}}=0.8464,\ IG=0.1245
+\text{Choose Degree as the root (larger information gain)}
+</div></details>
+<details><summary>Finish the ID3 tree</summary><div class="m">
+\text{UG (rows 0, 1, 6, 8): Science = 0 E, 6 U; Arts = 1 U, 8 U}
+H_{\text{after}}(\text{Field}\mid UG)=\f24(1)+\f24(0)=0.5,\qquad IG\approx0.8113-0.5=0.3113
+\text{PG (rows 2, 4, 7): Science = 2 E; Arts = 4 U, 7 E}
+H_{\text{after}}(\text{Field}\mid PG)=\f13(0)+\f23(1)=0.6667,\qquad IG\approx0.2516
+\text{Training accuracy}=\f{8}{10}=80\%\ \text{(rows 0 and 7 wrong); 5 leaves, depth 2}
+</div></details>
+<details><summary>Tree-size comparison (training accuracy)</summary><div class="m">
+\text{One leaf (always E): }\f{6}{10}=60\%
+\text{Degree only: }\f{8}{10}=80\%\ \text{(rows 0 and 4 wrong)}
+\text{Finished ID3 tree: }\f{8}{10}=80\%\ \text{(rows 0 and 7 wrong)}
+</div></details>
+<details><summary>Cost-complexity pruning</summary><div class="m">
+\text{Cost}(T)=R(T)+\alpha L(T)
+T_8:\ 0.10+0.005(8)=0.140
+T_5:\ 0.12+0.005(5)=0.145
+T_2:\ 0.15+0.005(2)=0.160
+T_1:\ 0.20+0.005(1)=0.205
+\alpha=0.005\Rightarrow\text{choose }T_8\ (0.140)
+\alpha=0.010:\ T_5\text{ and }T_2\text{ both }0.170;\ \text{tie rule (fewer leaves)}\Rightarrow T_2
+\alpha=0.020:\ T_2=0.15+0.020(2)=0.190\ \text{(smallest)}
+\alpha=0.060:\ 0.580,\ 0.420,\ 0.270,\ 0.260\Rightarrow\text{single root leaf}
+</div></details>
+<details><summary>Effective alpha (weakest link)</summary><div class="m">
+\text{extra training score}=\text{score as one leaf}-\text{current branch score}
+\text{leaves removed}=\text{current leaves}-1
+\alpha_{\text{eff}}=\f{\text{extra training score}}{\text{leaves removed}}
+\text{Branch A: }\f{0.08-0.02}{3}=0.020
+\text{Branch B: }\f{0.06-0.05}{1}=0.010\ \Rightarrow\ \text{remove B first}
+</div></details>
+<details><summary>Reduced-error pruning counts</summary><div class="m">
+\text{Current tree: }\f{17}{20}=85\%
+\text{Remove A: }\f{17}{20}=85\%\Rightarrow\text{keep}
+\text{Then remove B: }\f{16}{20}=80\%\Rightarrow\text{undo}
+</div></details>
+</section>
+
+<section id="w18">
+<details open><summary>Voting: labels vs probabilities</summary><div class="m">
+\text{Probabilities of class 1: }0.80,\ 0.45,\ 0.40\ \Rightarrow\ \text{labels }1,0,0\ \Rightarrow\ \text{majority}=0
+\text{Average for class 1}=\f{0.80+0.45+0.40}{3}=0.55\Rightarrow\text{class }1
+\text{Model 1 becomes }0.60:\ \f{1.45}{3}=0.4833\Rightarrow\text{class }0\ \text{(labels still }1,0,0)
+</div></details>
+<details><summary>Bootstrap sampling counts</summary><div class="m">
+\text{Total selections}=100\times1{,}000=100{,}000,\qquad \text{distinct source rows}=10{,}000
+\text{max\_samples}=0.2:\ 0.2(10{,}000)=2{,}000\ \text{per tree};\quad 100(2{,}000)=200{,}000\ \text{total draws}
+\text{max\_samples}=0.1:\ 0.1\times10{,}000=1{,}000\ \text{per tree}
+</div></details>
+<details><summary>Bagging prediction</summary><div class="m">
+\text{Regression mean}=\f{68+72+76}{3}=\f{216}{3}=72
+\text{Classification: votes }1,0,0\to0;\qquad 1,1,0\to1
+</div></details>
+<details><summary>Error cancellation</summary><div class="m">
+\text{Opposite errors: }\f{4-4}{2}=0
+\text{Shared errors: }\f{4+4}{2}=4
+\text{Copying each tree ten times keeps the averages at }0\text{ and }+4
+</div></details>
+<details><summary>Out-of-bag accuracy</summary><div class="m">
+\text{Tree 1: A,A,B,C,C}\quad\text{Tree 2: B,B,D,D,E}\quad\text{Tree 3: A,C,C,D,D}
+\text{Selection counts (T1, T2, T3): A }(2,0,1),\ \text{B }(1,2,0),\ \text{C }(2,0,2),\ \text{D }(0,2,2),\ \text{E }(0,1,0)
+\text{OOB answers: A }1,\ \text{B }0,\ \text{C }1,\ \text{D }1,\ \text{E }0\ (\text{Trees 1, 3: }0,0)
+\text{Targets: }1,0,0,1,0\Rightarrow\text{only C wrong}
+\text{OOB accuracy}=\left(\f{4\ \text{correct}}{5\ \text{rows}}\right)\times100=80\%
+\text{Wrong shortcut: }\f56\times100=83.33\%\ \text{(E counted twice)}
+</div></details>
+<details><summary>Permutation importance and class imbalance</summary><div class="m">
+\text{Score drop}=0.88-0.80=0.08\ (8\text{ percentage points})
+\text{Loan data: accuracy}=\f{990}{1{,}000}=99\%,\qquad\text{defaults detected}=\f{0}{10}=0\%
+</div></details>
+<details><summary>Split-search scores (given)</summary><div class="m">
+\text{Node A offers }f_2,f_4:\ f_2=0.24,\ f_4=0.18\Rightarrow f_4\ /\ 0.18
+\text{Node B offers }f_1,f_3:\ f_1=0.12,\ f_3=0.20\Rightarrow f_1\ /\ 0.12
+\text{Random Forest: }f_1=0.12,\ f_2=0.18\Rightarrow f_1
+\text{Extra Trees proposals: }f_1=0.27,\ f_2=0.20\Rightarrow f_2\ /\ 0.20
+</div></details>
+</section>
+
+<section id="w19">
+<details open><summary>Regression boosting: start and residuals</summary><div class="m">
+F_0(x)=\f{10+12+14+16+20+22+24+26}{8}=18
+r_i^{(0)}=y_i-F_0(x_i)
+\text{Residuals: }-8,-6,-4,-2,+2,+4,+6,+8
+</div></details>
+<details><summary>Tree 1 and F1 (&alpha; = 0.5)</summary><div class="m">
+\text{Left mean}=\f{-8-6-4-2}{4}=-5,\qquad \text{Right mean}=\f{2+4+6+8}{4}=+5
+F_1(x)=F_0(x)+\alpha T_1(x)
+X_2=0:\ F_1=18+0.5(-5)=15.5
+X_2=1:\ F_1=18+0.5(+5)=20.5
+r_i^{(1)}=y_i-F_1(x_i):\ -5.5,-3.5,-1.5,+0.5,-0.5,+1.5,+3.5,+5.5
+</div></details>
+<details><summary>Tree 2 and F2</summary><div class="m">
+\text{Left mean}=\f{-5.5-3.5-1.5}{3}=-3.5
+\text{Right mean}=\f{0.5-0.5+1.5+3.5+5.5}{5}=+2.1
+F_2(x)=F_1(x)+0.5\,T_2(x)
+15.5+0.5(-3.5)=13.75,\quad 15.5+0.5(2.1)=16.55,\quad 20.5+0.5(2.1)=21.55
+X_1=4:\ \text{error moves from }0.5\text{ to }0.55\ (y=16)
+r^{(2)}=Y-F_2:\ -3.75,-1.75,+0.25,-0.55,-1.55,+0.45,+2.45,+4.45
+X_1=2:\ 12-13.75=-1.75;\quad X_1=4:\ 16-16.55=-0.55;\quad X_1=8:\ 26-21.55=+4.45
+</div></details>
+<details><summary>Additive model</summary><div class="m">
+F_1(x)=F_0(x)+\alpha T_1(x)
+F_2(x)=F_0(x)+\alpha T_1(x)+\alpha T_2(x)
+F_4(x)=F_0(x)+\alpha T_1(x)+\alpha T_2(x)+\alpha T_3(x)+\alpha T_4(x)
+F_m(x)=F_{m-1}(x)+\alpha T_m(x)
+F_M(x)=F_0(x)+\alpha\sum_{m=1}^{M}T_m(x)
+F_m(x)=F_{m-1}(x)+\alpha\gamma_m h_m(x)
+X_1=6,\ X_2=1:\ 18+0.5(5)+0.5(2.1)=21.55
+</div></details>
+<details><summary>Gradient idea: squared loss</summary><div class="m">
+\theta_{\text{new}}=\theta_{\text{old}}-\alpha\nabla L
+L=\f12(y-F)^2
+\f{\partial L}{\partial F}=\f12\cdot2(y-F)\cdot(-1)=F-y
+-\f{\partial L}{\partial F}=y-F\quad\text{(the residual)}
+</div></details>
+<details><summary>Classification: BCE gradient</summary><div class="m">
+p(x)=\sigma(F(x))=\f{1}{1+e^{-F(x)}}
+L_i=-\left[y_i\ln p_i+(1-y_i)\ln(1-p_i)\right]
+\f{\partial L}{\partial p}=-\f{y}{p}+\f{1-y}{1-p},\qquad \f{\partial p}{\partial F}=p(1-p)
+\f{\partial L}{\partial F}=\f{\partial L}{\partial p}\times\f{\partial p}{\partial F}=\left(-\f{y}{p}+\f{1-y}{1-p}\right)p(1-p)
+=-y(1-p)+(1-y)p
+=-y+yp+p-yp
+=p-y
+r=-\f{\partial L}{\partial F}=y-p
+</div></details>
+<details><summary>Classification: start and round 1 (hours 1 to 4, y = 0, 0, 1, 1)</summary><div class="m">
+F_0(x)=\ln\left(\f{N_1}{N_0}\right)=\ln\left(\f22\right)=0
+p^{(0)}=\sigma(0)=\f{1}{1+1}=0.5
+r_i^{(0)}=y_i-p_i^{(0)}:\ -0.5,-0.5,+0.5,+0.5
+\gamma_j=\f{\sum_{i\in R_j}r_i}{\sum_{i\in R_j}p_i(1-p_i)}
+\text{Each row: }0.5(1-0.5)=0.25
+\text{Left: }\gamma_1=\f{-0.5+(-0.5)}{0.25+0.25}=\f{-1}{0.5}=-2
+\text{Right: }\gamma_2=\f{0.5+0.5}{0.25+0.25}=\f{1}{0.5}=+2
+F_1(x)=F_0(x)+\alpha\gamma_j
+\text{Left: }0+0.5(-2)=-1,\qquad \text{Right: }0+0.5(2)=+1
+</div></details>
+<details><summary>Probabilities and next targets</summary><div class="m">
+X\le2.5:\ p^{(1)}=\sigma(-1)=\f{1}{1+e^{1}}\approx0.269
+X\gt2.5:\ p^{(1)}=\sigma(+1)=\f{1}{1+e^{-1}}\approx0.731
+r_i^{(1)}=y_i-p_i^{(1)}
+X=1:\ \gamma=-2\to F_1=0+0.5(-2)=-1\to p=\sigma(-1)\approx0.269\to r^{(1)}=0-0.269=-0.269
+\text{Passing rows: }1-0.731=+0.269
+F_M(x)=F_0(x)+\alpha\sum_{m=1}^{M}T_m(x);\qquad\text{predict class 1 if }p\gt0.5\ (\text{tie }0.5\to0)
+</div></details>
+</section>
+
+<section id="w21">
+<details open><summary>Neighborhood distance (&epsilon; = 2)</summary><div class="m">
+A(0,0),\ B(1,1),\ C(3,0)
+d(A,B)=\sqrt{(1-0)^2+(1-0)^2}=\sqrt2\approx1.41\le2\Rightarrow\text{neighbor}
+d(A,C)=3\gt2\Rightarrow\text{not a neighbor}
+N_2(A)=\{A,B\}
+</div></details>
+<details><summary>Core test and counting</summary><div class="m">
+\text{Core: }|N_\varepsilon(p)|\ge\text{MinPts}\ (\text{including itself})
+\text{MinPts}=4,\ \text{3 other neighbors: }3+1=4\ge4\Rightarrow\text{Core}
+\text{Grid (}\varepsilon=1.5\text{): horizontal/vertical }d=1;\ \text{diagonal }d=\sqrt{1^2+1^2}=\sqrt2\approx1.41\le1.5
+</div></details>
+<details><summary>11-point run (&epsilon; = 1.5, MinPts = 3)</summary><div class="m">
+A(1,1):\ \{A,B,C\}=3\to\text{Core, Cluster 0}
+B(2,1):\ \{A,B,C,D\}=4\to\text{Core, adds D}
+C(1,2):\ \{A,B,C\}=3\to\text{Core}
+D(3,1):\ \{B,D,E\}=3\to\text{Core, adds E}
+E(4,1):\ \{D,E\}=2\to\text{Border of Cluster 0}
+F(5,4):\ \{F\}=1\to\text{Noise}
+G(7,4):\ \{G,H,I\}=3\to\text{Core, Cluster 1}
+H(8,4):\ \{G,H,I,J\}=4\to\text{Core, adds J}
+I(7,5):\ \{G,H,I\}=3\to\text{Core}
+J(9,4):\ \{H,J\}=2\to\text{Border of Cluster 1}
+K(8,1):\ \{K\}=1\to\text{Noise}
+\text{Cluster 0}=\{A,B,C,D,E\},\quad \text{Cluster 1}=\{G,H,I,J\},\quad \text{Noise}=\{F,K\}
+\text{Start at E: }|N(E)|=2\lt3\to\text{temporary Noise; later rescued by Core D as Border}
+</div></details>
+<details><summary>1D dry run (&epsilon; = 1.5, MinPts = 3)</summary><div class="m">
+P_1=0.0:\ \{P_1,P_2\}=2\to\text{noise for now; rescued by Core }P_2\text{ as Border}
+P_2=1.2:\ \{P_1,P_2,P_3\}=3\to\text{Core, Cluster 0}
+P_3=2.2:\ \{P_2,P_3,P_4\}=3\to\text{Core, adds }P_4
+P_4=3.5:\ \{P_3,P_4\}=2\to\text{Border}
+P_5=9.0:\ \{P_5,P_6\}=2\to\text{Noise}
+P_6=9.8:\ \{P_5,P_6\}=2\to\text{Noise}
+</div></details>
+<details><summary>Density reachability definitions</summary><div class="m">
+\text{Directly density-reachable: }d(p,q)\le\varepsilon\ \text{ and }\ |N_\varepsilon(p)|\ge\text{MinPts}
+\text{Chain: }p=p_1,p_2,\dots,p_n=q,\ \text{each }p_{i+1}\text{ directly density-reachable from }p_i
+\text{Density-connected: a Core point }O\text{ exists with }p,q\text{ both density-reachable from }O
+\text{Cluster 0 link: }A\to B\to D\to E,\ \text{although }d(A,E)=3\gt1.5
+</div></details>
+<details><summary>GMM soft membership (figure values)</summary><div class="m">
+x^*\text{ in overlap: }32\%\text{ Cluster A},\ 68\%\text{ Cluster B},\ 0\%\text{ Cluster C}
+\text{Point }P:\ 45\%,\ 35\%,\ 20\%\quad(\text{total}=100\%)
+</div></details>
+</section>
+</main>
+<script>
+var T=[["w16","WS 16: Decision Trees"],["w17","WS 17: ID3 and Pruning"],["w18","WS 18: Ensembles"],["w19","WS 19: Boosting"],["w21","WS 21: DBSCAN and GMM"]];
+var nav=document.getElementById("nav");
+function show(id){T.forEach(function(t){document.getElementById(t[0]).classList.toggle("on",t[0]===id)});
+[].forEach.call(nav.children,function(b){b.classList.toggle("on",b.dataset.id===id)});filter()}
+T.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.dataset.id=t[0];b.onclick=function(){show(t[0])};nav.appendChild(b)});
+function filter(){var v=document.getElementById("q").value.toLowerCase();
+[].forEach.call(document.querySelectorAll("section.on details"),function(d){var s=d.querySelector("summary").textContent.toLowerCase();d.style.display=s.indexOf(v)>-1?"":"none"})}
+document.getElementById("q").oninput=filter;
+function setAll(o){[].forEach.call(document.querySelectorAll("section.on details"),function(d){if(d.style.display!=="none")d.open=o})}
+document.getElementById("ex").onclick=function(){setAll(true)};
+document.getElementById("co").onclick=function(){setAll(false)};
+T.forEach(function(t){var n=t[0].slice(1);[].forEach.call(document.querySelectorAll("#"+t[0]+" summary"),function(s,i){var b=document.createElement("b");b.textContent=n+"."+(i+1);s.insertBefore(b,s.firstChild)})});
+[].forEach.call(document.querySelectorAll(".m"),function(m){var L=m.textContent.split("\n").map(function(x){return x.trim()}).filter(Boolean);m.textContent="\\[\\begin{array}{l}"+L.join("\\\\[5pt]")+"\\end{array}\\]"});
+show("w16");
+if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise()}
+</script>
+</body></html>

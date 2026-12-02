@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AML Derivations Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{box-sizing:border-box;--bg:#FDF8EC;--card:#EEE8D4;--bd:#E3DCC6;--tx:#151515;--ink:#2C2C2C;--y:#FFBB1E;--p:#7451AE;--pt:#ECE5F5;--yt:#FFF0C7;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Inter Tight',system-ui,sans-serif;font-weight:500;letter-spacing:-.01em;line-height:1.5}
+.w{max-width:960px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:30px;font-weight:500;letter-spacing:-.03em;margin:0 0 4px}
+.sub{margin:0 0 20px;opacity:.7}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px}
+.track{flex:1;height:4px;background:var(--card);border-radius:2px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--p)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{font:inherit;font-size:14px;background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:7px 14px;border-radius:2px;cursor:pointer}
+.pill:hover,.pill.on{background:var(--y);border-color:var(--y)}
+.pill:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.btn{font:inherit;font-size:14px;background:var(--ink);color:#fff;border:0;padding:8px 14px;border-radius:2px;cursor:pointer}
+.btn:hover{background:var(--y);color:var(--tx)}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ico{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.head h2{font-size:22px;font-weight:500;letter-spacing:-.025em;margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:2px;padding:16px 18px;margin-bottom:14px}
+.ct{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.num{background:var(--ink);color:#fff;padding:2px 8px;border-radius:2px;font-size:13px}
+.ct h3{margin:0;font-size:17px;font-weight:500;flex:1;min-width:160px}
+.chip{font:inherit;font-size:12px;background:#fff;border:1px solid var(--bd);border-radius:2px;padding:3px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--tx)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--y);display:inline-block}
+.chip.done i{background:var(--p)}
+ol{margin:0;padding-left:0;list-style:none;counter-reset:s}
+li{counter-increment:s;padding:8px 0 8px 34px;position:relative;border-top:1px solid var(--bd)}
+li:first-child{border-top:0}
+li:before{content:counter(s);position:absolute;left:0;top:9px;width:22px;height:22px;border:1px solid var(--ink);border-radius:2px;font-size:12px;display:flex;align-items:center;justify-content:center}
+.t{font-size:14.5px}
+.m{overflow-x:auto;max-width:100%;padding:2px 0}
+.note{background:var(--pt);border-radius:2px;padding:8px 12px;font-size:14px;margin-top:6px}
+.key{background:var(--yt);border-radius:2px;padding:8px 12px;font-size:14px;margin-top:6px}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light}}
+</style></head>
+<body><div class="w">
+<h1>AML Derivations Dashboard</h1>
+<p class="sub">Derivations from Worksheets 0 to 5, as given in the PDFs.</p>
+<div class="prog"><span id="pt">0 of 0 done</span><div class="track"><div class="bar" id="bar"></div></div><button class="btn" id="rs">Reset</button></div>
+<div class="nav" id="nav"></div>
+<div id="out"></div>
+</div>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script>
+const R=String.raw;
+// step = [text, latex]; kind 'k' = key insight, 'n' = note
+const S=[
+{n:0,t:"Setting the Foundation",d:[
+{t:"The paradigm flip",s:[
+[R`Traditional Programming:`,R`\text{Data}+\text{Rules}\rightarrow\text{Answers}`],
+[R`Machine Learning:`,R`\text{Data}+\text{Answers}\rightarrow\text{Rules}`]]}]},
+{n:1,t:"ML Project Lifecycle, Part 1",d:[
+{t:"Min-Max scaling (normalization)",s:[
+[R`Formula, maps to [0, 1]:`,R`X_{scaled}=\dfrac{X-X_{min}}{X_{max}-X_{min}}`],
+[R`Dataset X = [10, 20, 30, 40, 50], X_min = 10, X_max = 50:`,R`X=10:\ \dfrac{10-10}{50-10}=0.0\qquad X=30:\ \dfrac{30-10}{50-10}=0.5\qquad X=50:\ \dfrac{50-10}{50-10}=1.0`]]},
+{t:"Z-score standardization",s:[
+[R`Formula, mean to 0 and std to 1:`,R`Z=\dfrac{X-\mu}{\sigma}`],
+[R`Dataset X = [2, 4, 6, 8, 10]:`,R`\mu=6,\quad \sigma=2\sqrt2\approx2.83`],
+[R`Scaled values:`,R`z_{2}=\dfrac{2-6}{2.83}\approx-1.41\qquad z_{6}=\dfrac{6-6}{2.83}=0\qquad z_{10}=\dfrac{10-6}{2.83}\approx1.41`]]},
+{t:"Max absolute scaling",s:[
+[R`Formula, maps to [-1, 1]:`,R`X_{scaled}=\dfrac{X}{\max(|X|)}`]]},
+{t:"Robust scaling (full walkthrough)",s:[
+[R`Formula:`,R`X_{scaled}=\dfrac{X-\text{Median}}{Q_3-Q_1},\qquad IQR=Q_3-Q_1`],
+[R`Dataset X = [100, 150, 200, 250, 50000]. Sort:`,R`[100,\ 150,\ 200,\ 250,\ 50000]`],
+[R`Median (Q2):`,R`200`],
+[R`Q1 (median of lower half [100, 150]):`,R`125`],
+[R`Q3 (median of upper half [250, 50000]):`,R`25125`],
+[R`IQR:`,R`IQR=25125-125=25000`],
+[R`Scale X = 100:`,R`\dfrac{100-200}{25000}=-0.004`],
+[R`Scale X = 50000:`,R`\dfrac{50000-200}{25000}=1.992`]]}]},
+{n:2,t:"ML Project Lifecycle, Part 2",d:[
+{t:"Multiple linear regression model",s:[
+[R`Prediction equation:`,R`\hat y=w_0+w_1x_1+w_2x_2`],
+[R`w_1, w_2 are weights, w_0 is the intercept (baseline when all inputs are zero).`]]},
+{t:"Loss function: Mean Squared Error",s:[
+[R`Definition:`,R`MSE=\dfrac1n\sum_{i=1}^{n}(y_i-\hat y_i)^2`],
+[R`The error is squared so negatives do not cancel positives. Goal: MSE approaches 0.`]]},
+{t:"Training loop with gradient descent",s:[
+[R`Initialize: set random parameter values.`],
+[R`Forward pass:`,R`\hat y=w_0+w_1x_1+w_2x_2`],
+[R`Compute loss (MSE).`],
+[R`Backward pass: calculate the slope and adjust weights downhill.`],
+[R`Convergence check: if loss is flat, stop; otherwise repeat from step 2.`]]}]},
+{n:3,t:"Simple Linear Regression with OLS",d:[
+{t:"Model, residual and squared-error loss",s:[
+[R`Straight-line model:`,R`\hat y=m\,x+c`],
+[R`Predicted value for the i-th point:`,R`\hat y_i=m x_i+c`],
+[R`Residual:`,R`e_i=y_i-\hat y_i=y_i-(m x_i+c)`],
+[R`Practice: for \(\hat y=10x-30\) at (8.0, 50):`,R`\hat y=10(8.0)-30=50,\qquad e=50-50=0`],
+[R`Squared-error loss used in OLS:`,R`E(m,c)=\sum_{i=1}^{n}e_i^2=\sum_{i=1}^{n}(y_i-m x_i-c)^2`]]},
+{t:"Why signed and absolute error are not used",s:[
+[R`Signed error cancels. Errors +10, +5, +4, -10, -3, -6:`,R`\sum e_i=10+5+4-10-3-6=0`],
+[R`Absolute error derivative:`,R`\dfrac{d}{de}|e|=-1\ (e<0),\qquad \dfrac{d}{de}|e|=+1\ (e>0)`],
+[R`At e = 0 the derivative is undefined (sharp corner), which blocks the clean OLS derivation.`],
+[R`Penalty comparison:`,R`e=3:\ |e|=3,\ e^2=9\qquad e=5:\ |e|=5,\ e^2=25\qquad e=20:\ |e|=20,\ e^2=400`]]},
+{t:"Intercept c (Equation 1)",s:[
+[R`Start from:`,R`E(m,c)=\sum_{i=1}^{n}(y_i-m x_i-c)^2`],
+[R`Take the partial derivative with respect to c and set it to zero:`,R`\dfrac{\partial E}{\partial c}=0`],
+[R`Chain rule with \(r_i=y_i-m x_i-c\):`,R`\dfrac{\partial}{\partial c}r_i^2=2r_i\dfrac{\partial r_i}{\partial c},\qquad \dfrac{\partial r_i}{\partial c}=-1`],
+[R`Therefore:`,R`\dfrac{\partial E}{\partial c}=-2\sum_{i=1}^{n}(y_i-m x_i-c)`],
+[R`Set to zero and divide by -2:`,R`\sum_{i=1}^{n}(y_i-m x_i-c)=0`],
+[R`Separate the summation (c is added to itself n times):`,R`\sum y_i-m\sum x_i-nc=0`],
+[R`Solve for c using the sample means:`,R`c=\dfrac1n\sum y_i-m\,\dfrac1n\sum x_i`],
+[R`Equation 1:`,R`c=\bar y-m\bar x`],
+[R`Insight: the best-fit OLS line always passes through the point \((\bar x,\bar y)\).`]]},
+{t:"Slope m (Equation 2)",s:[
+[R`Substitute \(c=\bar y-m\bar x\):`,R`E(m)=\sum_{i=1}^{n}\big(y_i-(m x_i+\bar y-m\bar x)\big)^2=\sum_{i=1}^{n}\big((y_i-\bar y)-m(x_i-\bar x)\big)^2`],
+[R`Shorthand, \(a_i=y_i-\bar y\) and \(b_i=x_i-\bar x\):`,R`E(m)=\sum_{i=1}^{n}(a_i-m b_i)^2`],
+[R`Differentiate with respect to m:`,R`\dfrac{dE}{dm}=\sum 2(a_i-m b_i)(-b_i)=-2\sum b_i(a_i-m b_i)`],
+[R`Set to zero and divide by -2:`,R`\sum b_i(a_i-m b_i)=0`],
+[R`Expand:`,R`\sum b_i a_i-m\sum b_i^2=0`],
+[R`Solve for m:`,R`m=\dfrac{\sum b_i a_i}{\sum b_i^2}`],
+[R`Equation 2:`,R`m=\dfrac{\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^{n}(x_i-\bar x)^2}`],
+[R`The slope is undefined if every x_i is identical, because the denominator becomes 0.`]]},
+{t:"OLS by hand: Study Hours vs Quiz Score",s:[
+[R`Data (x, y): (1, 25), (3, 40), (5, 55), (7, 65), (9, 80). Means:`,R`\bar x=5,\qquad \bar y=53`],
+[R`Products \((x_i-\bar x)(y_i-\bar y)\) for P, Q, R, S, T:`,R`112,\ 26,\ 0,\ 24,\ 108`],
+[R`Squares \((x_i-\bar x)^2\):`,R`16,\ 4,\ 0,\ 4,\ 16`],
+[R`Sums:`,R`\sum(x_i-\bar x)(y_i-\bar y)=270,\qquad \sum(x_i-\bar x)^2=40`],
+[R`Slope:`,R`m=\dfrac{270}{40}=6.75`],
+[R`Intercept:`,R`c=53-6.75\times5=19.25`],
+[R`Final model:`,R`\hat y=6.75x+19.25`],
+[R`Prediction at x = 6:`,R`\hat y=6.75\times6+19.25=59.75`],
+[R`Check at the mean:`,R`\hat y(\bar x)=6.75(5)+19.25=53=\bar y`]]}]},
+{n:4,t:"Multiple Linear Regression with OLS",d:[
+{t:"Prediction equations and matrix form",s:[
+[R`MLR with m features:`,R`\hat y=\beta_0+\beta_1x_1+\beta_2x_2+\cdots+\beta_mx_m`],
+[R`For the i-th data point:`,R`\hat y_i=\beta_0+\beta_1x_{i1}+\beta_2x_{i2}+\cdots+\beta_mx_{im}`],
+[R`All predictions as a column vector, stacked as the design matrix times the parameter vector:`,R`\hat{\mathbf y}=\begin{bmatrix}1&x_{11}&\cdots&x_{1m}\\1&x_{21}&\cdots&x_{2m}\\\vdots&\vdots&&\vdots\\1&x_{n1}&\cdots&x_{nm}\end{bmatrix}\begin{bmatrix}\beta_0\\\beta_1\\\vdots\\\beta_m\end{bmatrix}`],
+[R`Compact form (X is n by m+1, beta is m+1 by 1):`,R`\hat{\mathbf y}=X\boldsymbol\beta`],
+[R`Practice: model \(\hat y=10+5x_1+2x_2\), Arjun (8, 6):`,R`\begin{bmatrix}1&8&6\end{bmatrix}\begin{bmatrix}10\\5\\2\end{bmatrix}=10+5(8)+2(6)=62`]]},
+{t:"Residual vector and loss",s:[
+[R`Residual and total squared error:`,R`e_i=y_i-\hat y_i,\qquad L=\sum_{i=1}^{n}(y_i-\hat y_i)^2`],
+[R`Residual vector:`,R`\mathbf e=\mathbf y-\hat{\mathbf y}`],
+[R`Multiply by the transpose:`,R`\mathbf e^\top\mathbf e=(y_1-\hat y_1)^2+(y_2-\hat y_2)^2+\cdots+(y_n-\hat y_n)^2=\sum_{i=1}^{n}(y_i-\hat y_i)^2`],
+[R`Substituting \(\mathbf e=\mathbf y-X\boldsymbol\beta\):`,R`L(\boldsymbol\beta)=(\mathbf y-X\boldsymbol\beta)^\top(\mathbf y-X\boldsymbol\beta)`]]},
+{t:"Expanding the loss function (Equation 1)",s:[
+[R`Transpose of a difference:`,R`(\mathbf y-X\boldsymbol\beta)^\top=\mathbf y^\top-\boldsymbol\beta^\top X^\top`],
+[R`Expand:`,R`L(\boldsymbol\beta)=\mathbf y^\top\mathbf y-\mathbf y^\top X\boldsymbol\beta-\boldsymbol\beta^\top X^\top\mathbf y+\boldsymbol\beta^\top X^\top X\boldsymbol\beta`],
+[R`Middle terms are equal scalars (transpose of a scalar is itself):`,R`\mathbf y^\top X\boldsymbol\beta=\boldsymbol\beta^\top X^\top\mathbf y`],
+[R`Equation 1:`,R`L(\boldsymbol\beta)=\mathbf y^\top\mathbf y-2\,\mathbf y^\top X\boldsymbol\beta+\boldsymbol\beta^\top X^\top X\boldsymbol\beta`],
+[R`Numeric check, \(X=\begin{bmatrix}1&2\\1&3\end{bmatrix}\), \(\mathbf y=\begin{bmatrix}5\\7\end{bmatrix}\), \(\boldsymbol\beta=\begin{bmatrix}1\\1\end{bmatrix}\):`,R`X\boldsymbol\beta=\begin{bmatrix}3\\4\end{bmatrix},\ \mathbf e=\begin{bmatrix}2\\3\end{bmatrix},\ \mathbf e^\top\mathbf e=13;\quad 74-2(43)+25=13`]]},
+{t:"Identity 1: derivative of a constant",s:[
+[R`If f(beta) = c does not depend on beta:`,R`\dfrac{\partial f}{\partial\boldsymbol\beta}=\mathbf 0`],
+[R`Applied to the loss (Equation 2):`,R`\dfrac{\partial(\mathbf y^\top\mathbf y)}{\partial\boldsymbol\beta}=\mathbf 0`]]},
+{t:"Identity 2: derivative of a linear form",s:[
+[R`Given \(f(\boldsymbol\beta)=\mathbf a^\top\boldsymbol\beta=a_0\beta_0+a_1\beta_1+\cdots+a_m\beta_m\):`,R`\dfrac{\partial f}{\partial\beta_0}=a_0,\ \dfrac{\partial f}{\partial\beta_1}=a_1,\ \ldots,\ \dfrac{\partial f}{\partial\beta_m}=a_m`],
+[R`Stacked:`,R`\dfrac{\partial(\mathbf a^\top\boldsymbol\beta)}{\partial\boldsymbol\beta}=\mathbf a`],
+[R`Applied to the loss, with \(\mathbf a=-2X^\top\mathbf y\) (Equation 3):`,R`\dfrac{\partial(-2\,\mathbf y^\top X\boldsymbol\beta)}{\partial\boldsymbol\beta}=-2X^\top\mathbf y`]]},
+{t:"Identity 3: derivative of a quadratic form",s:[
+[R`Let \(A=\begin{bmatrix}a_{11}&a_{12}\\a_{12}&a_{22}\end{bmatrix}\), \(\boldsymbol\beta=[\beta_1,\beta_2]^\top\). Step 1:`,R`A\boldsymbol\beta=[a_{11}\beta_1+a_{12}\beta_2,\ a_{12}\beta_1+a_{22}\beta_2]^\top`],
+[R`Step 2:`,R`\boldsymbol\beta^\top A\boldsymbol\beta=a_{11}\beta_1^2+2a_{12}\beta_1\beta_2+a_{22}\beta_2^2`],
+[R`Step 3:`,R`\dfrac{\partial f}{\partial\beta_1}=2a_{11}\beta_1+2a_{12}\beta_2,\qquad \dfrac{\partial f}{\partial\beta_2}=2a_{12}\beta_1+2a_{22}\beta_2`],
+[R`Step 4, stack and factor:`,R`\dfrac{\partial(\boldsymbol\beta^\top A\boldsymbol\beta)}{\partial\boldsymbol\beta}=2A\boldsymbol\beta`],
+[R`Symmetry of \(X^\top X\):`,R`(X^\top X)^\top=X^\top(X^\top)^\top=X^\top X`],
+[R`Applied to the loss (Equation 4):`,R`\dfrac{\partial(\boldsymbol\beta^\top X^\top X\boldsymbol\beta)}{\partial\boldsymbol\beta}=2X^\top X\boldsymbol\beta`],
+[R`Practice, \(A=\begin{bmatrix}2&1\\1&3\end{bmatrix}\):`,R`f=2\beta_1^2+2\beta_1\beta_2+3\beta_2^2,\ \ \nabla f=\begin{bmatrix}4\beta_1+2\beta_2\\2\beta_1+6\beta_2\end{bmatrix}=2A\boldsymbol\beta`]]},
+{t:"Normal Equation and closed-form OLS",s:[
+[R`Differentiate Equation 1 using Equations 2, 3, 4:`,R`\dfrac{\partial L}{\partial\boldsymbol\beta}=0-2X^\top\mathbf y+2X^\top X\boldsymbol\beta`],
+[R`Set to zero:`,R`-2X^\top\mathbf y+2X^\top X\boldsymbol\beta=0`],
+[R`Rearrange (Normal Equation):`,R`X^\top X\boldsymbol\beta=X^\top\mathbf y`],
+[R`Multiply both sides by \((X^\top X)^{-1}\):`,R`\boldsymbol\beta^*=(X^\top X)^{-1}X^\top\mathbf y`]]},
+{t:"Cost of matrix inversion",s:[
+[R`Gauss-Jordan on the augmented matrix [A | I], three nested loops: outer k pivots, middle k rows, inner about 2k elements.`],
+[R`Total:`,R`k\times k\times2k=2k^3\ \rightarrow\ O(k^3)`],
+[R`For m = 10,000 features:`,R`10{,}000^3=10^{12}\text{ operations}`],
+[R`Practice, m = 100,000 at \(10^9\) operations per second:`,R`(100{,}000)^3=10^{15}\text{ ops},\quad \text{time}\approx10^{6}\text{ s}\approx11.6\text{ days}`]]},
+{t:"OLS by hand: three students",s:[
+[R`Data: A (1, 0, 2), B (0, 1, 3), C (1, 1, 6).`,R`X=\begin{bmatrix}1&1&0\\1&0&1\\1&1&1\end{bmatrix},\quad \mathbf y=\begin{bmatrix}2\\3\\6\end{bmatrix}`],
+[R`Transpose:`,R`X^\top=\begin{bmatrix}1&1&1\\1&0&1\\0&1&1\end{bmatrix}`],
+[R`Product:`,R`X^\top X=\begin{bmatrix}3&2&2\\2&2&1\\2&1&2\end{bmatrix}`],
+[R`Right-hand side:`,R`X^\top\mathbf y=\begin{bmatrix}11\\8\\9\end{bmatrix}`],
+[R`Determinant:`,R`\det(X^\top X)=3(4-1)-2(4-2)+2(2-4)=1`],
+[R`Inverse:`,R`(X^\top X)^{-1}=\begin{bmatrix}3&-2&-2\\-2&2&1\\-2&1&2\end{bmatrix}`],
+[R`Solve:`,R`\boldsymbol\beta^*=\begin{bmatrix}-1\\3\\4\end{bmatrix}`],
+[R`Final model:`,R`\hat y=-1+3x_1+4x_2`],
+[R`Verify:`,R`A:\ -1+3(1)+4(0)=2\quad B:\ -1+3(0)+4(1)=3\quad C:\ -1+3(1)+4(1)=6`]]}]},
+{n:5,t:"Batch Gradient Descent",d:[
+{t:"Gradient descent update rule",s:[
+[R`Single parameter:`,R`\theta_{new}=\theta_{old}-\alpha\left.\dfrac{dL}{d\theta}\right|_{\theta_{old}}`],
+[R`Coordinate-wise, computed at the old values and updated simultaneously:`,R`\theta_{j,new}=\theta_{j,old}-\alpha\left.\dfrac{\partial L}{\partial\theta_j}\right|_{\theta_{old}},\quad j=0,1,\ldots,m`],
+[R`Gradient vector:`,R`\nabla L=\begin{bmatrix}\partial L/\partial\theta_0\\\partial L/\partial\theta_1\\\vdots\\\partial L/\partial\theta_m\end{bmatrix}`],
+[R`Vector form:`,R`\theta_{new}=\theta_{old}-\alpha\nabla L(\theta_{old})`]]},
+{t:"Batch GD for MSE: gradient derivation",s:[
+[R`MSE loss:`,R`L(\theta)=\dfrac1m(X\theta-y)^\top(X\theta-y)=\dfrac1m\|X\theta-y\|_2^2`],
+[R`Expand:`,R`L(\theta)=\dfrac1m\left[y^\top y-2y^\top X\theta+\theta^\top X^\top X\theta\right]`],
+[R`Differentiate:`,R`\nabla L=\dfrac1m\left[0-2X^\top y+2X^\top X\theta\right]`],
+[R`Factor:`,R`\nabla L=\dfrac2m X^\top(X\theta-y)`],
+[R`Update rule:`,R`\theta:=\theta-\alpha\,\dfrac2m X^\top(X\theta-y)`]]},
+{t:"Worked example, epoch 1",s:[
+[R`Students (hours, attendance, score): (2, 60, 35), (4, 80, 55), (6, 90, 70). m = 3, \(\theta=\mathbf 0\), \(\alpha=0.0001\).`,R`X=\begin{bmatrix}1&2&60\\1&4&80\\1&6&90\end{bmatrix},\quad y=\begin{bmatrix}35\\55\\70\end{bmatrix}`],
+[R`Predictions and residual vector:`,R`X\theta=\begin{bmatrix}0\\0\\0\end{bmatrix},\qquad X\theta-y=\begin{bmatrix}-35\\-55\\-70\end{bmatrix}`],
+[R`Matrix product:`,R`X^\top(X\theta-y)=\begin{bmatrix}-160\\-710\\-12800\end{bmatrix}`],
+[R`Gradient:`,R`\nabla L=\dfrac23\begin{bmatrix}-160\\-710\\-12800\end{bmatrix}=\begin{bmatrix}-106.67\\-473.33\\-8533.33\end{bmatrix}`],
+[R`Update:`,R`\theta_{new}=\begin{bmatrix}0\\0\\0\end{bmatrix}-0.0001\begin{bmatrix}-106.67\\-473.33\\-8533.33\end{bmatrix}=\begin{bmatrix}0.011\\0.047\\0.853\end{bmatrix}`]]},
+{t:"Worked example, epoch 2 predictions",s:[
+[R`With \(\theta=[0.011,\,0.047,\,0.853]^\top\):`,R`\hat y_1=1(0.011)+2(0.047)+60(0.853)=51.285`],
+[R``,R`\hat y_2=1(0.011)+4(0.047)+80(0.853)=68.439`],
+[R``,R`\hat y_3=1(0.011)+6(0.047)+90(0.853)=77.063`],
+[R`Residuals \(\hat y-y\):`,R`\begin{bmatrix}51.285-35\\68.439-55\\77.063-70\end{bmatrix}=\begin{bmatrix}16.285\\13.439\\7.063\end{bmatrix}`]]},
+{t:"Validation loss for learning-rate selection",s:[
+[R`Definition:`,R`L_{val}=\dfrac1{m_{val}}\sum_{i=1}^{m_{val}}(y_i-\hat y_i)^2`],
+[R`Dry run, residuals 2, -1, 3:`,R`L_{val}=\dfrac{2^2+(-1)^2+3^2}{3}=\dfrac{14}{3}\approx4.67`],
+[R`Runs: \(\alpha=0.1\to18.4\), \(\alpha=0.01\to6.2\), \(\alpha=0.001\to9.7\). Select \(\alpha=0.01\), the lowest validation loss.`]]}]}
+];
+const KEY='aml_done';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let cur=0;const total=S.reduce((a,s)=>a+s.d.length,0);
+const nav=document.getElementById('nav'),out=document.getElementById('out');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+function prog(){const c=Object.keys(done).filter(k=>done[k]).length;document.getElementById('pt').textContent=c+' of '+total+' done';document.getElementById('bar').style.width=(c/total*100)+'%'}
+function renderNav(){nav.innerHTML='';S.forEach((s,i)=>{const b=document.createElement('button');b.className='pill'+(i===cur?' on':'');b.textContent='Sheet '+s.n;b.onclick=()=>{cur=i;render()};nav.appendChild(b)})}
+function render(){renderNav();const s=S[cur];let h='<div class="head"><div class="ico">'+s.n+'</div><h2>Sheet '+s.n+': '+s.t+'</h2></div>';
+s.d.forEach((d,j)=>{const id=s.n+'.'+(j+1);const dn=done[id];
+h+='<div class="card"><div class="ct"><span class="num">'+id+'</span><h3>'+d.t+'</h3><button class="chip'+(dn?' done':'')+'" data-id="'+id+'"><i></i>'+(dn?'Done':'Pending')+'</button></div><ol>';
+d.s.forEach(p=>{h+='<li>'+(p[0]?'<div class="t">'+p[0]+'</div>':'')+(p[1]?'<div class="m">$$'+p[1]+'$$</div>':'')+'</li>'});
+h+='</ol></div>'});
+out.innerHTML=h;out.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{done[c.dataset.id]=!done[c.dataset.id];save();render()});
+prog();typeset()}
+function typeset(){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([out])}else setTimeout(typeset,150)}
+document.getElementById('rs').onclick=()=>{done={};save();render()};
+render();
+</script></body></html>

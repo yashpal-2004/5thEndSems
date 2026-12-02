@@ -1,0 +1,351 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AML Derivations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+/* Layout: summary tiles (one per lecture) → filter/search bar → numbered derivation cards grouped by lecture */
+:root{
+  --bg:#FDF8EC; --surface:#EEE8D4; --line:#E3DCC6; --text:#151515; --ink:#2C2C2C; --muted:#5E5948; --eqbg:#FDF8EC;
+  --yellow:#FFBB1E; --purple:#7451AE;
+  --c11:#7451AE; --c12:#FFBB1E; --c13:#2C2C2C; --c14:#7451AE; --c15:#FFBB1E;
+  --font-body:'Inter Tight','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Inter Tight','Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:22px;min-width:0}
+h1{font-family:var(--font-head);font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0;font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile:hover{background:var(--yellow);border-color:var(--yellow)}
+.tile:focus-visible,.chip:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tile[aria-pressed="true"]{background:var(--yellow);border-color:var(--ink)}
+.tile .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.dot{width:9px;height:9px;border-radius:2px;background:var(--lc);display:inline-block}
+.tile .n{font-family:var(--font-head);font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.tile .t{font-size:13px;color:var(--muted);line-height:1.3}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 220px;min-width:0;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:2px;padding:9px 12px;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip,.btn{font:inherit;font-size:13px;font-weight:500;cursor:pointer;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:2px;padding:6px 12px}
+.btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:hover,.btn:hover{background:var(--yellow);border-color:var(--yellow);color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip[aria-pressed="true"]:hover{background:var(--yellow);color:var(--text);border-color:var(--yellow)}
+.count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+section.lec{display:flex;flex-direction:column;gap:10px;min-width:0}
+section.lec>h2{font-family:var(--font-head);font-weight:500;letter-spacing:-.02em;font-size:19px;margin:10px 0 0;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+section.lec>h2 small{font-family:var(--font-body);font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
+details.card{background:var(--surface);border:1px solid var(--line);border-radius:2px;min-width:0}
+details.card>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+details.card[open]>summary::before{transform:rotate(90deg)}
+.num{font-family:var(--font-head);font-weight:500;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums;min-width:2.8em}
+.ttl{font-family:var(--font-head);font-weight:500;letter-spacing:-.01em;font-size:16px;flex:1 1 240px;min-width:0}
+.src{font-size:12px;color:var(--muted)}
+.body{padding:2px 16px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.step{display:flex;flex-direction:column;gap:6px;min-width:0}
+.step .tx{color:var(--muted);font-size:14px;max-width:70ch}
+.eq{background:var(--eqbg);border:1px solid var(--line);border-radius:2px;padding:8px 14px;font-size:16px;overflow-x:auto;max-width:100%;display:flex;flex-direction:column;gap:6px}
+.eq .ln{min-width:max-content}
+mjx-container{color:inherit}
+.empty{color:var(--muted);padding:24px 0;text-align:center}
+@media (prefers-reduced-motion: reduce){details.card>summary::before{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>AML Derivations</h1>
+    <p class="sub">Every derivation worked in the Lecture 11–15 worksheets, as written in the PDFs.</p>
+  </header>
+  <div class="tiles" id="tiles"></div>
+  <div class="bar">
+    <input class="search" id="q" type="search" placeholder="Search derivations" aria-label="Search derivations">
+    <div class="chips" id="chips"></div>
+    <button class="btn" id="expand" type="button">Collapse all</button>
+    <span class="count" id="count"></span>
+  </div>
+  <main id="list"></main>
+</div>
+
+<script>
+window.MathJax={
+  tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},
+  svg:{fontCache:'none'},
+  startup:{typeset:false,ready:()=>{MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>typeset());}}
+};
+function typeset(){
+  try{ if(window.MathJax&&MathJax.typesetPromise){ MathJax.typesetClear&&MathJax.typesetClear(); MathJax.typesetPromise([document.getElementById('list')]); } }catch(e){}
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+
+<script>
+const r=String.raw;
+const LEC={
+ 11:['Lecture 11','Dimensionality Reduction and PCA','--c11'],
+ 12:['Lecture 12','Regularization (L1 and L2)','--c12'],
+ 13:['Lecture 13','Time Series Analysis','--c13'],
+ 14:['Lecture 14','Maximum Likelihood and Logistic Regression','--c14'],
+ 15:['Lecture 15','Gradient Descent and Multiclass','--c15']
+};
+const D=[
+/* ---------- Lecture 11 ---------- */
+{l:11,t:'Scalar coordinate of xᵢ along a unit direction u',s:'Section 2.5 · Student exercise',st:[
+ [r`By definition of vector projection, the orthogonal projection of \(x_i\) onto the line spanned by \(u\) is`,r`\mathrm{proj}_u(x_i)=\frac{u^\top x_i}{\|u\|^2}\,u`],
+ [r`Since \(u\) is a unit vector, \(\|u\|=1\) and \(\|u\|^2=1\). Thus,`,r`\mathrm{proj}_u(x_i)=(u^\top x_i)\,u=z_i\,u`],
+ [r`The scalar coordinate along direction \(u\) is therefore`,r`z_i=u^\top x_i`]]},
+{l:11,t:'Maximum variance ⇔ minimum reconstruction error',s:'Section 2.5 · Fig. 4',st:[
+ [r`Pythagorean orthogonal decomposition, with \(e_i=x_i-z_iu\)`,r`\|x_i\|^2=z_i^2+\|e_i\|^2`],
+ [r`Since the total norm \(\|x_i\|^2\) is fixed,`,r`\max_{\|u\|=1}\mathrm{Var}(z)\iff\min_{\|u\|=1}\sum_{i=1}^{n}\|e_i\|^2`],
+ [r`Variance of the \(n\) projection lengths \(u^\top X_1,\dots,u^\top X_n\) along \(u\)`,r`\text{Variance along }u=\frac1n\sum_{i=1}^{n}\left(u^\top X_i-\overline{u^\top X}\right)^2`]]},
+{l:11,t:'Eigen-equation for the principal components',s:'Section 4.1',st:[
+ [r`The principal components are obtained from the eigenvalues and eigenvectors of the covariance matrix \(S\):`,r`Sv=\lambda v`],
+ [r`Equivalently, the eigenvalues are found by solving`,r`|S-\lambda I|=0`]]},
+{l:11,t:'Numerical example: three houses',s:'Section 4.4',st:[
+ [r`Step 1 — Center the columns. The mean vector is \(\mu=[4,3]^\top\):`,r`X_c=\begin{bmatrix}-2&-2\\0&0\\2&2\end{bmatrix}`],
+ [r`Step 2 — Compute the sample covariance matrix:`,r`S=\frac12X_c^\top X_c=\begin{bmatrix}4&4\\4&4\end{bmatrix}`],
+ [r`Step 3 — Find eigenvalues and eigenvectors. Solve \(|S-\lambda I|=0\):`,r`\mathrm{PC1}:\ v_1=\frac{1}{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix},\ \lambda_1=8`+'\n'+r`\mathrm{PC2}:\ v_2=\frac{1}{\sqrt2}\begin{bmatrix}1\\-1\end{bmatrix},\ \lambda_2=0`],
+ [r`Step 4 — Project onto PC1:`,r`z_1=X_cv_1=\begin{bmatrix}-2\sqrt2\\0\\2\sqrt2\end{bmatrix}\approx\begin{bmatrix}-2.83\\0\\2.83\end{bmatrix}`],
+ [r`Step 5 — Interpret. PC1 captures all of the total variance; all points lie on a single straight line \(y=x-1\).`,r`\frac{8}{8+0}=100\%`]]},
+{l:11,t:'Projecting x = [3, 1]ᵀ onto u = (1/√2)[1, 1]ᵀ',s:'Practice P2(a)',st:[
+ [r`(i) Verify that \(u\) is a unit vector`,r`\|u\|=\sqrt{(1/\sqrt2)^2+(1/\sqrt2)^2}=\sqrt{1/2+1/2}=1`],
+ [r`(ii) Compute the score`,r`z=u^\top x=\frac{1}{\sqrt2}(3)+\frac{1}{\sqrt2}(1)=\frac{4}{\sqrt2}=2\sqrt2\approx2.828`],
+ [r`(iii) Compute the projected point`,r`zu=2\sqrt2\cdot\frac{1}{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}2\\2\end{bmatrix}`],
+ [r`(iv) The projected point does not have to equal \(x\), because \(x=[3,1]^\top\) does not lie exactly along the line spanned by \(u\). The residual \(e=x-zu=[1,-1]^\top\) is orthogonal to \(u\) and is the information lost during 1D projection.`,'']]},
+{l:11,t:'Miniature PCA',s:'Practice P2(b)',st:[
+ [r`(i) Centered observations \(x_1=[-1,-1]^\top\), \(x_2=[0,0]^\top\), \(x_3=[1,1]^\top\)`,r`X_c=\begin{bmatrix}-1&-1\\0&0\\1&1\end{bmatrix},\quad S=\frac{1}{n-1}X_c^\top X_c=\frac12\begin{bmatrix}2&2\\2&2\end{bmatrix}=\begin{bmatrix}1&1\\1&1\end{bmatrix}`],
+ [r`(ii) \(v_1=\tfrac{1}{\sqrt2}[1,1]^\top\) has eigenvalue \(\lambda_1=2\)`,r`Sv_1=2\,v_1`],
+ [r`(iii) \(v_2=\tfrac{1}{\sqrt2}[1,-1]^\top\) has eigenvalue \(\lambda_2=0\)`,r`Sv_2=0\,v_2`],
+ [r`(iv) Explained variance ratio of PC1 — completely lossless`,r`\frac{2}{2+0}=100\%`]]},
+{l:11,t:'Explained variance ratio and total variance',s:'Section 5.2',st:[
+ [r`The total variance is the sum of all eigenvalues`,r`\text{total variance}=\sum_{j=1}^{p}\lambda_j=\operatorname{trace}(S)`],
+ [r`Explained variance ratio of \(\mathrm{PC}_j\), and cumulative ratio through \(k\)`,r`\mathrm{EVR\ of\ PC}_j=\frac{\lambda_j}{\sum_{\ell=1}^{p}\lambda_\ell},\qquad\text{cumulative EVR through }k=\frac{\sum_{j=1}^{k}\lambda_j}{\sum_{\ell=1}^{p}\lambda_\ell}`]]},
+{l:11,t:'Choosing k from eigenvalues [6, 2, 1, 0.5]',s:'Practice P3(a)',st:[
+ [r`(i) Total variance`,r`6+2+1+0.5=9.5`],
+ [r`(ii) Cumulative ratio for each \(k\)`,r`k=1:\ 6.0/9.5=63.2\%`+'\n'+r`k=2:\ 8.0/9.5=84.2\%`+'\n'+r`k=3:\ 9.0/9.5=94.7\%`+'\n'+r`k=4:\ 9.5/9.5=100\%`],
+ [r`(iii) Smallest \(k\) that retains at least 90%`,r`k=3\ \ (\text{captures }94.7\%)`]]},
+{l:11,t:'Uncorrelated scores and eigenvalue = score variance',s:'Practice P4(b), P4(c)',st:[
+ [r`The covariance matrix of the transformed data \(Z=X_cW\) is a diagonal matrix of eigenvalues, so all off-diagonal covariances are zero:`,r`W^\top SW=\Lambda`],
+ [r`The eigenvalue of a PC equals the variance of the scores along that direction:`,r`\mathrm{Var}(z_j)=v_j^\top Sv_j=\lambda_j`]]},
+
+/* ---------- Lecture 12 ---------- */
+{l:12,t:'Closed-form slope for 2D Ridge Regression',s:'Part II · Closed-Form Derivation',st:[
+ [r`Step 1 — Partial derivative with respect to the intercept \(c\). Setting \(\partial L_{\mathrm{Ridge}}/\partial c=0\):`,r`\sum_{i=1}^{n}-2(y_i-mx_i-c)=0\ \Longrightarrow\ c=\bar y-m\bar x`],
+ [r`Step 2 — Substitute \(c=\bar y-m\bar x\) back into the loss function:`,r`L_{\mathrm{Ridge}}(m)=\sum_{i=1}^{n}\left[(y_i-\bar y)-m(x_i-\bar x)\right]^2+\lambda m^2`],
+ [r`Step 3 — Differentiate with respect to the slope \(m\), \(\dfrac{dL_{\mathrm{Ridge}}}{dm}=0\):`,r`-2\sum_{i=1}^{n}(x_i-\bar x)\left[(y_i-\bar y)-m(x_i-\bar x)\right]+2\lambda m=0`],
+ [r`Divide by 2 and expand:`,r`-\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)+m\sum_{i=1}^{n}(x_i-\bar x)^2+\lambda m=0`],
+ [r`Grouping terms with \(m\):`,r`m\left(\sum_{i=1}^{n}(x_i-\bar x)^2+\lambda\right)=\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)`],
+ [r`Result:`,r`m_{\mathrm{Ridge}}=\frac{\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^{n}(x_i-\bar x)^2+\lambda}`]]},
+{l:12,t:'Coefficient explosion: Model A vs Model B',s:'Seeing coefficient explosion in action',st:[
+ [r`Model A: \(y=2x+10\)`,r`x=1.0:\ 2(1.0)+10=12`+'\n'+r`x=1.5:\ 2(1.5)+10=13`+'\n'+r`\Delta x=0.5\Rightarrow\Delta y=1`],
+ [r`Model B: \(y=30x-18\)`,r`x=1.0:\ 30(1.0)-18=12`+'\n'+r`x=1.5:\ 30(1.5)-18=27`+'\n'+r`\Delta x=0.5\Rightarrow\Delta y=15`],
+ [r`A slope of \(m=4500\) with \(\Delta x=0.01\)`,r`\Delta y=45`]]},
+{l:12,t:'Penalty contribution by coefficient size',s:'Section 4.2 · Practice P1-B(a)',st:[
+ [r`Penalty term \(\lambda w^2\) for \(w_1=5000\), \(w_2=1000\), \(w_3=1\)`,r`w_1=5000:\ 25{,}000{,}000\,\lambda`+'\n'+r`w_2=1000:\ 1{,}000{,}000\,\lambda`+'\n'+r`w_3=1:\ 1\,\lambda`],
+ [r`OLS coefficients \(w_1=200\) and \(w_2=3\)`,r`w_1:\ 200^2\cdot\lambda=40{,}000\lambda`+'\n'+r`w_2:\ 3^2\cdot\lambda=9\lambda`]]},
+{l:12,t:'Ridge vs OLS coefficients (numerical)',s:'Practice P1(b)',st:[
+ [r`Given`,r`X^\top X=\begin{bmatrix}4&2\\2&4\end{bmatrix},\quad X^\top y=\begin{bmatrix}10\\6\end{bmatrix},\quad\lambda=2`],
+ [r`(i) Write and compute \(X^\top X+\lambda I\)`,r`\begin{bmatrix}4+2&2\\2&4+2\end{bmatrix}=\begin{bmatrix}6&2\\2&6\end{bmatrix}`],
+ [r`(ii) Compute \(\beta_{\mathrm{ridge}}=(X^\top X+\lambda I)^{-1}X^\top y\)`,r`\det=6\times6-2\times2=32`+'\n'+r`(X^\top X+\lambda I)^{-1}=\frac{1}{32}\begin{bmatrix}6&-2\\-2&6\end{bmatrix}`+'\n'+r`\beta_{\mathrm{ridge}}=\frac{1}{32}\begin{bmatrix}6&-2\\-2&6\end{bmatrix}\begin{bmatrix}10\\6\end{bmatrix}=\frac{1}{32}\begin{bmatrix}48\\16\end{bmatrix}=\begin{bmatrix}1.5\\0.5\end{bmatrix}`],
+ [r`(iii) Compute \(\beta_{\mathrm{OLS}}=(X^\top X)^{-1}X^\top y\)`,r`\det=4\times4-2\times2=12`+'\n'+r`\beta_{\mathrm{OLS}}=\frac{1}{12}\begin{bmatrix}4&-2\\-2&4\end{bmatrix}\begin{bmatrix}10\\6\end{bmatrix}=\frac{1}{12}\begin{bmatrix}28\\4\end{bmatrix}=\begin{bmatrix}2.33\\0.33\end{bmatrix}`],
+ [r`(iv) Compare total squared magnitude \(\sum\beta_j^2\)`,r`\text{Ridge}:\ 1.5^2+0.5^2=2.25+0.25=2.50`+'\n'+r`\text{OLS}:\ 2.33^2+0.33^2\approx5.43+0.11=5.54`]]},
+{l:12,t:'Why Ridge never reaches exactly zero',s:'Practice P1-B(d)',st:[
+ [r`With \(\lambda=10^{12}\), the 2D Ridge slope is`,r`m_{\mathrm{Ridge}}=\frac{\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)}{10^{12}+\sum_{i=1}^{n}(x_i-\bar x)^2}`],
+ [r`This is an extremely small number (e.g. \(10^{-10}\)) but not exactly zero. Division by a finite number never gives exactly zero unless the numerator is exactly zero.`,'']]},
+{l:12,t:'Why Lasso gives exact zeros: piecewise derivative',s:'Part III · Mathematical proof',st:[
+ [r`Single feature \(x\), slope \(m\). The Lasso loss is`,r`L_{\mathrm{Lasso}}=\sum_{i=1}^{n}(y_i-mx_i-c)^2+\lambda|m|`],
+ [r`\(|m|\) is not differentiable at \(m=0\), so analyse piecewise. Case 1: \(m>0\), \(|m|=m\), penalty \(=\lambda m\). Setting the derivative to zero gives`,r`m=\frac{\text{OLS numerator}-\lambda}{\text{denominator}}`],
+ [r`\(\lambda\) appears in the numerator as a direct subtraction. Suppose OLS numerator \(=100\).`,r`\lambda=50:\ 100-50=50>0\ \Rightarrow\ m>0\ \checkmark`+'\n'+r`\lambda=100:\ \text{numerator}=0\ \Rightarrow\ m=0`+'\n'+r`\lambda=120:\ \text{formula gives a negative value, but }m>0\text{ was assumed; the algorithm halts at }m=0`],
+ [r`Case 2: \(m<0\), \(|m|=-m\), penalty \(=-\lambda m\). The derivative yields`,r`m=\frac{\text{OLS numerator}+\lambda}{\text{denominator}}`],
+ [r`\(\lambda\) is added to the numerator. As \(\lambda\) increases, a negative \(m\) is driven toward zero. Once the formula outputs a positive number, the assumption is violated and the algorithm clips at \(m=0\).`,''],
+ [r`Comparison with Ridge, where \(\lambda\) sits in the denominator`,r`m=\frac{\text{OLS numerator}}{\text{denominator}+\lambda}`],
+ [r`No matter how large \(\lambda\) becomes (e.g. \(10^{9}\)), dividing by a massive number gives an infinitesimally small result (e.g. \(10^{-9}\)) that never reaches exactly 0.`,'']]},
+{l:12,t:'Lasso vs Ridge numerical check',s:'Practice P2(b)',st:[
+ [r`Lasso with OLS numerator \(=80\) and denominator \(=40\), \(m=\dfrac{80-\lambda}{40}\)`,r`\lambda=30:\ \frac{80-30}{40}=\frac{50}{40}=1.25`+'\n'+r`\lambda=80:\ \frac{80-80}{40}=\frac{0}{40}=0`+'\n'+r`\lambda=120:\ \frac{80-120}{40}=\frac{-40}{40}=-1\ \to\ \text{clips to }m=0`],
+ [r`Ridge \(m=\dfrac{80}{40+\lambda}\) with \(\lambda=10^{6}\)`,r`m=\frac{80}{40+10^{6}}=\frac{80}{1{,}000{,}040}\approx0.00008`]]},
+{l:12,t:'L1 and L2 penalties for w = [5, −2, 8]',s:'Practice P2(e)',st:[
+ [r`(i) L1 penalty \(\sum|w_j|\)`,r`|5|+|-2|+|8|=5+2+8=15`],
+ [r`(ii) L2 penalty \(\sum w_j^2\)`,r`5^2+(-2)^2+8^2=25+4+64=93`]]},
+
+/* ---------- Lecture 13 ---------- */
+{l:13,t:'Lag differencing on a stock price series',s:'Making a series stationary',st:[
+ [r`Lag differencing`,r`\Delta Y_t=Y_t-Y_{t-1}`],
+ [r`Raw prices 100, 105, 110, 115, 122`,r`\text{Day 2}:\ 105-100=5`+'\n'+r`\text{Day 3}:\ 110-105=5`+'\n'+r`\text{Day 4}:\ 115-110=5`+'\n'+r`\text{Day 5}:\ 122-115=7`],
+ [r`The differenced series \((5,5,5,7)\) has a roughly constant mean (\(\approx5.5\)) with no trend.`,'']]},
+{l:13,t:'Differencing monthly sales',s:'Practice P2(b)',st:[
+ [r`Monthly sales: Jan 200, Feb 220, Mar 250, Apr 245, May 270, Jun 300`,r`\text{Feb}:\ 220-200=20`+'\n'+r`\text{Mar}:\ 250-220=30`+'\n'+r`\text{Apr}:\ 245-250=-5`+'\n'+r`\text{May}:\ 270-245=25`+'\n'+r`\text{Jun}:\ 300-270=30`],
+ [r`The differenced values \((20,30,-5,25,30)\) fluctuate around a roughly constant mean (\(\approx20\)).`,'']]},
+{l:13,t:'ACF at lag k',s:'Autocorrelation (ACF)',st:[
+ [r`The correlation between \(y_t\) and the shifted series \(y_{t-k}\), where \(\bar y\) is the series mean and \(N\) the number of observations`,r`\rho_k=\frac{\sum_{t=k+1}^{N}(y_t-\bar y)(y_{t-k}-\bar y)}{\sum_{t=1}^{N}(y_t-\bar y)^2}`]]},
+{l:13,t:'AR(p) equation, AR(2) and AR(3)',s:'Auto Regression models · Practice P3(a)',st:[
+ [r`Auto Regression of order \(p\)`,r`y_t=c+\phi_1y_{t-1}+\phi_2y_{t-2}+\cdots+\phi_py_{t-p}+\varepsilon_t`],
+ [r`AR(2): two lags (yesterday and the day before)`,r`y_t=c+\phi_1y_{t-1}+\phi_2y_{t-2}+\varepsilon_t`],
+ [r`AR(3): three lag terms with distinct coefficients`,r`y_t=c+\phi_1y_{t-1}+\phi_2y_{t-2}+\phi_3y_{t-3}+\varepsilon_t`]]},
+{l:13,t:'AR(1) prediction',s:'Practice P3(d)',st:[
+ [r`AR(1) with \(\phi_1=0.9\), \(c=2\) and \(y_{t-1}=50\) (ignoring the error term)`,r`y_t=c+\phi_1\,y_{t-1}=2+0.9\times50=2+45=47`]]},
+{l:13,t:'AR model as linear regression on lags',s:'Practice P4(e)(v)',st:[
+ [r`With lags \(y_{t-1},\dots,y_{t-p}\) as features, the AR model is a Linear Regression equation, where each \(X_j\) is a lag of the target variable:`,r`y=c+\phi_1X_1+\phi_2X_2+\cdots+\phi_pX_p+\varepsilon`]]},
+{l:13,t:'Random shock and MA(q) equation',s:'Random shocks and Moving Average models',st:[
+ [r`Random shocks are the forecast errors at each time step`,r`\text{Random Shock}=\text{Actual value}-\text{Predicted value}=\varepsilon_t`],
+ [r`Moving Average of order \(q\)`,r`y_t=c+\varepsilon_t+\theta_1\varepsilon_{t-1}+\theta_2\varepsilon_{t-2}+\cdots+\theta_q\varepsilon_{t-q}`]]},
+
+/* ---------- Lecture 14 ---------- */
+{l:14,t:'Probability of 7 heads in 10 tosses',s:'Section 1',st:[
+ [r`One particular sequence with 7 heads and 3 tails`,r`(0.7)^7(0.3)^3`],
+ [r`The binomial coefficient counts the positions of the 7 heads`,r`P(X=7\mid p=0.7)=\binom{10}{7}(0.7)^7(0.3)^3\approx0.2668`]]},
+{l:14,t:'Likelihood and MLE for the coin',s:'Sections 2–3 · Practice P1',st:[
+ [r`Observation fixed (7 heads), parameter varies`,r`L(p;X=7)=\binom{10}{7}p^7(1-p)^3`],
+ [r`Likelihood of 7 heads for candidate coins`,r`p=0.5:\ 0.117`+'\n'+r`p=0.8:\ 0.201`+'\n'+r`p=0.7:\ 0.267\ \text{(maximum)}`],
+ [r`Likelihood ratios`,r`\frac{L(0.7;X=7)}{L(0.5;X=7)}\approx2.28`+'\n'+r`\frac{L(0.7;X=7)}{L(0.8;X=7)}\approx1.33`],
+ [r`With 6 heads in 10 tosses, the likelihood is a different function and its maximum is at \(p=0.6\)`,r`L(p;X=6)=\binom{10}{6}p^6(1-p)^4`],
+ [r`Maximum Likelihood Estimation`,r`\hat\theta=\arg\max_\theta L(\theta;D)=\arg\max_\theta P(D\mid\theta)`]]},
+{l:14,t:'Linear score, sigmoid and confidence',s:'Sections 5–7 · Practice P2',st:[
+ [r`Linear score`,r`z=\beta_0+\beta_1x_1+\beta_2x_2`],
+ [r`Sigmoid`,r`\sigma(z)=\frac{1}{1+e^{-z}}`],
+ [r`\(\beta_0=-5\), \(\beta_1=0.4\), \(\beta_2=0.6\), \((x_1,x_2)=(8,7)\)`,r`z=-5+0.4(8)+0.6(7)=2.4`+'\n'+r`\hat p=\sigma(2.4)=0.917\ \to\ \text{class }1\text{ at threshold }0.5`],
+ [r`Multiply all three coefficients by 2: the boundary \(z=0\) is unchanged`,r`z'=4.8,\qquad\sigma(z')\approx0.992`],
+ [r`Step function vs sigmoid`,r`z=0.01:\ \sigma\approx0.5025`+'\n'+r`z=10:\ \sigma\approx0.99995`]]},
+{l:14,t:'Class probabilities from the score',s:'Section 8',st:[
+ [r`Estimated probability of class 1 for observation \(i\)`,r`\hat p_i=P(Y_i=1\mid x_i;\beta)=\sigma(z_i),\qquad z_i=\beta_0+\sum_{j=1}^{d}\beta_jx_{ij}`],
+ [r`Complementary class`,r`P(Y_i=0\mid x_i;\beta)=1-\hat p_i`]]},
+{l:14,t:'Bernoulli probability of the observed label',s:'Sections 9 and 11',st:[
+ [r`Compact actual-class probability`,r`q_i=\hat p_i^{\,y_i}(1-\hat p_i)^{1-y_i},\qquad y_i\in\{0,1\}`],
+ [r`If \(y_i=1\)`,r`q_i=\hat p_i^{1}(1-\hat p_i)^{0}=\hat p_i`],
+ [r`If \(y_i=0\)`,r`q_i=\hat p_i^{0}(1-\hat p_i)^{1}=1-\hat p_i`],
+ [r`If \(\hat p_i=0.8\), an observed label 1 contributes 0.8 to the likelihood, and an observed label 0 contributes 0.2.`,'']]},
+{l:14,t:'Likelihood of the complete dataset',s:'Section 12',st:[
+ [r`Under conditional independence, the label probabilities multiply`,r`L(\beta)=\prod_{i=1}^{n}P(y_i\mid x_i;\beta)=\prod_{i=1}^{n}\hat p_i^{\,y_i}(1-\hat p_i)^{1-y_i}`],
+ [r`Maximum likelihood estimate`,r`\hat\beta=\arg\max_\beta L(\beta)`]]},
+{l:14,t:'Log-likelihood',s:'Section 13',st:[
+ [r`Logarithm is strictly increasing, so it preserves the maximiser, and converts products into sums`,r`\log\prod_{i=1}^{n}q_i=\sum_{i=1}^{n}\log(q_i)`],
+ [r`Logistic-regression log-likelihood`,r`\ell(\beta)=\log L(\beta)=\sum_{i=1}^{n}\left[y_i\log(\hat p_i)+(1-y_i)\log(1-\hat p_i)\right]`],
+ [r`A product of many probabilities can underflow`,r`0.5^{2000}\approx10^{-602}`]]},
+{l:14,t:'Binary cross-entropy from log-likelihood',s:'Section 14',st:[
+ [r`Negate and divide by \(n\)`,r`\mathrm{BCE}(\beta)=-\frac{1}{n}\sum_{i=1}^{n}\left[y_i\log(\hat p_i)+(1-y_i)\log(1-\hat p_i)\right]`],
+ [r`For one observation`,r`L_i=\begin{cases}-\log(\hat p_i),&y_i=1\\-\log(1-\hat p_i),&y_i=0\end{cases}`]]},
+{l:14,t:'Model A vs Model B: likelihood, log-likelihood, BCE',s:'Section 9 · Practice P3(a)',st:[
+ [r`Products of actual-class probabilities over four points`,r`L_A=0.90\times0.80\times0.85\times0.75=0.459`+'\n'+r`L_B=0.60\times0.55\times0.65\times0.60=0.1287\approx0.129`],
+ [r`Log-likelihoods`,r`\ell_A=-0.779`+'\n'+r`\ell_B=-2.050`],
+ [r`Average BCE`,r`\mathrm{BCE}_A=0.195`+'\n'+r`\mathrm{BCE}_B=0.513`]]},
+{l:14,t:'BCE values for single predictions',s:'Section 15 · Practice P3(b)',st:[
+ [r`\(y=1\), with \(\hat p=0.90,\,0.60,\,0.10\)`,r`\text{losses }0.105,\ 0.511,\ 2.303`],
+ [r`\(y=0\), mirrored around 0.5`,r`\hat p=0.10\text{ gives }0.105;\quad\hat p=0.90\text{ gives }2.303`],
+ [r`\(\hat p=0.9\): Bernoulli likelihood contribution and per-observation BCE`,r`y=1:\ \text{contribution}=0.9,\ \text{loss}\approx0.105`+'\n'+r`y=0:\ \text{contribution}=0.1,\ \text{loss}\approx2.303`]]},
+{l:14,t:'Comparing predictions 0.51 and 0.95',s:'Practice P4(a)',st:[
+ [r`Positive example (\(y=1\)), Model A predicts 0.51 and Model B predicts 0.95`,r`A:\ \approx0.673`+'\n'+r`B:\ \approx0.051`],
+ [r`If the actual label is 0`,r`A:\ -\log(0.49)\approx0.713`+'\n'+r`B:\ -\log(0.05)\approx2.996`]]},
+{l:14,t:'Zero actual-class probability',s:'Practice P3(d)',st:[
+ [r`If one actual-class probability is exactly zero`,r`\text{product likelihood}\to0`+'\n'+r`\text{log-likelihood}\to-\infty`+'\n'+r`\mathrm{BCE}\to+\infty`]]},
+{l:14,t:'Full chain from features to BCE',s:'Practice P4(e)',st:[
+ [r`\(x_i\to z_i\)`,r`z_i=\beta_0+\sum_{j=1}^{d}\beta_jx_{ij}`],
+ [r`\(z_i\to\hat p_i\)`,r`\hat p_i=\sigma(z_i)`],
+ [r`\(\hat p_i\to P(y_i\mid x_i;\beta)\)`,r`P(y_i\mid x_i;\beta)=\hat p_i^{\,y_i}(1-\hat p_i)^{1-y_i}`],
+ [r`\(\to L(\beta)\)`,r`L(\beta)=\prod_i P(y_i\mid x_i;\beta)`],
+ [r`\(\to\ell(\beta)\)`,r`\ell(\beta)=\sum_i\left[y_i\log\hat p_i+(1-y_i)\log(1-\hat p_i)\right]`],
+ [r`\(\to\mathrm{BCE}(\beta)\)`,r`\mathrm{BCE}(\beta)=-\ell(\beta)/n`]]},
+
+/* ---------- Lecture 15 ---------- */
+{l:15,t:'Dependency chain for one training example',s:'Sections 1–2',st:[
+ [r`Gradient Descent update`,r`\beta_j^{(t+1)}=\beta_j^{(t)}-\alpha\frac{\partial J}{\partial\beta_j}`],
+ [r`One-example score, probability and BCE`,r`z_i=\beta_0+\sum_{j=1}^{d}\beta_jx_{ij},\quad\hat p_i=\sigma(z_i),\quad L_i=-\left[y_i\log\hat p_i+(1-y_i)\log(1-\hat p_i)\right]`],
+ [r`\(L_i\) already includes the leading minus sign, so`,r`J(\beta)=\frac1n\sum_{i=1}^{n}L_i`],
+ [r`Chain rule`,r`\frac{\partial L_i}{\partial\beta_j}=\frac{\partial L_i}{\partial\hat p_i}\,\frac{\partial\hat p_i}{\partial z_i}\,\frac{\partial z_i}{\partial\beta_j}`]]},
+{l:15,t:'Derivative of BCE with respect to p̂',s:'Section 3 · Practice P1(a)',st:[
+ [r`Differentiate the two logarithm terms separately, holding \(y_i\) fixed`,r`\frac{\partial L_i}{\partial\hat p_i}=-\frac{y_i}{\hat p_i}+\frac{1-y_i}{1-\hat p_i}=\frac{\hat p_i-y_i}{\hat p_i(1-\hat p_i)}`],
+ [r`The second term is positive because \(\dfrac{d}{d\hat p}\log(1-\hat p)=-\dfrac{1}{1-\hat p}\), and the BCE expression already has a leading minus sign.`,'']]},
+{l:15,t:'Derivative of the sigmoid',s:'Section 4',st:[
+ [r`Sigmoid and its derivative`,r`\hat p_i=\sigma(z_i)=\frac{1}{1+e^{-z_i}}\ \Longrightarrow\ \frac{\partial\hat p_i}{\partial z_i}=\hat p_i(1-\hat p_i)`],
+ [r`Compact derivation`,r`\frac{d}{dz}(1+e^{-z})^{-1}=-(1+e^{-z})^{-2}(-e^{-z})=\frac{e^{-z}}{(1+e^{-z})^2}=\sigma(z)\left[1-\sigma(z)\right]`]]},
+{l:15,t:'Derivative of the linear score',s:'Section 4',st:[
+ [r`For the linear score`,r`z_i=\beta_0+\beta_1x_{i1}+\cdots+\beta_dx_{id}\ \Longrightarrow\ \frac{\partial z_i}{\partial\beta_j}=x_{ij}`],
+ [r`For the intercept, define \(x_{i0}=1\), so`,r`\partial z_i/\partial\beta_0=1`]]},
+{l:15,t:'Chain rule collapses to prediction minus target',s:'Section 5 · Practice P1(b)',st:[
+ [r`Multiplying the three local derivatives`,r`\frac{\partial L_i}{\partial\beta_j}=\frac{\hat p_i-y_i}{\hat p_i(1-\hat p_i)}\cdot\hat p_i(1-\hat p_i)\cdot x_{ij}=(\hat p_i-y_i)\,x_{ij}`]]},
+{l:15,t:'Gradient direction examples',s:'Practice P1(c), P1(d)',st:[
+ [r`\(y=1\), \(\hat p=0.30\), \(x_j=-2\)`,r`\text{(i)}\ \hat p-y=-0.70`+'\n'+r`\text{(ii)}\ (\hat p-y)\,x_j=+1.40`+'\n'+r`\text{(iii)}\ \beta_j\text{ falls}`],
+ [r`Because \(x_j\) is negative, decreasing \(\beta_j\) increases \(\beta_jx_j\), which raises \(z\) and therefore \(\hat p\).`,''],
+ [r`Two positive examples with the same \(x_j=4\)`,r`\hat p=0.95:\ (0.95-1)(4)=-0.20`+'\n'+r`\hat p=0.20:\ (0.20-1)(4)=-3.20`]]},
+{l:15,t:'Batch Gradient Descent',s:'Section 6',st:[
+ [r`Average the per-example losses and their derivatives`,r`J(\beta)=\frac1n\sum_{i=1}^{n}L_i,\qquad\frac{\partial J}{\partial\beta_j}=\frac1n\sum_{i=1}^{n}(\hat p_i-y_i)\,x_{ij}`],
+ [r`Scalar Batch Gradient Descent update`,r`\beta_j\leftarrow\beta_j-\alpha\,\frac1n\sum_{i=1}^{n}(\hat p_i-y_i)\,x_{ij}`],
+ [r`Design matrix form, with a first column of ones for the intercept`,r`\nabla_\beta J=\frac1nX^\top(\hat p-y),\qquad\beta\leftarrow\beta-\alpha\nabla_\beta J`]]},
+{l:15,t:'One complete numerical update',s:'Section 7 · Practice P2(a)',st:[
+ [r`Observations \((x=1,\,y=0)\) and \((x=2,\,y=1)\). Start with \(\beta_0=\beta_1=0\), so both scores are 0 and both probabilities are 0.5.`,r`i=1:\ x=1,\ y=0,\ z=0,\ \hat p=0.500,\ \hat p-y=+0.500`+'\n'+r`i=2:\ x=2,\ y=1,\ z=0,\ \hat p=0.500,\ \hat p-y=-0.500`],
+ [r`Gradient components`,r`\frac{\partial J}{\partial\beta_0}=\frac{0.5+(-0.5)}{2}=0`+'\n'+r`\frac{\partial J}{\partial\beta_1}=\frac{0.5(1)+(-0.5)(2)}{2}=-0.25`],
+ [r`Same gradient from the matrix form`,r`X^\top(\hat p-y)/2=\left[(0.5-0.5)/2,\ (0.5-1.0)/2\right]^\top=[0,\,-0.25]^\top`],
+ [r`Update with \(\alpha=0.4\)`,r`\beta_0\leftarrow0`+'\n'+r`\beta_1\leftarrow0-0.4(-0.25)=0.10`],
+ [r`New scores 0.10 and 0.20, new probabilities approximately 0.525 and 0.550`,r`\text{Average BCE: }0.693\ \to\ \approx0.671`]]},
+{l:15,t:'Simultaneous update',s:'Practice P2(b)',st:[
+ [r`\(\beta=(0.4,-0.1)^\top\), gradient \((-0.3,0.5)^\top\), \(\alpha=0.2\)`,r`\beta_{\mathrm{new}}=\begin{bmatrix}0.4\\-0.1\end{bmatrix}-0.2\begin{bmatrix}-0.3\\0.5\end{bmatrix}=\begin{bmatrix}0.46\\-0.20\end{bmatrix}`]]},
+{l:15,t:'OVR targets, prediction and normalisation',s:'Sections 9–10 · Practice P3',st:[
+ [r`Classes \((Y,O,N,Y,N)\), binary targets`,r`\text{Model Y}:\ (1,0,0,1,0)`+'\n'+r`\text{Model O}:\ (0,1,0,0,0)`+'\n'+r`\text{Model N}:\ (0,0,1,0,1)`],
+ [r`Independent outputs \(q_Y=0.60\), \(q_N=0.30\), \(q_O=0.50\) add to 1.40 and predict`,r`\hat y=\arg\max_{k\in\{Y,N,O\}}q_k=Y`],
+ [r`Normalising by the sum`,r`\tilde q_Y=0.60/1.40=0.429`+'\n'+r`\tilde q_N=0.30/1.40=0.214`+'\n'+r`\tilde q_O=0.50/1.40=0.357`],
+ [r`Outputs \((q_Y,q_N,q_O)=(0.42,0.68,0.55)\): predicted class No`,r`\text{sum}=1.65`+'\n'+r`\text{normalised}:\ 0.255,\ 0.412,\ 0.333`],
+ [r`\(K=6\) classes, \(d=4\) features plus an intercept`,r`K(d+1)=6(5)=30`]]},
+{l:15,t:'Softmax probabilities from logits',s:'Sections 11–12',st:[
+ [r`Class logits and softmax`,r`z_{ik}=\beta_k^\top x_i,\qquad\hat p_{ik}=\frac{e^{z_{ik}}}{\sum_{j=1}^{K}e^{z_{ij}}},\qquad\sum_{k=1}^{K}\hat p_{ik}=1`],
+ [r`Logits \((2,1,0)\)`,r`\text{Yes}:\ e^2=7.389,\ 7.389/11.107=0.665`+'\n'+r`\text{No}:\ e^1=2.718,\ 2.718/11.107=0.245`+'\n'+r`\text{Opt out}:\ e^0=1.000,\ 1.000/11.107=0.090`]]},
+{l:15,t:'Multiclass cross-entropy from one-hot labels',s:'Section 13',st:[
+ [r`\(y_{ik}=1\) for the class that occurred and 0 otherwise`,r`L_i=-\sum_{k=1}^{K}y_{ik}\log(\hat p_{ik})=-\log(\hat p_{i,\mathrm{true}})`],
+ [r`Dataset objective`,r`J(B)=\frac1n\sum_{i=1}^{n}L_i=-\frac1n\sum_{i=1}^{n}\sum_{k=1}^{K}y_{ik}\log(\hat p_{ik})`],
+ [r`For the distribution \((0.665,\,0.245,\,0.090)\)`,r`\text{true class No}:\ -\log(0.245)\approx1.407`+'\n'+r`\text{true class Yes}:\ -\log(0.665)\approx0.408`]]},
+{l:15,t:'Odds and log-odds from the sigmoid',s:'Section 15 · Practice P5',st:[
+ [r`Odds and logit`,r`\mathrm{odds}(p)=\frac{p}{1-p},\qquad\mathrm{logit}(p)=\log\frac{p}{1-p}`],
+ [r`From the sigmoid`,r`p=\frac{e^{\beta^\top x}}{1+e^{\beta^\top x}}\ \Longrightarrow\ 1-p=\frac{1}{1+e^{\beta^\top x}}\ \Longrightarrow\ \log\frac{p}{1-p}=\beta^\top x`],
+ [r`Increasing \(x_j\) by one unit adds \(\beta_j\) to the log-odds and multiplies the odds by \(e^{\beta_j}\). It does not add a fixed amount to probability.`,''],
+ [r`\(\beta_j=\log1.5\)`,r`e^{\log1.5}=1.5,\ \text{a 50\% increase in odds}`],
+ [r`\(p=0.8\)`,r`\mathrm{odds}=0.8/0.2=4`+'\n'+r`\text{log-odds}=\log4\approx1.386`]]},
+{l:15,t:'Polynomial feature score and regularised objectives',s:'Section 16',st:[
+ [r`Adding transformed features keeps the score linear in the parameters while the boundary curves in the original feature plane`,r`z=\beta_0+\beta_1x_1+\beta_2x_2+\beta_3x_1^2+\beta_4x_1x_2+\beta_5x_2^2`],
+ [r`L2 and L1 regularised objectives`,r`J_{L2}=J_{\mathrm{data}}+\lambda\sum_{j=1}^{d}\beta_j^2`+'\n'+r`J_{L1}=J_{\mathrm{data}}+\lambda\sum_{j=1}^{d}|\beta_j|`]]}
+];
+
+const cnt={}; D.forEach(d=>{cnt[d.l]=(cnt[d.l]||0)+1; d.n=d.l+'.'+cnt[d.l];});
+const state={lec:0,q:'',open:true};
+const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/\\[a-zA-Z]+|[\\{}^_]/g,' ').toLowerCase();
+D.forEach(d=>d.txt=strip(d.t+' '+d.s+' '+d.st.map(x=>x[0]+' '+x[1]).join(' ')));
+
+function eqHtml(e){ return e.split('\n').map(l=>`<div class="ln">\\(\\displaystyle ${l}\\)</div>`).join(''); }
+
+function renderTiles(){
+  document.getElementById('tiles').innerHTML=Object.keys(LEC).map(k=>{
+    const n=D.filter(d=>d.l==k).length;
+    return `<button class="tile" type="button" data-l="${k}" aria-pressed="${state.lec==k}" style="--lc:var(${LEC[k][2]})">
+      <span class="k"><span class="dot"></span>${LEC[k][0]}</span><span class="n">${n}</span><span class="t">${LEC[k][1]}</span></button>`;}).join('');
+  document.getElementById('chips').innerHTML=['All',...Object.keys(LEC).map(k=>'L'+k)].map((c,i)=>{
+    const v=i?Object.keys(LEC)[i-1]:0;
+    return `<button class="chip" type="button" data-l="${v}" aria-pressed="${state.lec==v}">${c}</button>`;}).join('');
+}
+function renderList(){
+  const q=state.q.trim().toLowerCase();
+  const rows=D.filter(d=>(!state.lec||d.l==state.lec)&&(!q||d.txt.includes(q)));
+  document.getElementById('count').textContent=rows.length+' of '+D.length+' derivations';
+  const out=Object.keys(LEC).map(k=>{
+    const rr=rows.filter(d=>d.l==k); if(!rr.length) return '';
+    return `<section class="lec" style="--lc:var(${LEC[k][2]})"><h2><span class="dot"></span>${LEC[k][0]} <small>${LEC[k][1]}</small></h2>`+
+      rr.map(d=>`<details class="card"${state.open?' open':''}><summary><span class="num">${d.n}</span><span class="ttl">${d.t}</span><span class="src">${d.s}</span></summary><div class="body">`+
+        d.st.map(s=>`<div class="step">${s[0]?`<div class="tx">${s[0]}</div>`:''}${s[1]?`<div class="eq">${eqHtml(s[1])}</div>`:''}</div>`).join('')+
+        `</div></details>`).join('')+`</section>`;}).join('');
+  document.getElementById('list').innerHTML=out||'<p class="empty">No derivations match that search.</p>';
+  typeset();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-l]'); if(!b) return;
+  state.lec=state.lec==b.dataset.l&&b.classList.contains('tile')?0:+b.dataset.l;
+  renderTiles(); renderList();
+});
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;renderList();});
+document.getElementById('expand').addEventListener('click',e=>{
+  state.open=!state.open; e.target.textContent=state.open?'Collapse all':'Expand all';
+  document.querySelectorAll('details.card').forEach(x=>x.open=state.open);
+});
+renderTiles(); renderList();
+</script>
+
+</body></html>
