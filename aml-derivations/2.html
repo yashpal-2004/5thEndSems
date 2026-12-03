@@ -1,0 +1,496 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AML Derivations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+/* Layout: summary tiles double as sheet navigation; below them a sticky index beside single-column derivation cards. Flat, light, solid colors only. Math is LaTeX rendered by MathJax (SVG). */
+:root{
+  --bg:#FDF8EC; --card:#EEE8D4; --line:#E3DCC6; --ink:#151515; --btn:#2C2C2C;
+  --yellow:#FFBB1E; --purple:#7451AE; --purple-soft:#E6DDF2; --white:#ffffff; --muted:#5f5a4b;
+  --font-text:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-text);font-size:15px;line-height:1.5;letter-spacing:-.01em;
+  padding-block:28px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+h1{font:500 2rem/1.15 var(--font-text);letter-spacing:-.025em;margin:4px 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 20px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.tab{display:flex;flex-direction:column;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:2px;color:var(--ink);text-decoration:none;min-width:0}
+.tab:hover{background:var(--yellow);border-color:var(--yellow)}
+.tab .tn{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tab .tt{font:500 .98rem/1.25 var(--font-text);letter-spacing:-.015em;text-wrap:balance}
+.tab .tc{font-size:.82rem;color:var(--muted);margin-top:auto;padding-top:6px}
+.tab .tc b{font:500 1.2rem var(--font-text);color:var(--ink);margin-right:2px}
+.tab:hover .tn,.tab:hover .tc{color:var(--ink)}
+.tab[aria-current="page"],.tab[aria-current="page"]:hover{background:var(--btn);border-color:var(--btn);color:var(--white)}
+.tab[aria-current="page"] .tn,.tab[aria-current="page"] .tc,.tab[aria-current="page"] .tc b{color:var(--white)}
+.tab:focus-visible,.idx button:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+.main{min-width:0;display:flex;flex-direction:column;gap:14px}
+.sh .l{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.sh h2{font:500 1.4rem/1.2 var(--font-text);letter-spacing:-.02em;margin:2px 0 0;text-wrap:balance}
+
+.idx{min-width:0;overflow-x:auto}
+.idx ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:row;gap:6px}
+.idx button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;padding:6px 10px;border:1px solid var(--line);background:var(--card);border-radius:2px;font:inherit;font-size:.85rem;font-weight:500;color:var(--ink);letter-spacing:-.01em;cursor:pointer}
+.idx button:hover{background:var(--yellow);border-color:var(--yellow)}
+.idx .n{font-weight:500;color:var(--purple);font-variant-numeric:tabular-nums;min-width:2.2em}
+.idx button:hover .n{color:var(--ink)}
+.idx .t{display:none}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:14px;min-width:0}
+.ch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.num{display:inline-flex;align-items:center;gap:6px;font:500 .82rem var(--font-text);color:var(--ink);background:var(--white);border:1px solid var(--line);padding:2px 9px;border-radius:2px;font-variant-numeric:tabular-nums}
+.num::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--purple)}
+.ct{font:500 1.05rem/1.25 var(--font-text);letter-spacing:-.015em;margin:0;text-wrap:balance;min-width:0}
+.src{margin-left:auto;color:var(--muted);font-size:.78rem}
+
+.eq{font-size:1rem;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.res{background:var(--purple-soft);color:var(--ink);border-radius:2px;padding:4px 12px}
+.giv{color:var(--muted);font-size:.88rem}
+.st{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline}
+.st .lab{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
+.st .stt{min-width:0;overflow-x:auto}
+mjx-container[jax="SVG"][display="true"]{text-align:left!important;margin:.3em 0!important}
+mjx-container[jax="SVG"]{color:inherit}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:2px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th{background:var(--line);color:var(--ink);font-size:.72rem;letter-spacing:.04em;font-weight:500;padding:7px 10px;text-align:center;white-space:nowrap}
+td{padding:7px 10px;border-top:1px solid var(--line);text-align:center;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+tfoot td{font-weight:500;background:var(--line)}
+
+@media (min-width:960px){
+  .layout{grid-template-columns:250px minmax(0,1fr)}
+  .idx{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+  .idx ol{flex-direction:column;gap:2px}
+  .idx button{border-color:transparent;background:none}
+  .idx button:hover{border-color:var(--yellow);background:var(--yellow)}
+  .idx .t{display:inline}
+}
+@media (max-width:520px){
+  .st{grid-template-columns:minmax(0,1fr);gap:2px}
+  h1{font-size:1.65rem}
+  .src{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Advanced Machine Learning · Worksheets 06–10</div>
+  <h1>AML Derivations</h1>
+  <p class="sub" id="summary"></p>
+  <nav class="tabs" id="tabs" aria-label="Worksheets"></nav>
+  <div class="layout">
+    <nav class="idx" id="idx" aria-label="Derivations in this worksheet"></nav>
+    <main class="main" id="app"></main>
+  </div>
+</div>
+
+<script>
+window.MathJax={
+  tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},
+  svg:{fontCache:'none',displayAlign:'left'},
+  options:{enableMenu:false},
+  startup:{typeset:false,pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){window.__mj=true;typeset();});}}
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+
+<script>
+/* ---------- helpers (all math is LaTeX) ---------- */
+const r=String.raw;
+const E=h=>({k:'e',h}), R=h=>({k:'r',h}), G=h=>({k:'g',h}), S=(l,h)=>({k:'s',l,h});
+const T=(head,rows,foot)=>({k:'t',head,rows,foot});
+const vec=(...a)=>'\\begin{bmatrix}'+a.join('\\\\')+'\\end{bmatrix}';
+const iv=(...a)=>'\\('+vec(...a)+'\\)';
+const sj=(...a)=>'\\{'+a.map(x=>'f_'+x).join(',')+'\\}';
+const ss=(...a)=>'\\('+sj(...a)+'\\)';
+
+/* ---------- data: derivations exactly as given in the PDFs ---------- */
+const sheets=[
+{id:'w6',no:'06',lec:'Lecture 6',title:'Stochastic & Mini-Batch Gradient Descent',items:[
+ {t:'Stochastic update rule',s:'Sec. 2 · p. 3',b:[
+  E(r`J(\theta)=\frac{1}{m}\sum_{i=1}^{m}J_i(\theta)`),
+  E(r`i_t\sim\mathrm{Uniform}\{1,2,\dots,m\}`),
+  E(r`g_t=\nabla J_{i_t}(\theta_t)`),
+  R(r`\theta_{t+1}=\theta_t-\alpha\,g_t`)]},
+ {t:'Per-sample loss and gradient',s:'Sec. 5 · p. 6',b:[
+  E(r`J_i(\theta)=\tfrac{1}{2}(\hat y_i-y_i)^2,\qquad \hat y_i=\theta_0+\theta_1x_i`),
+  E(r`e_i=\hat y_i-y_i`),
+  E(r`\frac{\partial J_i}{\partial\theta_0}=e_i,\qquad \frac{\partial J_i}{\partial\theta_1}=e_ix_i`),
+  R(r`\nabla J_i(\theta)=${vec(r`\frac{\partial J_i}{\partial\theta_0}`,r`\frac{\partial J_i}{\partial\theta_1}`)}=${vec('e_i','e_ix_i')}=${vec(r`(\hat y_i-y_i)`,r`(\hat y_i-y_i)x_i`)}`)]},
+ {t:'Batch GD: worked first row',s:'Sec. 5 · p. 6',b:[
+  G(r`For \(i=1\), \(x_1=1\), \(y_1=2\), and \(\theta=[0,0]^\top\):`),
+  E(r`\hat y_1=0+0(1)=0,\qquad e_1=0-2=-2`),
+  E(r`\mathrm{Grad}(\theta_0)=e_1=-2,\qquad \mathrm{Grad}(\theta_1)=e_1x_1=(-2)(1)=-2`)]},
+ {t:'Batch GD: one epoch, one update',s:'Sec. 5 · p. 6',b:[
+  G(r`Data \((x,y)\): \((1,2),(2,4),(3,6),(4,8)\). Initial \(\theta_0=0\), \(\theta_1=0\), \(\alpha=0.1\). All predictions use the initial \(\theta=[0,0]^\top\).`),
+  T([r`\(i\)`,r`\(x_i\)`,r`\(y_i\)`,r`Prediction \(\hat y_i\)`,r`Error \((\hat y_i-y_i)\)`,r`Grad \(\theta_0\)`,r`Grad \(\theta_1\)`],
+    [['1','1','2','0','−2','−2','−2'],['2','2','4','0','−4','−4','−8'],['3','3','6','0','−6','−6','−18'],['4','4','8','0','−8','−8','−32']],
+    {label:'Average gradient (full batch)',span:5,cells:['−5','−15']}),
+  R(r`\theta=${vec('0','0')}-0.1${vec('-5','-15')}=${vec('0.5','1.5')}\qquad\text{(1 update total)}`),
+  G(r`Quick check: did \(\theta\) change after Sample 1 was processed? No. Batch GD accumulates gradients across all \(m\) training samples and updates only once, at the end of the epoch.`)]},
+ {t:'SGD: first update',s:'Sec. 5 · p. 7',b:[
+  G(r`Shuffled visiting order: Sample 2, Sample 4, Sample 1, Sample 3. First shuffled sample: \(x_i=2\), \(y_i=4\), \(\theta=[0,0]^\top\):`),
+  E(r`\hat y_i=0+0(2)=0,\qquad e_i=\hat y_i-y_i=0-4=-4`),
+  E(r`\nabla J_i(\theta)=${vec('-4','(-4)(2)')}=${vec('-4','-8')}`),
+  R(r`\theta_{\text{new}}=${vec('0','0')}-0.1${vec('-4','-8')}=${vec('0.4','0.8')}`),
+  G(r`The next sample must use these new values, \(\theta_0=0.4\) and \(\theta_1=0.8\).`)]},
+ {t:'SGD: one epoch dry run',s:'Sec. 5 · p. 7',b:[
+  T(['Step','Sample',r`\(x_i\)`,r`\(y_i\)`,'Prediction','Sample gradient',r`New \(\theta\)`],
+    [['1','2','2','4','0.000',iv('-4.000','-8.000'),iv('0.400','0.800')],
+     ['2','4','4','8','3.600',iv('-4.400','-17.600'),iv('0.840','2.560')],
+     ['3','1','1','2','3.400',iv('1.400','1.400'),iv('0.700','2.420')],
+     ['4','3','3','6','7.96',iv('1.960','5.880'),iv('0.504','1.832')]]),
+  G(r`Practice P3: for Step 4, use the \(\theta\) from Step 3 to calculate the new prediction.`)]},
+ {t:'Mini-batch update rule',s:'Sec. 10 · p. 9',b:[
+  E(r`\bar g=\frac{1}{|B_k|}\sum_{(x_i,y_i)\in B_k}\nabla J_i(\theta)`),
+  R(r`\theta\leftarrow\theta-\alpha\,\bar g`)]},
+ {t:'Mini-batch, b = 2: first mini-batch',s:'Sec. 11 · p. 10',b:[
+  G(r`Mini-batch 1 = {Sample 2, Sample 4}. Start with \(\theta=[0,0]^\top\). Both predictions are 0, so`),
+  E(r`g_2=${vec('0-4','(0-4)(2)')}=${vec('-4','-8')},\qquad g_4=${vec('0-8','(0-8)(4)')}=${vec('-8','-32')}`),
+  E(r`\bar g_1=\frac{g_2+g_4}{2}=\frac{1}{2}${vec('-12','-40')}=${vec('-6','-20')}`),
+  R(r`\theta^{(1)}=\theta^{(0)}-\alpha\bar g_1=${vec('0','0')}-0.1${vec('-6','-20')}=${vec('0.6','2.0')}`)]},
+ {t:'Mini-batch, b = 2: second mini-batch',s:'Sec. 11 · p. 10',b:[
+  G(r`Mini-batch 2 = {Sample 1, Sample 3}. Using the new \(\theta=[0.6,2.0]^\top\):`),
+  E(r`\text{Pred 1: }\hat y_1=0.6+2.0(1)=2.6.\quad\text{Error}=2.6-2=0.6.\quad\text{Grad 1: }${vec('0.6','0.6')}`),
+  E(r`\text{Pred 3: }\hat y_3=0.6+2.0(3)=6.6.\quad\text{Error}=6.6-6=0.6.\quad\text{Grad 3: }${vec('0.6','1.8')}`),
+  E(r`\text{Average gradient for batch 2: }${vec('0.6','1.2')}`),
+  R(r`\text{Final }\theta\text{ after Epoch 1: }${vec('0.54','1.88')}`)]},
+ {t:'Mini-batch, b = 3: first update',s:'Homework P6 · p. 10',b:[
+  G(r`Uneven split: \(B_1=\) {S2, S4, S1}, \(B_2=\) {S3}. Start from \(\theta^{(0)}=[0,0]^\top\).`),
+  E(r`\bar g_1=\frac{1}{3}\left(${vec('-4','-8')}+${vec('-8','-32')}+${vec('-2','-2')}\right)=${vec('-4.667','-14.000')}`),
+  R(r`\theta^{(1)}=${vec('0','0')}-0.1${vec('-4.667','-14.000')}=${vec('0.467','1.400')}`)]},
+ {t:'Mini-batch, b = 3: second update',s:'Homework P6 · p. 10',b:[
+  G(r`\(B_2\) contains only Sample 3.`),
+  E(r`\hat y_3=0.467+1.400(3)=4.667,\qquad e_3=\hat y_3-6=-1.333`),
+  E(r`\bar g_2=${vec('-1.333','-4.000')}`),
+  R(r`\theta^{(2)}=${vec('0.600','1.800')}`),
+  E(r`\text{Number of mini-batches in the epoch: }\lceil m/b\rceil=\lceil 4/3\rceil=2`)]},
+ {t:'Updates per epoch',s:'Secs. 2, 10, 12 · pp. 3, 9, 11',b:[
+  E(r`\text{Batch GD: 1 update per epoch}`),
+  E(r`\text{SGD: }m\text{ updates per epoch;}\quad m=1000\to1000\text{ updates}`),
+  E(r`\text{After }E\text{ epochs: SGD makes }E\times m\text{ updates; Batch GD makes }E\text{ updates}`),
+  E(r`\text{Mini-batch: }\lceil m/b\rceil\text{ updates per epoch}`),
+  E(r`m=1000,\ b=100\ \to\ 10\text{ updates per epoch}`)]}
+]},
+
+{id:'w7',no:'07',lec:'Lecture 7',title:'Regression & Classification Evaluation Metrics',items:[
+ {t:'Signed residual',s:'Sec. 2 · pp. 1–2',b:[
+  E(r`e_{A,i}=y_i-\hat y_{A,i}`),
+  E(r`\text{Worked row S1: }e_{A,1}=30-32=-2`),
+  G(r`Model A overpredicted S1’s stipend by 2 thousand INR.`)]},
+ {t:'Master test data: derived columns',s:'Sec. 2 · p. 2',b:[
+  E(r`|e_{A,i}|=|y_i-\hat y_{A,i}|,\qquad \mathrm{APE}_{A,i}=100\left|\frac{e_{A,i}}{y_i}\right|,\qquad e_{B,i}^2=(y_i-\hat y_{B,i})^2`),
+  T(['ID',r`\(y_i\)`,r`\(\hat y_{A,i}\)`,r`\(\hat y_{B,i}\)`,r`\(e_{A,i}\)`,r`\(|e_{A,i}|\)`,r`\(e_{A,i}^2\)`,r`\(\mathrm{APE}_A\ (\%)\)`,r`\(e_{B,i}^2\)`],
+    [['S1','30','32','32','−2','2','4','6.67','4'],['S2','35','34','34','+1','1','1','2.86','1'],['S3','40','43','43','−3','3','9','7.50','9'],['S4','45','42','43','+3','3','9','6.67','4'],
+     ['S5','50','49','49','+1','1','1','2.00','1'],['S6','55','58','58','−3','3','9','5.45','9'],['S7','60','56','56','+4','4','16','6.67','16'],['S8','65','70','69','−5','5','25','7.69','16']],
+    {label:'Total',span:4,cells:['−4','22','74','45.50','60']}),
+  G(r`Rounding note: the APE total uses unrounded fractions. The displayed row percentages are rounded.`)]},
+ {t:'Mean Absolute Error (MAE)',s:'Sec. 3.1 · p. 2',b:[
+  E(r`\mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}|e_{A,i}|`),
+  R(r`\mathrm{MAE}=\frac{22}{8}=2.75\text{ thousand INR}`)]},
+ {t:'Mean Absolute Percentage Error (MAPE)',s:'Sec. 3.2 · p. 2',b:[
+  E(r`\mathrm{MAPE}=\frac{100}{n}\sum_{i=1}^{n}\left|\frac{e_{A,i}}{y_i}\right|`),
+  R(r`\mathrm{MAPE}=\frac{45.50\%}{8}\approx5.69\%`)]},
+ {t:'Mean Squared Error (MSE)',s:'Sec. 3.3 · p. 3',b:[
+  E(r`\mathrm{MSE}=\frac{1}{n}\sum_{i=1}^{n}e_{A,i}^2`),
+  R(r`\mathrm{MSE}=\frac{74}{8}=9.25\text{ (thousand INR)}^2`)]},
+ {t:'Root Mean Squared Error (RMSE)',s:'Sec. 3.3 · p. 3',b:[
+  R(r`\mathrm{RMSE}=\sqrt{\mathrm{MSE}}=\sqrt{9.25}\approx3.04\text{ thousand INR}`)]},
+ {t:'Concept check: one residual from 1 to 5',s:'Practice P2 · p. 3',b:[
+  E(r`|e_i|:\ 1\to5`),
+  E(r`\text{Contribution to }\textstyle\sum|e_i|\text{ rises by }4;\qquad\text{contribution to }\textstyle\sum e_i^2\text{ rises by }24`),
+  G(r`Metric family that reacts more strongly: MSE / RMSE.`)]},
+ {t:'Mean-only baseline',s:'Sec. 4 · p. 3',b:[
+  E(r`\bar y=\frac{30+35+40+45+50+55+60+65}{8}=47.5`)]},
+ {t:'Total sum of squares (TSS)',s:'Sec. 4 · p. 3',b:[
+  E(r`\mathrm{TSS}=\sum_{i=1}^{n}(y_i-\bar y)^2`),
+  E(r`=306.25+156.25+56.25+6.25+6.25+56.25+156.25+306.25`),
+  R(r`\mathrm{TSS}=1050`)]},
+ {t:'Residual sum of squares (RSS)',s:'Sec. 4 · pp. 3–4',b:[
+  E(r`\mathrm{RSS}=\sum_{i=1}^{n}(y_i-\hat y_i)^2`),
+  R(r`\mathrm{RSS}=74`)]},
+ {t:r`\(R^2\) from the mean-only baseline`,s:'Sec. 4 · p. 4',b:[
+  E(r`R^2=1-\frac{\mathrm{RSS}}{\mathrm{TSS}}=1-\frac{74}{1050}=0.9295`),
+  E(r`\text{Explained-fraction view: }\frac{\mathrm{TSS}-\mathrm{RSS}}{\mathrm{TSS}}=\frac{976}{1050}=0.9295`),
+  E(r`\mathrm{TSS}-\mathrm{RSS}=1050-74=976`),
+  G(r`Model A accounts for about 92.95% of the squared variation around the mean-only baseline; about 7.05% remains unexplained.`)]},
+ {t:r`Adjusted \(R^2\) formula`,s:'Sec. 5 · p. 5',b:[
+  E(r`R^2_{\mathrm{adj}}=1-(1-R^2)\,\frac{n-1}{n-p-1}`),
+  G(r`\(n\) is the number of observations; \(p\) is the number of predictors, excluding the intercept.`)]},
+ {t:r`Adjusted \(R^2\): Model A vs Model B`,s:'Sec. 5 · p. 5',b:[
+  G(r`Model B predicts \((32,34,43,43,49,58,56,69)\) for S1–S8; its extra predictor reduces RSS from 74 to 60. Here \(1-R^2=\mathrm{RSS}/\mathrm{TSS}\), so these calculations avoid carrying rounded \(R^2\) values. \(n=8\).`),
+  T(['Model','Predictors',r`\(p\)`,'RSS',r`\(R^2\)`,r`Adjusted \(R^2\)`],
+    [['A','CGPA + interview score','2','74','0.9295','0.9013'],['B','Model A + roll-number last digit','3','60','0.9429','0.9000']]),
+  E(r`R^2_{\mathrm{adj},A}=1-\left(\frac{74}{1050}\right)\frac{7}{5}=0.9013`),
+  E(r`R^2_{\mathrm{adj},B}=1-\left(\frac{60}{1050}\right)\frac{7}{4}=0.9000`),
+  R(r`\text{Model B has the higher raw }R^2\text{, but Model A has the higher adjusted }R^2.`)]},
+ {t:'Multiclass accuracy',s:'Sec. 7 · p. 7',b:[
+  G(r`Number correct: 12. Number of errors: 6.`),
+  E(r`\mathrm{Accuracy}=\frac{\text{exact matches}}{\text{total predictions}}=\frac{12}{18}=0.6667=66.7\%`)]},
+ {t:'Confusion matrix check',s:'Practice P6 · p. 8',b:[
+  G(r`Rows are actual classes; columns are predicted classes.`),
+  T(['Actual / Predicted','Pred R','Pred P','Pred S','Actual total'],
+    [['Actual R – Ready','6','1','1','8'],['Actual P – Needs Practice','1','4','1','6'],['Actual S – Needs Support','0','2','2','4']],
+    {label:'Predicted total',span:1,cells:['7','7','4','18']}),
+  E(r`\mathrm{Accuracy}=\frac{6+4+2}{18}=0.667,\qquad\text{off-diagonal total}=6`)]},
+ {t:'Correcting S15 in the confusion matrix',s:'Practice P6 · p. 8',b:[
+  E(r`(S,P):\ 2\to1,\qquad (S,S):\ 2\to3`),
+  E(r`\mathrm{Accuracy}:\ \frac{12}{18}\to\frac{13}{18}=72.2\%`),
+  E(r`\text{Predicted-P total: }7\to6;\quad\text{Predicted-S total: }4\to5;\quad\text{actual row totals do not change}`)]},
+ {t:'Needs Support as the positive class',s:'Practice P7 · pp. 8–9',b:[
+  T(['Student','Actual → predicted','Binary category'],
+    [['S17','Support → Support','TP'],['S15','Support → Practice','FN'],['S08','Ready → Support','FP'],['S07','Ready → Practice','TN']]),
+  T(['Actual / Predicted','Pred Support','Pred Not Support','Actual total'],
+    [['Actual Needs Support','TP = 2','FN = 2','4'],['Actual Not Support (R or P)','FP = 2','TN = 12','14']],
+    {label:'Predicted total',span:1,cells:['4','14','18']})]},
+ {t:'Precision, recall and F1 for Needs Support',s:'Practice P8 · p. 9',b:[
+  E(r`\mathrm{Precision}=\frac{TP}{TP+FP},\qquad \mathrm{Recall}/\mathrm{TPR}=\frac{TP}{TP+FN}`),
+  E(r`F_1=\frac{2\,\mathrm{Prec}\,\mathrm{Rec}}{\mathrm{Prec}+\mathrm{Rec}}=\frac{2TP}{2TP+FP+FN}`),
+  E(r`\mathrm{Precision}_S=\frac{2}{4}=0.500`),
+  E(r`\mathrm{Recall}_S=\mathrm{TPR}_S=\frac{2}{4}=0.500`),
+  R(r`F_{1,S}=\frac{2(2)}{2(2)+2+2}=0.500`)]},
+ {t:'What-if: S15 corrected to Support',s:'Practice P9 · p. 10',b:[
+  G(r`S15 changes from Predicted Practice to Predicted Support: \(TP=3\), \(FP=2\), \(FN=1\), \(TN=12\).`),
+  E(r`\mathrm{Precision}_S=\frac{3}{5}=0.600,\qquad \mathrm{Recall}_S=\frac{3}{4}=0.750`),
+  R(r`F_{1,S}=\frac{2(3)}{2(3)+2+1}=0.667`)]},
+ {t:'Macro average',s:'Sec. 9 · p. 10',b:[
+  T(['Class','Actual count','Precision','Recall','F1'],
+    [['Ready','8','0.857','0.750','0.800'],['Needs Practice','6','0.571','0.667','0.615'],['Needs Support','4','0.500','0.500','0.500']]),
+  E(r`\mathrm{Macro}(M)=\frac{M_R+M_P+M_S}{3}`),
+  E(r`\text{Macro precision}=\frac{0.857+0.571+0.500}{3}=0.643`),
+  E(r`\text{Macro recall}=\frac{0.750+0.667+0.500}{3}=0.639`),
+  E(r`\text{Macro F1}=\frac{0.800+0.615+0.500}{3}=0.638`)]},
+ {t:'Weighted average',s:'Sec. 9 · pp. 10–11',b:[
+  E(r`\mathrm{Weighted}(M)=\frac{8M_R+6M_P+4M_S}{18}`),
+  E(r`\text{Weighted precision}=\frac{8(6/7)+6(4/7)+4(1/2)}{18}=\frac{43}{63}\approx0.683`),
+  E(r`\text{Weighted recall}=\frac{8(0.750)+6(0.667)+4(0.500)}{18}\approx0.667`),
+  E(r`\text{Weighted F1}=\frac{8(0.800)+6(0.615)+4(0.500)}{18}\approx0.672`)]},
+ {t:'Micro average',s:'Sec. 9 · p. 11',b:[
+  G(r`Pool all class decisions first: \(TP=12\), \(FP=6\), \(FN=6\).`),
+  E(r`\text{Micro precision}=\frac{12}{12+6}=0.667`),
+  E(r`\text{Micro recall}=\frac{12}{12+6}=0.667`),
+  E(r`\text{Micro F1}=\frac{2(12)}{2(12)+6+6}=0.667`)]}
+]},
+
+{id:'w8',no:'08',lec:'Lecture 8',title:'Polynomial Regression & Assumptions of Linear Regression',items:[
+ {t:'Straight-line model',s:'Sec. 1 · p. 1',b:[
+  E(r`y=\beta_0+\beta_1x`)]},
+ {t:r`New feature \(x^2\)`,s:'Sec. 2 · p. 2',b:[
+  E(r`x=4\Rightarrow x^2=16;\qquad x=8\Rightarrow x^2=64`),
+  E(r`\phi(x)=(x,\,x^2)`),
+  R(r`y=\beta_0+\beta_1x+\beta_2x^2`),
+  T(['Student',r`Raw feature \(x\)`,r`New feature \(x^2\)`,r`Target \(y\) (stipend in \(\times1000\))`],
+    [['A','2','4','24'],['B','4','16','42'],['C','6','36','62'],['D','8','64','91'],['E','10','100','128']])]},
+ {t:'A curve becomes a plane',s:'Sec. 3 · pp. 2–3',b:[
+  E(r`z=x^2`),
+  R(r`y=\beta_0+\beta_1x+\beta_2z`),
+  G(r`A plane in three-dimensional space with axes \(x\), \(z\), and \(y\). Viewed along \(z=x^2\), it appears as a curve in the \((x,y)\) plot.`)]},
+ {t:'Higher-degree polynomial features',s:'Sec. 4 · p. 3',b:[
+  E(r`\text{Degree 1: }y=\beta_0+\beta_1x`),
+  E(r`\text{Degree 2: }y=\beta_0+\beta_1x+\beta_2x^2`),
+  E(r`\text{Degree 3: }y=\beta_0+\beta_1x+\beta_2x^2+\beta_3x^3`),
+  R(r`\text{Degree }n\text{: }y=\beta_0+\beta_1x+\beta_2x^2+\cdots+\beta_nx^n`)]},
+ {t:r`Filling the \(x^2\) column`,s:'Practice P1(a) · p. 4',b:[
+  E(r`2^2=4,\quad 4^2=16,\quad 6^2=36,\quad 8^2=64,\quad 10^2=100`)]},
+ {t:'Design-matrix columns by degree',s:'Practice P1(b)(c) · p. 4',b:[
+  E(r`\text{Degree 2: }y=\beta_0+\beta_1x+\beta_2x^2\ \to\ \text{columns }(1,x,x^2)=3\text{ columns}`),
+  T(['Degree','Feature columns (incl. intercept)','Can the curve bend?'],
+    [['1','2','No (straight line)'],['2','3','Yes (one bend)'],['5','6','Yes (up to 4 bends)'],[r`\(n\)`,r`\(n+1\)`,r`Yes (up to \(n-1\) bends)`]])]},
+ {t:'Multicollinearity setup',s:'Sec. 9.1 · p. 8',b:[
+  E(r`Y=\beta_0+\beta_1X_1+\beta_2X_2+\varepsilon_1`),
+  G(r`If \(X_1\) and \(X_2\) are highly correlated:`),
+  E(r`X_1=a_0+a_1X_2+\varepsilon_2`),
+  R(r`Y\approx C_0+C_1X_2+\varepsilon_3`),
+  G(r`So, effectively, \(Y\) becomes a linear function of \(X_2\) only.`)]},
+ {t:'Perfect multicollinearity and OLS',s:'Sec. 9.3 · p. 9',b:[
+  E(r`X_1=a_0+a_1X_2\quad\text{(no error term)}`),
+  E(r`\hat\beta=(X^\top X)^{-1}X^\top y`),
+  G(r`When columns of \(X\) are a perfect linear combination, \(X^\top X\) becomes singular.`)]},
+ {t:r`Proof that \(X^\top X\) is singular`,s:'Sec. 9.4 · p. 9',b:[
+  S('Step 1',r`Suppose the columns of \(X\) are linearly dependent. There exists a non-zero vector \(c\) such that \(Xc=0\)`),
+  S('Step 2',r`Multiply both sides by \(X^\top\): \(X^\top Xc=X^\top 0\)`),
+  S('Step 3',r`Therefore: \(X^\top Xc=0\)`),
+  S('Step 4',r`But \(c\neq0\). So \(X^\top X\) sends a non-zero vector to zero. Therefore \(X^\top X\) has dependent columns.`),
+  S('Step 5',r`So \(X^\top X\) is singular`),
+  S('Step 6',r`Therefore: \(\det(X^\top X)=0\)`),
+  S('Step 7',r`Hence: \((X^\top X)^{-1}\) does not exist`)]},
+ {t:r`Numerical example: \(3\times3\) matrix`,s:'Sec. 9.5 · p. 9',b:[
+  E(r`X=\begin{bmatrix}1&1&2\\1&2&3\\1&3&4\end{bmatrix}`),
+  G(r`Column 3 = Column 1 + Column 2. The columns are linearly dependent.`),
+  E(r`X^\top X=\begin{bmatrix}3&6&9\\6&14&20\\9&20&29\end{bmatrix}`),
+  R(r`\det(X^\top X)=0,\ \text{so }X^\top X\text{ is singular and }(X^\top X)^{-1}\text{ does not exist}`)]},
+ {t:'Multicollinearity detective',s:'Practice P3, P4(c) · pp. 10–11',b:[
+  E(r`\text{Correlation of }X_1\text{ and }X_2=0.98;\qquad \beta_1=15.2,\ \beta_2=-14.8`),
+  G(r`Coefficients are unstable and nearly cancel. Individually they are unreliable.`),
+  E(r`X_4=0.5\times X_3\text{ exactly}\ \to\ \text{perfect multicollinearity}`),
+  G(r`\(X^\top X\) is singular, \(\det=0\), OLS cannot compute \(\hat\beta\). The determinant is 0 (not 1).`)]}
+]},
+
+{id:'w9',no:'09',lec:'Lecture 9',title:'Bias, Variance and the Bias–Variance Tradeoff',items:[
+ {t:'Observed output = true pattern + noise',s:'Sec. 1 · p. 1',b:[
+  E(r`\text{Stipend}=f(\text{CGPA},\text{IQ},\text{Projects})+\varepsilon`),
+  G(r`\(X_1=\) CGPA, \(X_2=\) IQ, \(X_3=\) Projects, \(Y=\) Stipend.`),
+  E(r`Y=f(X_1,X_2,X_3)+\varepsilon`),
+  R(r`Y=f(X)+\varepsilon`),
+  G(r`\(f(X)\) = actual hidden relationship (true function); \(Y\) = observed output (target variable); \(\varepsilon\) = random noise (irreducible error).`)]},
+ {t:'Properties of the noise',s:'Sec. 1 · p. 1',b:[
+  E(r`E(\varepsilon)=0`),
+  E(r`\mathrm{Var}(\varepsilon)=\sigma^2=E(\varepsilon^2)-[E(\varepsilon)]^2=E(\varepsilon^2)-0`),
+  R(r`\mathrm{Var}(\varepsilon)=\sigma^2=E(\varepsilon^2)`)]},
+ {t:'Bias',s:'Sec. 5.1 · p. 6',b:[
+  R(r`\mathrm{Bias}(\hat f(x))=E[\hat f(x)]-f(x)`),
+  G(r`\(E[\hat f(x)]\) is the expected value of the prediction over different sample training datasets; \(f(x)\) is the true function.`),
+  E(r`\text{Unbiased predictor: }\mathrm{Bias}(\hat f(x))=0\ \Longrightarrow\ E[\hat f(x)]=f(x)\ \text{for all }x`)]},
+ {t:'Unbiased slope example',s:'Sec. 5.1 · p. 7',b:[
+  G(r`Five models with slopes \(m_1,m_2,m_3,m_4,m_5\); \(\gamma\) is the slope of the true function.`),
+  E(r`E(m)=\frac{\sum m_i}{5}=\gamma`),
+  R(r`\text{The model is an unbiased estimator.}`)]},
+ {t:'Variance',s:'Sec. 5.2 · p. 7',b:[
+  R(r`\mathrm{Var}(\hat f(x))=E\!\left[\left(\hat f(x)-E[\hat f(x)]\right)^2\right]`)]},
+ {t:r`Mean squared error at a point \(x\)`,s:'Sec. 6.1 · p. 7',b:[
+  R(r`\mathrm{MSE}(x)=E\!\left[\left(Y-\hat f(x)\right)^2\right]`),
+  G(r`This measures the expected prediction error.`)]},
+ {t:'Bias–variance decomposition',s:'Sec. 6.2 · p. 7',b:[
+  R(r`\mathrm{MSE}=\mathrm{Bias}^2+\mathrm{Variance}+\mathrm{Var}(\varepsilon)`),
+  E(r`\mathrm{MSE}=\underbrace{\mathrm{Bias}^2+\mathrm{Variance}}_{\text{reducible error}}+\underbrace{\mathrm{Var}(\varepsilon)}_{\text{irreducible error}}`),
+  G(r`The proof of this result is beyond the scope of the lecture.`)]},
+ {t:'Bias at a point',s:'Practice P2(a) · p. 8',b:[
+  G(r`\(E[\hat f(x)]=12\) and \(f(x)=10\) at a particular point \(x\).`),
+  R(r`\mathrm{Bias}=12-10=2`)]},
+ {t:'MSE from bias, variance and noise',s:'Practice P2(b) · p. 8',b:[
+  G(r`Bias \(=2\), variance \(=3\), \(\sigma^2=1\).`),
+  R(r`\mathrm{MSE}=2^2+3+1=8`)]},
+ {t:'Total error and dominant component',s:'Practice P2(e) · p. 8',b:[
+  G(r`\(\mathrm{Bias}^2=1\), Variance \(=9\), \(\sigma^2=2\).`),
+  R(r`\text{Total error}=1+9+2=12`),
+  E(r`\text{The variance component dominates.}`)]}
+]},
+
+{id:'w10',no:'10',lec:'Lecture 10',title:'Feature Selection',items:[
+ {t:'Variance threshold',s:'Sec. 6 · p. 4',b:[
+  E(r`\mathrm{Var}(f_j)=\frac{1}{n}\sum_{i=1}^{n}(x_{ij}-\bar x_j)^2`),
+  R(r`\text{Remove the feature when }\mathrm{Var}(f_j)\lt\tau`)]},
+ {t:'What a variance filter sees',s:'Sec. 6 · pp. 4–5',b:[
+  T(['Feature values','Variance'],
+    [['[5, 5, 5, 5, 5]','0'],['[0, 0, 0, 0, 1]','0.16'],['[101, 102, 103, 104, 105]','2']])]},
+ {t:'Pearson correlation with the target',s:'Sec. 7 · p. 5',b:[
+  E(r`r_{jY}=\frac{\sum_i (x_{ij}-\bar x_j)(y_i-\bar y)}{\sqrt{\sum_i (x_{ij}-\bar x_j)^2\,\sum_i (y_i-\bar y)^2}}`),
+  R(r`\text{Illustrative rule: remove }f_j\text{ when }|r_{jY}|\lt0.30`)]},
+ {t:r`Applying the \(|r|\ge0.30\) rule`,s:'Sec. 7 · p. 5',b:[
+  T(['Feature','Illustrative r with stipend',r`Decision under \(|r|\ge0.30\)`],
+    [['CGPA','0.68','Keep'],['IQ score','0.18','Remove'],['Number of projects','0.57','Keep'],['Attendance','0.09','Remove'],['Student_ID','−0.02','Remove']])]},
+ {t:'Nonlinear counterexample',s:'Sec. 7.1 · p. 6',b:[
+  G(r`Let \(y=x^2\) for symmetric values of \(x\):`),
+  T([r`\(x\)`,'−2','−1','0','1','2'],[[r`\(y=x^2\)`,'4','1','0','1','4']]),
+  S('Step 1',r`Calculate \(\bar x\) and \(\bar y\): \(\bar x=0\), \(\bar y=2\)`),
+  S('Step 2',r`Compute the numerator \(\sum(x_i-\bar x)(y_i-\bar y)=\sum(x_i-0)(y_i-2)=(-2)(2)+(-1)(-1)+(0)(-2)+(1)(-1)+(2)(2)=-4+1+0-1+4=0\)`),
+  S('Step 3',r`Therefore \(r_{XY}=0\)`)]},
+ {t:'Number of exhaustive subsets',s:'Sec. 10 · p. 8',b:[
+  R(r`\text{Number of nonempty subsets}=2^p-1`),
+  T([r`Candidate features \(p\)`,r`Nonempty subsets \(2^p-1\)`],[['4','15'],['20','1,048,575'],['30','1,073,741,823']])]},
+ {t:'Backward elimination: first stage',s:'Secs. 11.1–11.2 · p. 9',b:[
+  G(r`Treat every score as cross-validated \(R^2\). Start with all four features:`),
+  T(['Current subset',r`Cross-validated \(R^2\)`],[[ss(1,2,3,4),'0.89']]),
+  G(r`Remove one feature from the four-feature set:`),
+  T(['Candidate subset',r`Cross-validated \(R^2\)`],[[ss(2,3,4),'0.81'],[ss(1,3,4),'0.71'],[ss(1,2,4),'0.91'],[ss(1,2,3),'0.65']]),
+  R(r`\text{Continue with }${sj(1,2,4)};\ \text{the removed feature is }f_3.\ \text{Validation performance improved from }0.89\text{ to }0.91.`)]},
+ {t:'Backward elimination: second stage',s:'Sec. 11.3 · p. 9',b:[
+  G(r`Repeat on \(${sj(1,2,4)}\):`),
+  T(['Candidate subset',r`Cross-validated \(R^2\)`],[[ss(2,4),'0.79'],[ss(1,4),'0.81'],[ss(1,2),'0.83']]),
+  R(r`\text{Continue with }${sj(1,2)};\ \text{remove }f_4.`)]},
+ {t:'Backward elimination: single-feature models',s:'Sec. 11.4 · p. 9',b:[
+  T(['Candidate subset',r`Cross-validated \(R^2\)`],[[ss(2),'0.63'],[ss(1),'0.53']]),
+  R(r`\text{The path keeps }${sj(2)}\text{ at the one-feature stage.}`)]},
+ {t:'Backward elimination: best subset on the path',s:'Sec. 11.5 · p. 10',b:[
+  T(['Best subset at that size',r`Cross-validated \(R^2\)`],[[ss(1,2,3,4),'0.89'],[ss(1,2,4),'0.91'],[ss(1,2),'0.83'],[ss(2),'0.63']]),
+  R(r`\text{Selected subset: }${sj(1,2,4)}\text{, the highest cross-validated }R^2\text{; not selected merely because it is the final or smallest subset.}`)]},
+ {t:'Models fitted: backward path vs exhaustive',s:'Sec. 11.6, Practice P3(b) · pp. 10, 12',b:[
+  E(r`p=4:\ 1+4+3+2=10\text{ candidate models instead of all }15\text{ nonempty subsets}`),
+  E(r`\text{In general: }1+p+(p-1)+\cdots+2=\frac{p(p+1)}{2}`),
+  E(r`p=6:\ \text{exhaustive }2^6-1=63;\qquad\text{backward path }\frac{6(6+1)}{2}=21`)]},
+ {t:'Forward selection: add the first feature',s:'Secs. 12.1–12.2 · p. 10',b:[
+  E(r`\text{No input feature}\ \Longrightarrow\ \hat y=\bar y`),
+  T(['Candidate subset',r`Cross-validated \(R^2\)`],[[ss(1),'0.63'],[ss(2),'0.51'],[ss(3),'0.43'],[ss(4),'0.49']]),
+  R(r`\text{Select }f_1.`)]},
+ {t:r`Forward selection: add to \(${sj(1)}\)`,s:'Sec. 12.3 · p. 11',b:[
+  T(['Candidate subset',r`Cross-validated \(R^2\)`],[[ss(1,2),'0.63'],[ss(1,3),'0.71'],[ss(1,4),'0.80']]),
+  R(r`\text{Select }${sj(1,4)}.`)]},
+ {t:r`Forward selection: add to \(${sj(1,4)}\)`,s:'Sec. 12.4 · p. 11',b:[
+  T(['Candidate subset',r`Cross-validated \(R^2\)`],[[ss(1,4,2),'0.81'],[ss(1,4,3),'0.85']]),
+  R(r`\text{Select }${sj(1,4,3)}.`)]},
+ {t:'Forward selection: the final feature',s:'Sec. 12.5 · p. 11',b:[
+  T(['Candidate subset',r`Cross-validated \(R^2\)`],[[ss(1,4,3,2),'0.83']]),
+  R(r`\text{The all-feature model scores }0.83\text{, below the best three-feature score }0.85.\ \text{The best subset encountered is }${sj(1,4,3)}.`)]}
+]}
+];
+
+/* ---------- rendering ---------- */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function table(b){
+  let h='<div class="tw"><table><thead><tr>'+b.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>';
+  b.rows.forEach(rw=>{h+='<tr>'+rw.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>';});
+  h+='</tbody>';
+  if(b.foot){h+='<tfoot><tr><td colspan="'+b.foot.span+'">'+esc(b.foot.label)+'</td>'+b.foot.cells.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr></tfoot>';}
+  return h+'</table></div>';
+}
+function block(b){
+  switch(b.k){
+    case 'e': return '<div class="eq">\\['+esc(b.h)+'\\]</div>';
+    case 'r': return '<div class="eq res">\\['+esc(b.h)+'\\]</div>';
+    case 'g': return '<div class="giv">'+esc(b.h)+'</div>';
+    case 's': return '<div class="st"><span class="lab">'+esc(b.l)+'</span><div class="stt">'+esc(b.h)+'</div></div>';
+    case 't': return table(b);
+  }
+  return '';
+}
+const total=sheets.reduce((a,s)=>a+s.items.length,0);
+document.getElementById('summary').textContent=total+' derivations across five worksheets, numbered within each sheet, as written in the filled PDFs.';
+
+function current(){
+  const id=(location.hash||'#w6').slice(1);
+  return sheets.find(s=>s.id===id)||sheets[0];
+}
+function typeset(){
+  if(!window.__mj||!window.MathJax||!MathJax.typesetPromise)return;
+  try{MathJax.typesetClear();}catch(e){}
+  return MathJax.typesetPromise([document.getElementById('idx'),document.getElementById('app')]).catch(function(){});
+}
+function render(){
+  const sh=current();
+  const n=parseInt(sh.no,10);
+  document.getElementById('tabs').innerHTML=sheets.map(s=>
+    '<a class="tab" href="#'+s.id+'"'+(s.id===sh.id?' aria-current="page"':'')+'>'+
+    '<span class="tn">Worksheet '+s.no+'</span><span class="tt">'+esc(s.title)+'</span>'+
+    '<span class="tc"><b>'+s.items.length+'</b> derivations</span></a>').join('');
+  document.getElementById('idx').innerHTML='<ol>'+sh.items.map((it,i)=>
+    '<li><button type="button" data-c="c-'+sh.id+'-'+(i+1)+'"><span class="n">'+n+'.'+(i+1)+'</span><span class="t">'+esc(it.t)+'</span></button></li>').join('')+'</ol>';
+  document.getElementById('app').innerHTML=
+    '<div class="sh"><div class="l">Worksheet '+sh.no+' · '+sh.lec+'</div><h2>'+esc(sh.title)+'</h2></div>'+
+    sh.items.map((it,i)=>
+      '<section class="card" id="c-'+sh.id+'-'+(i+1)+'"><div class="ch"><span class="num">'+n+'.'+(i+1)+'</span><h3 class="ct">'+esc(it.t)+'</h3><span class="src">'+esc(it.s)+'</span></div>'+
+      it.b.map(block).join('')+'</section>').join('');
+  typeset();
+}
+document.getElementById('idx').addEventListener('click',function(e){
+  const btn=e.target.closest('button[data-c]');
+  if(!btn)return;
+  const el=document.getElementById(btn.getAttribute('data-c'));
+  if(el)el.scrollIntoView({block:'start'});
+});
+window.addEventListener('hashchange',function(){render();window.scrollTo(0,0);});
+render();
+</script>
+
+</body></html>
