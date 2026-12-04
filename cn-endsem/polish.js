@@ -70,7 +70,7 @@
   if (firstNav) {
     firstNav.replaceChildren();
     firstNav.setAttribute('aria-label', 'Study topics');
-    const primaryIds = ['blueprint', ...Array.from({ length: 17 }, (_, i) => `lec${i + 1}`), 'labs', 'tables'];
+    const primaryIds = ['blueprint', ...Array.from({ length: 24 }, (_, i) => `lec${i + 1}`), 'labs', 'tables'];
     const shortLabels = { blueprint: 'Guide', labs: 'Labs', tables: 'Tables' };
     const makeNavLink = id => {
       const a = document.createElement('a');
