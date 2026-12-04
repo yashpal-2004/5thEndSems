@@ -45,7 +45,7 @@ summary b{color:var(--acc);font-weight:600}
 </head><body>
 <header>
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--acc)"><path d="M18 4H6l7 8-7 8h12"/></svg>
-<div><h1>AML Post-Mid Sem: Derivations</h1><span>Worksheets 16, 17, 18, 19, 21</span></div>
+<div><h1>AML Post-Mid Sem: Derivations</h1><span>Worksheets 16, 17, 18, 19, 20, 21</span></div>
 </header>
 <nav id="nav"></nav>
 <main>
@@ -328,6 +328,97 @@ F_M(x)=F_0(x)+\alpha\sum_{m=1}^{M}T_m(x);\qquad\text{predict class 1 if }p\gt0.5
 </div></details>
 </section>
 
+<section id="w20">
+<details open><summary>Centroids from the six-point example</summary><div class="m">
+A: P_1=(1,1), P_2=(2,2), P_3=(3,3)
+\mu_A=\left(\f{1+2+3}{3},\f{1+2+3}{3}\right)=(2,2)
+B: P_4=(8,1), P_5=(9,2), P_6=(10,3)
+\mu_B=\left(\f{8+9+10}{3},\f{1+2+3}{3}\right)=(9,2)
+\text{Each coordinate is averaged separately.}
+</div></details>
+<details><summary>Squared distances and WCSS for the two groups</summary><div class="m">
+d^2((f_1,f_2),(m_1,m_2))=(f_1-m_1)^2+(f_2-m_2)^2
+P_3=(3,3),\ \mu_A=(2,2):\quad d^2(P_3,\mu_A)=(3-2)^2+(3-2)^2=1+1=2
+\text{Ordinary distance}=\sqrt2;\quad\text{WCSS contribution}=d^2=2
+P_1:\ (1-2)^2+(1-2)^2=2,\quad P_2:\ (2-2)^2+(2-2)^2=0,\quad P_3:\ 2
+P_4:\ (8-9)^2+(1-2)^2=2,\quad P_5:\ 0,\quad P_6:\ (10-9)^2+(3-2)^2=2
+WCSS_A=2+0+2=4,\quad WCSS_B=2+0+2=4,\quad WCSS_{total}=4+4=8
+WCSS=\sum_{k=1}^{K}\sum_{x_i\in C_k}\|x_i-\mu_k\|^2
+</div></details>
+<details><summary>Dry run, Step 1: initial assignment and WCSS</summary><div class="m">
+\mu_1=(1,1),\qquad\mu_2=(2,2)
+\begin{array}{c|c|c|c|c}
+\text{Point}&\text{Coordinates}&d^2\text{ to }(1,1)&d^2\text{ to }(2,2)&\text{Group}\\
+P_1&(1,1)&0&2&C_1\\
+P_2&(2,2)&2&0&C_2\\
+P_3&(3,3)&8&2&C_2\\
+P_4&(8,1)&49&37&C_2\\
+P_5&(9,2)&65&49&C_2\\
+P_6&(10,3)&85&65&C_2
+\end{array}
+WCSS_{initial}=0+0+2+37+49+65=153
+</div></details>
+<details><summary>Dry run, Step 2: update means and recalculate WCSS</summary><div class="m">
+C_1=\{P_1\},\quad C_2=\{P_2,P_3,P_4,P_5,P_6\}
+\mu_1'=(1,1)
+\mu_2'=\left(\f{2+3+8+9+10}{5},\f{2+3+1+2+3}{5}\right)=\left(\f{32}{5},\f{11}{5}\right)=(6.4,2.2)
+\text{Example: }d^2(P_2,\mu_2')=(2-6.4)^2+(2-2.2)^2=19.36+0.04=19.4
+\begin{aligned}
+WCSS_{updated}&=0+19.4+12.2+4+6.8+13.6=56\\
+\text{Reduction}&=153-56=97\\
+\text{Percentage reduction}&=\f{97}{153}\times100\%\approx63.4\%
+\end{aligned}
+\text{Memberships are held fixed during this mean update.}
+</div></details>
+<details><summary>Dry run, Step 3: reassign, update again, and verify</summary><div class="m">
+\text{Compare each point to }(1,1)\text{ and }(6.4,2.2):
+\begin{array}{c|c|c|c}
+\text{Point}&d^2\text{ to }(1,1)&d^2\text{ to }(6.4,2.2)&\text{New group}\\
+P_1&0&30.6&C_1\\
+P_2&2&19.4&C_1\\
+P_3&8&12.2&C_1\\
+P_4&49&4&C_2\\
+P_5&65&6.8&C_2\\
+P_6&85&13.6&C_2
+\end{array}
+\text{Reassignment WCSS measured using the old centers}=0+2+8+4+6.8+13.6=34.4
+C_1=\{P_1,P_2,P_3\},\quad C_2=\{P_4,P_5,P_6\}
+\mu_1^{new}=\left(\f{1+2+3}{3},\f{1+2+3}{3}\right)=(2,2)
+\mu_2^{new}=\left(\f{8+9+10}{3},\f{1+2+3}{3}\right)=(9,2)
+\text{Final verification: }P_1:2/65,\ P_2:0/49,\ P_3:2/37,\ P_4:37/2,\ P_5:49/0,\ P_6:65/2
+\text{Each pair is }d^2\text{ to }(2,2)/(9,2);\text{ every point keeps its group.}
+WCSS_{final}=2+0+2+2+0+2=8
+\text{Worksheet sequence: }153\rightarrow56\rightarrow34.4\rightarrow8
+</div></details>
+<details><summary>Elbow values for candidate K</summary><div class="m">
+\begin{array}{c|rrrrrr}K&1&2&3&4&5&6\\\text{Best WCSS}&81.5&8&5&2&1&0\end{array}
+\text{The illustrated strong bend is at }K=2.
+\text{At }K=6,\text{ every observation can be its own group, so WCSS}=0.
+</div></details>
+<details><summary>Silhouette calculation for P₂ and supplied score pairs</summary><div class="m">
+P_2=(2,2),\quad a_2=\f{\sqrt2+\sqrt2}{2}=\sqrt2\approx1.4142
+b_2=\f{\sqrt{37}+7+\sqrt{65}}{3}\approx7.0483
+s_2=\f{b_2-a_2}{\max(a_2,b_2)}=\f{7.0483-1.4142}{7.0483}\approx0.7994
+\text{Supplied pairs: }(a_i,b_i)=(2,8):\ s_i=\f{8-2}{8}=0.75
+(4,4):\ s_i=0;\qquad(6,2):\ s_i=\f{2-6}{6}=-\f23\approx-0.667
+\text{For the negative score, }a_i>b_i:\text{ the point is nearer on average to another cluster.}
+S=\f1n\sum_{i=1}^{n}s_i,\qquad -1\le s_i\le1
+</div></details>
+<details><summary>K-Means++ distance weights and selection probability</summary><div class="m">
+D(x_i)^2=\min_{c\in M}\|x_i-c\|^2,\qquad P(x_i\text{ selected next})=\f{D(x_i)^2}{\sum_{j=1}^{n}D(x_j)^2}
+\text{If the first center is }P_2=(2,2):\quad D^2=(2,0,2,37,49,65)
+\text{Weight sum}=2+0+2+37+49+65=155
+\text{Probabilities}=\left(\f2{155},0,\f2{155},\f{37}{155},\f{49}{155},\f{65}{155}\right)
+P(P_4\text{ or }P_5\text{ or }P_6)=\f{37+49+65}{155}=\f{151}{155}\approx97.4\%
+\text{The largest individual weight makes }P_6\text{ most likely, not certain.}
+</div></details>
+<details><summary>Two converged initializations with K = 3</summary><div class="m">
+\text{Trial 1 final WCSS}=77.275
+\text{Trial 2 final WCSS}=12.495
+\text{Both trials converge; the smaller WCSS is the better of these two reported outcomes.}
+</div></details>
+</section>
+
 <section id="w21">
 <details open><summary>Neighborhood distance (&epsilon; = 2)</summary><div class="m">
 A(0,0),\ B(1,1),\ C(3,0)
@@ -376,7 +467,7 @@ x^*\text{ in overlap: }32\%\text{ Cluster A},\ 68\%\text{ Cluster B},\ 0\%\text{
 </section>
 </main>
 <script>
-var T=[["w16","WS 16: Decision Trees"],["w17","WS 17: ID3 and Pruning"],["w18","WS 18: Ensembles"],["w19","WS 19: Boosting"],["w21","WS 21: DBSCAN and GMM"]];
+var T=[["w16","WS 16: Decision Trees"],["w17","WS 17: ID3 and Pruning"],["w18","WS 18: Ensembles"],["w19","WS 19: Boosting"],["w20","WS 20: K-Means"],["w21","WS 21: DBSCAN and GMM"]];
 var nav=document.getElementById("nav");
 function show(id){T.forEach(function(t){document.getElementById(t[0]).classList.toggle("on",t[0]===id)});
 [].forEach.call(nav.children,function(b){b.classList.toggle("on",b.dataset.id===id)});filter()}
