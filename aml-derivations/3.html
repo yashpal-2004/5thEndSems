@@ -21,6 +21,8 @@ h1{font-family:var(--font-head);font-size:clamp(26px,5vw,36px);line-height:1.1;m
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .tile:hover{background:var(--yellow);border-color:var(--yellow)}
+.tile:disabled{opacity:.5;cursor:not-allowed;background:var(--surface);border-color:var(--line)}
+.tile:disabled:hover{background:var(--surface);border-color:var(--line)}
 .tile:focus-visible,.chip:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .tile[aria-pressed="true"]{background:var(--yellow);border-color:var(--ink)}
 .tile .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
@@ -33,6 +35,8 @@ h1{font-family:var(--font-head);font-size:clamp(26px,5vw,36px);line-height:1.1;m
 .chip,.btn{font:inherit;font-size:13px;font-weight:500;cursor:pointer;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:2px;padding:6px 12px}
 .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip:hover,.btn:hover{background:var(--yellow);border-color:var(--yellow);color:var(--text)}
+.chip:disabled{opacity:.5;cursor:not-allowed;background:#fff;border-color:var(--line);color:var(--muted)}
+.chip:disabled:hover{background:#fff;border-color:var(--line);color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip[aria-pressed="true"]:hover{background:var(--yellow);color:var(--text);border-color:var(--yellow)}
 .count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
@@ -55,12 +59,17 @@ details.card[open]>summary::before{transform:rotate(90deg)}
 mjx-container{color:inherit}
 .empty{color:var(--muted);padding:24px 0;text-align:center}
 @media (prefers-reduced-motion: reduce){details.card>summary::before{transition:none}}
+.home-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;background:var(--ink);border:1px solid var(--ink);border-radius:2px;color:#fff;text-decoration:none;font:500 14px var(--font-text);white-space:nowrap}
+.home-link:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(max-width:520px){header{align-items:flex-start}}
 </style>
 
 <div class="wrap">
   <header>
-    <h1>AML Derivations</h1>
-    <p class="sub">Every derivation worked in the Lecture 11–15 worksheets, as written in the PDFs.</p>
+    <div><h1>AML Derivations</h1>
+    <p class="sub">Every derivation worked in the Lecture 11–15 worksheets, as written in the PDFs.</p></div>
+    <a class="home-link" href="../index.html">Home</a>
   </header>
   <div class="tiles" id="tiles"></div>
   <div class="bar">
@@ -306,6 +315,16 @@ const D=[
  [r`L2 and L1 regularised objectives`,r`J_{L2}=J_{\mathrm{data}}+\lambda\sum_{j=1}^{d}\beta_j^2`+'\n'+r`J_{L1}=J_{\mathrm{data}}+\lambda\sum_{j=1}^{d}|\beta_j|`]]}
 ];
 
+const KEEP={
+ 11:['Scalar coordinate of xᵢ along a unit direction u','Maximum variance ⇔ minimum reconstruction error'],
+ 12:['Closed-form slope for 2D Ridge Regression','Why Lasso gives exact zeros: piecewise derivative'],
+ 13:[],
+ 14:['Likelihood of the complete dataset','Log-likelihood','Binary cross-entropy from log-likelihood'],
+ 15:['Derivative of BCE with respect to p̂','Derivative of the sigmoid','Derivative of the linear score','Chain rule collapses to prediction minus target','Batch Gradient Descent','Multiclass cross-entropy from one-hot labels','Odds and log-odds from the sigmoid']
+};
+for(let i=D.length-1;i>=0;i--)if(!KEEP[D[i].l]||!KEEP[D[i].l].includes(D[i].t))D.splice(i,1);
+D.forEach(d=>{if(d.t==='Why Lasso gives exact zeros: piecewise derivative')d.st=d.st.filter((_,i)=>i!==2&&i!==6);if(d.t==='Log-likelihood')d.st=d.st.slice(0,2);if(d.t==='Multiclass cross-entropy from one-hot labels')d.st=d.st.slice(0,2);if(d.t==='Odds and log-odds from the sigmoid')d.st=d.st.slice(0,3)});
+
 const cnt={}; D.forEach(d=>{cnt[d.l]=(cnt[d.l]||0)+1; d.n=d.l+'.'+cnt[d.l];});
 const state={lec:0,q:'',open:true};
 const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/\\[a-zA-Z]+|[\\{}^_]/g,' ').toLowerCase();
@@ -316,11 +335,11 @@ function eqHtml(e){ return e.split('\n').map(l=>`<div class="ln">\\(\\displaysty
 function renderTiles(){
   document.getElementById('tiles').innerHTML=Object.keys(LEC).map(k=>{
     const n=D.filter(d=>d.l==k).length;
-    return `<button class="tile" type="button" data-l="${k}" aria-pressed="${state.lec==k}" style="--lc:var(${LEC[k][2]})">
-      <span class="k"><span class="dot"></span>${LEC[k][0]}</span><span class="n">${n}</span><span class="t">${LEC[k][1]}</span></button>`;}).join('');
+    return `<button class="tile" type="button" data-l="${k}" aria-pressed="${state.lec==k}" ${n===0?'disabled title="No derivations in this lecture"':''} style="--lc:var(${LEC[k][2]})">
+      <span class="k"><span class="dot"></span>${LEC[k][0]}</span><span class="n">${n}</span><span class="t">${LEC[k][1]}${n===0?' · No derivations':''}</span></button>`;}).join('');
   document.getElementById('chips').innerHTML=['All',...Object.keys(LEC).map(k=>'L'+k)].map((c,i)=>{
-    const v=i?Object.keys(LEC)[i-1]:0;
-    return `<button class="chip" type="button" data-l="${v}" aria-pressed="${state.lec==v}">${c}</button>`;}).join('');
+    const v=i?Object.keys(LEC)[i-1]:0, empty=i&&D.every(d=>d.l!=v);
+    return `<button class="chip" type="button" data-l="${v}" aria-pressed="${state.lec==v}" ${empty?'disabled title="No derivations in this lecture"':''}>${c}</button>`;}).join('');
 }
 function renderList(){
   const q=state.q.trim().toLowerCase();

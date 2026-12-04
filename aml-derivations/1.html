@@ -18,6 +18,8 @@ h1{font-size:30px;font-weight:500;letter-spacing:-.03em;margin:0 0 4px}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .pill{font:inherit;font-size:14px;background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:7px 14px;border-radius:2px;cursor:pointer}
 .pill:hover,.pill.on{background:var(--y);border-color:var(--y)}
+.pill:disabled{opacity:.5;cursor:not-allowed;background:var(--bg);border-color:var(--bd)}
+.empty{padding:14px;background:var(--card);border:1px solid var(--bd);border-radius:2px}
 .pill:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--p);outline-offset:2px}
 .btn{font:inherit;font-size:14px;background:var(--ink);color:#fff;border:0;padding:8px 14px;border-radius:2px;cursor:pointer}
 .btn:hover{background:var(--y);color:var(--tx)}
@@ -216,13 +218,15 @@ const S=[
 [R`Runs: \(\alpha=0.1\to18.4\), \(\alpha=0.01\to6.2\), \(\alpha=0.001\to9.7\). Select \(\alpha=0.01\), the lowest validation loss.`]]}]}
 ];
 const KEY='aml_done';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-let cur=0;const total=S.reduce((a,s)=>a+s.d.length,0);
+const KEEP={0:[],1:[],2:[],3:['Intercept c (Equation 1)','Slope m (Equation 2)'],4:['Expanding the loss function (Equation 1)','Identity 1: derivative of a constant','Identity 2: derivative of a linear form','Identity 3: derivative of a quadratic form','Normal Equation and closed-form OLS'],5:['Batch GD for MSE: gradient derivation']};
+const migrated={};S.forEach(s=>{const original=s.d,kept=original.filter(d=>KEEP[s.n].includes(d.t));kept.forEach((d,j)=>{const old=original.indexOf(d);if(done[s.n+'.'+(old+1)])migrated[s.n+'.'+(j+1)]=true});s.d=kept});done=migrated;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+let cur=3;const total=S.reduce((a,s)=>a+s.d.length,0);
 const nav=document.getElementById('nav'),out=document.getElementById('out');
 function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
 function prog(){const c=Object.keys(done).filter(k=>done[k]).length;document.getElementById('pt').textContent=c+' of '+total+' done';document.getElementById('bar').style.width=(c/total*100)+'%'}
-function renderNav(){nav.innerHTML='';S.forEach((s,i)=>{const b=document.createElement('button');b.className='pill'+(i===cur?' on':'');b.textContent='Sheet '+s.n;b.onclick=()=>{cur=i;render()};nav.appendChild(b)})}
+function renderNav(){nav.innerHTML='';const home=document.createElement('a');home.className='pill home-pill';home.href='../index.html';home.textContent='Home';home.style.textDecoration='none';nav.appendChild(home);S.forEach((s,i)=>{const b=document.createElement('button');b.className='pill'+(i===cur?' on':'');b.textContent='Sheet '+s.n+' · '+s.d.length+' derivation'+(s.d.length===1?'':'s');b.disabled=s.d.length===0;if(b.disabled)b.title='No derivations in this lecture';b.onclick=()=>{if(!b.disabled){cur=i;render()}};nav.appendChild(b)})}
 function render(){renderNav();const s=S[cur];let h='<div class="head"><div class="ico">'+s.n+'</div><h2>Sheet '+s.n+': '+s.t+'</h2></div>';
-s.d.forEach((d,j)=>{const id=s.n+'.'+(j+1);const dn=done[id];
+if(!s.d.length)h+='<p class="empty">No derivations in this lecture.</p>';s.d.forEach((d,j)=>{const id=s.n+'.'+(j+1);const dn=done[id];
 h+='<div class="card"><div class="ct"><span class="num">'+id+'</span><h3>'+d.t+'</h3><button class="chip'+(dn?' done':'')+'" data-id="'+id+'"><i></i>'+(dn?'Done':'Pending')+'</button></div><ol>';
 d.s.forEach(p=>{h+='<li>'+(p[0]?'<div class="t">'+p[0]+'</div>':'')+(p[1]?'<div class="m">$$'+p[1]+'$$</div>':'')+'</li>'});
 h+='</ol></div>'});

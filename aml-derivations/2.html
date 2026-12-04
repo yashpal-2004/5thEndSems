@@ -22,6 +22,10 @@ body{
 h1{font:500 2rem/1.15 var(--font-text);letter-spacing:-.025em;margin:4px 0 4px;text-wrap:balance}
 .sub{color:var(--muted);margin:0 0 20px}
 .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.home-tab{display:flex;align-items:center;justify-content:space-between;min-height:76px;padding:12px 14px;background:var(--btn);border:1px solid var(--btn);border-radius:2px;color:var(--white);text-decoration:none;font-weight:500}
+.home-tab:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.tab.disabled{opacity:.5;cursor:not-allowed}
+.empty{padding:14px;background:var(--card);border:1px solid var(--line);border-radius:2px;color:var(--muted)}
 .tab{display:flex;flex-direction:column;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:2px;color:var(--ink);text-decoration:none;min-width:0}
 .tab:hover{background:var(--yellow);border-color:var(--yellow)}
 .tab .tn{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
@@ -89,7 +93,7 @@ tfoot td{font-weight:500;background:var(--line)}
   <div class="eyebrow">Advanced Machine Learning · Worksheets 06–10</div>
   <h1>AML Derivations</h1>
   <p class="sub" id="summary"></p>
-  <nav class="tabs" id="tabs" aria-label="Worksheets"></nav>
+  <nav class="tabs" id="tabs" aria-label="Worksheets"><a class="home-tab" href="../index.html">Home <span aria-hidden="true">↗</span></a></nav>
   <div class="layout">
     <nav class="idx" id="idx" aria-label="Derivations in this worksheet"></nav>
     <main class="main" id="app"></main>
@@ -455,12 +459,14 @@ function block(b){
   }
   return '';
 }
+const KEEP={w6:['Per-sample loss and gradient'],w7:[],w8:null,w9:[],w10:[]};
+sheets.forEach(sh=>sh.items=sh.items.filter(it=>sh.id==='w8'?it.t.includes('Proof that'):KEEP[sh.id].includes(it.t)));
 const total=sheets.reduce((a,s)=>a+s.items.length,0);
 document.getElementById('summary').textContent=total+' derivations across five worksheets, numbered within each sheet, as written in the filled PDFs.';
 
 function current(){
-  const id=(location.hash||'#w6').slice(1);
-  return sheets.find(s=>s.id===id)||sheets[0];
+  const id=(location.hash||'').slice(1);
+  return sheets.find(s=>s.id===id)||sheets.find(s=>s.items.length)||sheets[0];
 }
 function typeset(){
   if(!window.__mj||!window.MathJax||!MathJax.typesetPromise)return;
@@ -470,17 +476,17 @@ function typeset(){
 function render(){
   const sh=current();
   const n=parseInt(sh.no,10);
-  document.getElementById('tabs').innerHTML=sheets.map(s=>
-    '<a class="tab" href="#'+s.id+'"'+(s.id===sh.id?' aria-current="page"':'')+'>'+
+  document.getElementById('tabs').innerHTML='<a class="home-tab" href="../index.html">Home</a>'+sheets.map(s=>
+    s.items.length ? '<a class="tab" href="#'+s.id+'"'+(s.id===sh.id?' aria-current="page"':'')+'>'+
     '<span class="tn">Worksheet '+s.no+'</span><span class="tt">'+esc(s.title)+'</span>'+
-    '<span class="tc"><b>'+s.items.length+'</b> derivations</span></a>').join('');
-  document.getElementById('idx').innerHTML='<ol>'+sh.items.map((it,i)=>
-    '<li><button type="button" data-c="c-'+sh.id+'-'+(i+1)+'"><span class="n">'+n+'.'+(i+1)+'</span><span class="t">'+esc(it.t)+'</span></button></li>').join('')+'</ol>';
+    '<span class="tc"><b>'+s.items.length+'</b> derivations</span></a>' : '<div class="tab disabled" aria-disabled="true" title="No derivations in this lecture"><span class="tn">Worksheet '+s.no+'</span><span class="tt">'+esc(s.title)+'</span><span class="tc"><b>0</b> derivations</span></div>').join('');
+  document.getElementById('idx').innerHTML=sh.items.length ? '<ol>'+sh.items.map((it,i)=>
+    '<li><button type="button" data-c="c-'+sh.id+'-'+(i+1)+'"><span class="n">'+n+'.'+(i+1)+'</span><span class="t">'+esc(it.t)+'</span></button></li>').join('')+'</ol>' : '<p class="empty">No derivations in this lecture.</p>';
   document.getElementById('app').innerHTML=
     '<div class="sh"><div class="l">Worksheet '+sh.no+' · '+sh.lec+'</div><h2>'+esc(sh.title)+'</h2></div>'+
-    sh.items.map((it,i)=>
+    (sh.items.length ? sh.items.map((it,i)=>
       '<section class="card" id="c-'+sh.id+'-'+(i+1)+'"><div class="ch"><span class="num">'+n+'.'+(i+1)+'</span><h3 class="ct">'+esc(it.t)+'</h3><span class="src">'+esc(it.s)+'</span></div>'+
-      it.b.map(block).join('')+'</section>').join('');
+      it.b.map(block).join('')+'</section>').join('') : '<p class="empty">No derivations in this lecture.</p>');
   typeset();
 }
 document.getElementById('idx').addEventListener('click',function(e){
