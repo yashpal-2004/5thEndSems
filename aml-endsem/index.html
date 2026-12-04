@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=2"><title>AML Endsem Dashboard</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script><style>[hidden]{display:none!important}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=2"><title>AML Endsem Dashboard</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],processEscapes:true},svg:{fontCache:"global"}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script><style>[hidden]{display:none!important}
 :root{color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px);--bg:#FDF8EC;--bg2:#EEE8D4;--bg3:#FDF8EC;--border:#E3DCC6;--accent:#7451AE;--accent2:#7451AE;--accent3:#2C2C2C;--accent4:#7451AE;--accent5:#7451AE;--text:#151515;--text2:#2C2C2C;--text3:#6B665A;--card:#EEE8D4;--code-bg:#2C2C2C;--tag-bg:#FDF8EC;--correct:#E1EED8;--wrong:#F7DCD7;--warn:rgba(255,187,30,.22);--highlight:rgba(116,81,174,.10);--on-accent:#fff;--code-text:#F3EEDC;--danger:#B3372B;--ink:#2C2C2C;--yellow:#FFBB1E;--purple:#7451AE;--stick-h:120px;--f-display:'Inter Tight',system-ui,sans-serif;--f-body:'Inter Tight',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:9rem}
@@ -76,6 +76,7 @@ tr:hover td{background:var(--highlight)}
 .callout-tip{border-color:var(--accent);background:rgba(110,231,183,.08)}
 .callout-danger{border-color:var(--danger);background:rgba(248,113,113,.08)}
 .formula{font-family:var(--f-mono);font-size:.84rem;background:var(--code-bg);color:var(--code-text);border:1px solid var(--border);border-radius:2px;padding:.8rem 1.1rem;margin:.6rem 0;overflow-x:auto;line-height:1.9;white-space:pre-wrap}
+.formula mjx-container[display="true"]{margin:0!important;text-align:left!important}
 .formula b{color:#f9e2af;font-weight:600}
 .tldr{background:var(--bg2);border:1px dashed var(--accent);border-radius:2px;padding:.8rem 1.1rem;margin-bottom:1.1rem}
 .tldr .card-label{margin-bottom:.2rem}
@@ -364,7 +365,7 @@ X_train, X_test, y_train, y_test = train_test_split(X_standard, y, test_size=<sp
 <div class="pane active" data-p="th">
 <div class="tldr"><div class="card-label">In 30 seconds</div><p>Fit <code>ŷ = mx + c</code> by minimising squared error. Setting the derivatives to zero gives <strong>m = Σ(x−x̄)(y−ȳ)/Σ(x−x̄)²</strong> and <strong>c = ȳ − m x̄</strong>, so the line always passes through (x̄, ȳ).</p></div>
 <h3>The Model</h3>
-<div class="formula">ŷ = mx + c</div>
+<div class="formula">\[\hat{y}=mx+c\]</div>
 <p>x = input, ŷ = predicted output, m = slope, c = intercept. Infinitely many (m,c) pairs are possible — we need an objective criterion to pick the best one.</p>
 <h3>Why Squared Error Wins</h3>
 <div class="tablewrap"><table>
@@ -378,7 +379,7 @@ X_train, X_test, y_train, y_test = train_test_split(X_standard, y, test_size=<sp
 <div class="callout callout-warn"><strong><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><path d="M12 4 2.5 20h19z"></path><path d="M12 10v4M12 17h.01"></path></svg> Outlier sensitivity:</strong> error 1→penalty 1, error 10→penalty 100 (squared) vs penalty 10 (absolute). A 10× larger error gets 100× the squared penalty — this is why OLS lines get pulled toward outliers.</div>
 <h3><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><rect height="8" rx="1" width="18" x="3" y="8"></rect><path d="M7 8v3M11 8v4M15 8v3M19 8v4"></path></svg> Full Derivation — Step by Step</h3>
 <p><strong>Goal:</strong> find the (m, c) that minimizes the total squared error over all n data points. Define the error function (this is a function of two variables, m and c — x and y are just the fixed data):</p>
-<div class="formula">E(m,c) = Σᵢ₌₁ⁿ (yᵢ − mxᵢ − c)²</div>
+<div class="formula">\[E(m,c)=\sum_{i=1}^{n}(y_i-mx_i-c)^2\]</div>
 <p>Since E is a smooth bowl-shaped (convex) function of m and c, its minimum occurs exactly where both partial derivatives are zero. This gives us two equations in two unknowns (m, c) — solve them together.</p>
 <div class="tab-bar sub">
 <div class="tab active" data-sub="slrA">Step 1 — Solve for c</div>
@@ -386,28 +387,28 @@ X_train, X_test, y_train, y_test = train_test_split(X_standard, y, test_size=<sp
 </div>
 <div class="pane active" id="slrA">
 <p><strong>Set ∂E/∂c = 0.</strong> Differentiate the sum term-by-term (the sum and derivative can be swapped since it's a finite sum). Using the chain rule on (yᵢ−mxᵢ−c)², the outer power rule gives a factor of 2 and the inner derivative w.r.t. c is −1:</p>
-<div class="formula">∂E/∂c = Σᵢ 2(yᵢ−mxᵢ−c)·(−1) = −2Σᵢ(yᵢ−mxᵢ−c)</div>
+<div class="formula">\[\frac{\partial E}{\partial c}=\sum_i2(y_i-mx_i-c)(-1)=-2\sum_i(y_i-mx_i-c)\]</div>
 <p>Set this equal to 0 and divide both sides by −2:</p>
-<div class="formula">Σᵢ(yᵢ−mxᵢ−c) = 0</div>
+<div class="formula">\[\sum_i(y_i-mx_i-c)=0\]</div>
 <p>Split the sum into three separate sums (linearity of summation):</p>
-<div class="formula">Σᵢyᵢ − mΣᵢxᵢ − Σᵢc = 0</div>
+<div class="formula">\[\sum_i y_i-m\sum_i x_i-\sum_i c=0\]</div>
 <p>The last term is c added to itself n times (c does not depend on i), so Σᵢc = n·c. Substitute and rearrange for c:</p>
-<div class="formula">Σᵢyᵢ − mΣᵢxᵢ = n·c  ⟹  c = Σᵢyᵢ/n − m·(Σᵢxᵢ/n)</div>
+<div class="formula">\[\sum_i y_i-m\sum_i x_i=nc\quad\Longrightarrow\quad c=\frac{\sum_i y_i}{n}-m\frac{\sum_i x_i}{n}\]</div>
 <p>But Σᵢyᵢ/n is exactly the definition of the mean ȳ, and Σᵢxᵢ/n is the mean x̄. So:</p>
-<div class="formula">c = ȳ − m·x̄</div>
+<div class="formula">\[c=\bar{y}-m\bar{x}\]</div>
 <div class="callout callout-tip"><strong>Geometric meaning:</strong> this single equation says the fitted line ŷ=mx+c must satisfy ȳ = m·x̄ + c — i.e. the point (x̄, ȳ) always lies exactly on the OLS line, no matter what m turns out to be. That's why "the regression line passes through the mean" is always true.</div>
 </div>
 <div class="pane" id="slrB">
 <p><strong>Set ∂E/∂m = 0.</strong> Same chain rule, but now the inner derivative w.r.t. m is −xᵢ:</p>
-<div class="formula">∂E/∂m = Σᵢ 2(yᵢ−mxᵢ−c)·(−xᵢ) = −2Σᵢxᵢ(yᵢ−mxᵢ−c) = 0</div>
+<div class="formula">\[\frac{\partial E}{\partial m}=\sum_i2(y_i-mx_i-c)(-x_i)=-2\sum_i x_i(y_i-mx_i-c)=0\]</div>
 <p>Divide by −2 and substitute c = ȳ − m·x̄ from Step 1 (this is why we solve for c first):</p>
-<div class="formula">Σᵢxᵢ(yᵢ − mxᵢ − ȳ + m·x̄) = 0</div>
+<div class="formula">\[\sum_i x_i(y_i-mx_i-\bar{y}+m\bar{x})=0\]</div>
 <p>Group the y-terms and the m-terms separately:</p>
-<div class="formula">Σᵢxᵢ(yᵢ − ȳ) − mΣᵢxᵢ(xᵢ − x̄) = 0</div>
+<div class="formula">\[\sum_i x_i(y_i-\bar{y})-m\sum_i x_i(x_i-\bar{x})=0\]</div>
 <p>Now use a small algebraic trick: Σᵢxᵢ(yᵢ−ȳ) is <em>equal to</em> Σᵢ(xᵢ−x̄)(yᵢ−ȳ), because expanding Σᵢx̄(yᵢ−ȳ) = x̄Σᵢ(yᵢ−ȳ) = x̄·0 = 0 (deviations from the mean always sum to zero). The same trick turns Σᵢxᵢ(xᵢ−x̄) into Σᵢ(xᵢ−x̄)². So the equation becomes purely in terms of deviations:</p>
-<div class="formula">Σᵢ(xᵢ−x̄)(yᵢ−ȳ) − mΣᵢ(xᵢ−x̄)² = 0</div>
+<div class="formula">\[\sum_i(x_i-\bar{x})(y_i-\bar{y})-m\sum_i(x_i-\bar{x})^2=0\]</div>
 <p>Finally, solve for m:</p>
-<div class="formula">m = Σᵢ(xᵢ−x̄)(yᵢ−ȳ) / Σᵢ(xᵢ−x̄)²</div>
+<div class="formula">\[m=\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})}{\sum_i(x_i-\bar{x})^2}\]</div>
 </div>
 <div class="callout callout-tip"><strong>Key insight:</strong> the OLS best-fit line always passes through (x̄, ȳ) — the mean of the data. Numerator = covariance of x,y; denominator = variance of x. If every x is identical, denominator = 0 → slope undefined.</div>
 <div class="callout callout-info"><strong>Why solve c first?</strong> Because ∂E/∂m=0 alone has two unknowns (m and c). Substituting the c-equation collapses it down to one equation in one unknown (m), which we can then solve directly. This "solve one, substitute into the other" pattern reappears in every OLS-style derivation in this course.</div>
@@ -453,7 +454,7 @@ regressor.fit(X, y)
 <div class="pane active" data-p="th">
 <div class="tldr"><div class="card-label">In 30 seconds</div><p>With many features, <code>ŷ = Xβ</code> and OLS gives the <strong>normal equation β = (XᵀX)⁻¹Xᵀy</strong>. It fails when XᵀX is singular (perfect multicollinearity). Matrix facts (transpose, inverse, symmetric) are explained inside.</p></div>
 <h3>The Model &amp; Matrix Form</h3>
-<div class="formula">ŷ = β₀ + β₁x₁ + β₂x₂ + ... + βₘxₘ = Xβ</div>
+<div class="formula">\[\hat{y}=\beta_0+\beta_1x_1+\beta_2x_2+\cdots+\beta_mx_m=X\beta\]</div>
 <p>X is the <strong>design matrix</strong> (n × (m+1), first column all 1's for the intercept), β is the parameter vector ((m+1) × 1), ŷ is n × 1. This is a hyperplane in m dimensions — still linear in the parameters.</p>
 <h3><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><rect height="8" rx="1" width="18" x="3" y="8"></rect><path d="M7 8v3M11 8v4M15 8v3M19 8v4"></path></svg> Matrix Properties You Need First</h3>
 <p>The whole MLR derivation is just calculus, but done with vectors/matrices instead of scalars. Four facts make it work — learn these once and reuse them everywhere below and in Batch GD:</p>
@@ -465,11 +466,11 @@ regressor.fit(X, y)
 </div>
 <h3><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><rect height="8" rx="1" width="18" x="3" y="8"></rect><path d="M7 8v3M11 8v4M15 8v3M19 8v4"></path></svg> Full Derivation — Step by Step</h3>
 <p><strong>Step 1 — Write the loss.</strong> Let e = y − Xβ be the vector of residuals (n×1). The total squared error is the sum of eᵢ², which for a vector is exactly the dot product of e with itself, eᵀe:</p>
-<div class="formula">L(β) = eᵀe = (y−Xβ)ᵀ(y−Xβ)</div>
+<div class="formula">\[L(\beta)=e^{\mathsf T}e=(y-X\beta)^{\mathsf T}(y-X\beta)\]</div>
 <p><strong>Step 2 — Expand the product.</strong> Distribute the transpose over the subtraction using Property 1: (y−Xβ)ᵀ = yᵀ − (Xβ)ᵀ = yᵀ − βᵀXᵀ. Now multiply out:</p>
-<div class="formula">L(β) = (yᵀ − βᵀXᵀ)(y − Xβ) = yᵀy − yᵀXβ − βᵀXᵀy + βᵀXᵀXβ</div>
+<div class="formula">\[L(\beta)=(y^{\mathsf T}-\beta^{\mathsf T}X^{\mathsf T})(y-X\beta)=y^{\mathsf T}y-y^{\mathsf T}X\beta-\beta^{\mathsf T}X^{\mathsf T}y+\beta^{\mathsf T}X^{\mathsf T}X\beta\]</div>
 <p><strong>Step 3 — Merge the two middle terms.</strong> Look closely: yᵀXβ is a 1×1 scalar (row · matrix · column). By Property 2, a scalar equals its own transpose, so yᵀXβ = (yᵀXβ)ᵀ = βᵀXᵀ(yᵀ)ᵀ = βᵀXᵀy. That means the two middle terms are actually <em>equal</em> to each other, not just similar — so they combine:</p>
-<div class="formula">L(β) = yᵀy − 2βᵀXᵀy + βᵀXᵀXβ</div>
+<div class="formula">\[L(\beta)=y^{\mathsf T}y-2\beta^{\mathsf T}X^{\mathsf T}y+\beta^{\mathsf T}X^{\mathsf T}X\beta\]</div>
 <p>(written with βᵀXᵀy instead of yᵀXβ — same value, just the conventional form used before differentiating)</p>
 <p><strong>Step 4 — Differentiate term by term w.r.t. the vector β.</strong> Three matrix-calculus identities are needed, and here is <em>why</em> each one is true:</p>
 <div class="cards">
@@ -479,11 +480,11 @@ regressor.fit(X, y)
 </div>
 <div class="callout callout-info"><strong>Tiny worked check (Identity 3, 2×2 case):</strong> let A = [[a,b],[b,d]] (symmetric: off-diagonals equal) and β=[β₁,β₂]ᵀ. Then βᵀAβ = aβ₁² + 2bβ₁β₂ + dβ₂². ∂/∂β₁ = 2aβ₁+2bβ₂, ∂/∂β₂ = 2bβ₁+2dβ₂. Stacked: [2aβ₁+2bβ₂, 2bβ₁+2dβ₂]ᵀ = 2Aβ <svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><path d="m5 12 5 5 9-10"></path></svg> — matches the identity exactly.</div>
 <p><strong>Step 5 — Apply the three identities</strong> to L(β) = yᵀy − 2βᵀXᵀy + βᵀXᵀXβ term by term (a=Xᵀy for the middle term, A=XᵀX for the last):</p>
-<div class="formula">∇L = 0 − 2Xᵀy + 2XᵀXβ</div>
+<div class="formula">\[\nabla L=-2X^{\mathsf T}y+2X^{\mathsf T}X\beta\]</div>
 <p><strong>Step 6 — Set gradient to zero</strong> (this is the vector equivalent of ∂E/∂m=0, ∂E/∂c=0 from SLR — a minimum requires every partial derivative to vanish simultaneously):</p>
-<div class="formula">−2Xᵀy + 2XᵀXβ = 0  ⟹  XᵀXβ = Xᵀy  (the Normal Equation)</div>
+<div class="formula">\[-2X^{\mathsf T}y+2X^{\mathsf T}X\beta=0\quad\Longrightarrow\quad X^{\mathsf T}X\beta=X^{\mathsf T}y\;\text{(the Normal Equation)}\]</div>
 <p><strong>Step 7 — Solve for β.</strong> If XᵀX is invertible, left-multiply both sides by (XᵀX)⁻¹:</p>
-<div class="formula">β* = (XᵀX)⁻¹ Xᵀy</div>
+<div class="formula">\[\beta^*=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y\]</div>
 <div class="callout callout-tip"><strong>Compare to SLR:</strong> notice XᵀXβ=Xᵀy is exactly the matrix version of the two scalar equations we solved by hand in SLR (Σyᵢ=mΣxᵢ+nc and Σxᵢyᵢ=mΣxᵢ²+cΣxᵢ — the "normal equations" of SLR). MLR just packages the same two-equation system into one matrix equation that works for any number of features.</div>
 <div class="callout callout-danger"><strong><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><path d="M12 4 2.5 20h19z"></path><path d="M12 10v4M12 17h.01"></path></svg> Multicollinearity:</strong> if any column of X is a linear combination of others, XᵀX is singular → det(XᵀX)=0 → (XᵀX)⁻¹ doesn't exist. OLS formula breaks.</div>
 <div class="callout callout-warn"><strong><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><path d="M12 4 2.5 20h19z"></path><path d="M12 10v4M12 17h.01"></path></svg> Computational cost:</strong> inverting a k×k matrix costs O(k³). For m=100,000 features, that's 10¹⁵ operations ≈ 11.6 days — impractical. Use Gradient Descent instead for large m.</div>
@@ -537,19 +538,19 @@ model = LinearRegression().fit(X, y)
 </ul>
 <p>Gradient Descent avoids inverting XᵀX entirely — it iteratively walks downhill on the loss surface.</p>
 <h3>The Update Rule</h3>
-<div class="formula">θ<sub>new</sub> = θ<sub>old</sub> − α∇L(θ<sub>old</sub>)</div>
+<div class="formula">\[\theta_{\mathrm{new}}=\theta_{\mathrm{old}}-\alpha\nabla L(\theta_{\mathrm{old}})\]</div>
 <p>α = learning rate (hyperparameter). The gradient points in the direction of <em>steepest increase</em>; the negative gradient points downhill.</p>
 <h3><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><rect height="8" rx="1" width="18" x="3" y="8"></rect><path d="M7 8v3M11 8v4M15 8v3M19 8v4"></path></svg> Full Derivation — Deriving ∇L from MSE</h3>
 <p>This reuses <strong>exactly the same matrix properties and identities as the MLR Normal-Equation derivation above</strong> (transpose of a product, transpose of a scalar, symmetric matrices, and the three matrix-calculus identities) — the only difference is we stop at the gradient instead of setting it to zero and solving in closed form.</p>
 <p><strong>Step 1 — Write the Mean Squared Error loss</strong> for m training examples, using θ in place of β (same idea, different variable name for iterative methods):</p>
-<div class="formula">L(θ) = (1/m)(y−Xθ)ᵀ(y−Xθ)</div>
+<div class="formula">\[L(\theta)=\frac{1}{m}(y-X\theta)^{\mathsf T}(y-X\theta)\]</div>
 <p><strong>Step 2 — Expand</strong> exactly as before (transpose over subtraction, then merge the two equal scalar cross-terms using "transpose of a scalar = itself"):</p>
-<div class="formula">L(θ) = (1/m)[ yᵀy − 2θᵀXᵀy + θᵀXᵀXθ ]</div>
+<div class="formula">\[L(\theta)=\frac{1}{m}\left[y^{\mathsf T}y-2\theta^{\mathsf T}X^{\mathsf T}y+\theta^{\mathsf T}X^{\mathsf T}X\theta\right]\]</div>
 <p><strong>Step 3 — Differentiate term by term</strong> using the same three identities (∂const/∂θ=0, ∂(aᵀθ)/∂θ=a with a=Xᵀy, ∂(θᵀAθ)/∂θ=2Aθ with A=XᵀX, symmetric):</p>
-<div class="formula">∇L = (1/m)[ 0 − 2Xᵀy + 2XᵀXθ ] = (2/m)[ XᵀXθ − Xᵀy ] = (2/m) Xᵀ(Xθ−y)</div>
+<div class="formula">\[\nabla L=\frac{1}{m}[-2X^{\mathsf T}y+2X^{\mathsf T}X\theta]=\frac{2}{m}(X^{\mathsf T}X\theta-X^{\mathsf T}y)=\frac{2}{m}X^{\mathsf T}(X\theta-y)\]</div>
 <div class="callout callout-tip"><strong>Normal Equation vs Gradient Descent:</strong> in the Normal Equation we set this exact expression to 0 and solved for θ in one shot: XᵀXθ=Xᵀy → θ*=(XᵀX)⁻¹Xᵀy. In Gradient Descent we <em>don't</em> solve it — we just evaluate ∇L at the current θ and take a small step opposite to it, repeating many times. Same math, two different uses.</div>
 <p>Substituting into the update rule gives the final rule used in code and numericals:</p>
-<div class="formula">θ := θ − α·(2/m)Xᵀ(Xθ−y)</div>
+<div class="formula">\[\theta\leftarrow\theta-\alpha\frac{2}{m}X^{\mathsf T}(X\theta-y)\]</div>
 <div class="callout callout-danger"><strong><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><path d="M12 4 2.5 20h19z"></path><path d="M12 10v4M12 17h.01"></path></svg> Simultaneous update:</strong> ALL partial derivatives must be computed using the OLD θ, and ALL parameters updated together. Never use an updated θ₀ to compute the gradient for θ₁ in the same step.</div>
 <h3>Learning Rate Effects</h3>
 <div class="tablewrap"><table>
@@ -621,7 +622,7 @@ model = LinearRegression().fit(X, y)
 </table></div>
 <div class="callout callout-tip"><strong>b is the compromise dial:</strong> b=1 → SGD. b=m → Batch GD. Typical practical values: 16, 32, 64, 128, 256 (powers of 2 for GPU efficiency).</div>
 <h3>Key Formulas</h3>
-<div class="formula">SGD: θ<sub>t+1</sub> = θ<sub>t</sub> − α∇J<sub>i</sub>(θ<sub>t</sub>),   i ~ Uniform{1,...,m}</div>
+<div class="formula">\[\text{SGD:}\quad\theta_{t+1}=\theta_t-\alpha\nabla J_i(\theta_t),\quad i\sim\operatorname{Uniform}\{1,\ldots,m\}\]</div>
 <div class="callout callout-warn"><strong><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><path d="M12 4 2.5 20h19z"></path><path d="M12 10v4M12 17h.01"></path></svg> Misconception:</strong> SGD does NOT ignore most of the data. One <em>update</em> uses one sample, but one <em>epoch</em> still uses every sample once (m updates/epoch). Must shuffle data at the start of every epoch to avoid biased update order.</div>
 </div>
 
@@ -756,7 +757,7 @@ f1        = f1_score(y_true, y_pred, average=<span class="str">'weighted'</span>
 <div class="tldr"><div class="card-label">In 30 seconds</div><p><strong>Polynomial regression is linear regression on engineered features</strong> (x, x², x³ …). Check the 5 assumptions: linearity, independence, homoscedasticity, normal residuals, no multicollinearity.</p></div>
 <h3 class="part">— Polynomial Regression —</h3>
 <h3>Polynomial Regression = Feature Transformation, NOT a new algorithm</h3>
-<div class="formula">y = β₀ + β₁x + β₂x² + ... + βₙxⁿ</div>
+<div class="formula">\[y=\beta_0+\beta_1x+\beta_2x^2+\cdots+\beta_nx^n\]</div>
 <p>Create a new column x² (and higher powers) from an existing column x. The model is still <strong>linear in its parameters β</strong> — only non-linear in the original feature x. Fit with the exact same OLS or Gradient Descent as before.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Degree</th><th>Feature cols (incl. intercept)</th><th>Can bend?</th></tr></thead>
@@ -814,12 +815,12 @@ y_pred = model.predict(X_poly)
 <div class="pane active" data-p="th">
 <div class="tldr"><div class="card-label">In 30 seconds</div><p><strong>High bias = underfit</strong> (train and test both bad). <strong>High variance = overfit</strong> (train good, test bad). Fix bias with a richer model; fix variance with more data, regularization or a simpler model.</p></div>
 <h3>Setup</h3>
-<div class="formula">Y = f(X) + ε,   E(ε)=0,   Var(ε)=σ²</div>
+<div class="formula">\[Y=f(X)+\varepsilon,\quad\mathbb{E}[\varepsilon]=0,\quad\operatorname{Var}(\varepsilon)=\sigma^2\]</div>
 <p>f(X) = true hidden function (unknown), fˆ(x) = our estimator — a <strong>random variable</strong> because it depends on which random training sample we happened to draw.</p>
 <h3>Definitions</h3>
-<div class="formula">Bias(fˆ(x)) = E[fˆ(x)] − f(x)</div>
-<div class="formula">Variance(fˆ(x)) = E[(fˆ(x) − E[fˆ(x)])²]</div>
-<div class="formula">MSE = Bias² + Variance + Var(ε)    (Reducible + Irreducible Error)</div>
+<div class="formula">\[\operatorname{Bias}(\hat{f}(x))=\mathbb{E}[\hat{f}(x)]-f(x)\]</div>
+<div class="formula">\[\operatorname{Variance}(\hat{f}(x))=\mathbb{E}[(\hat{f}(x)-\mathbb{E}[\hat{f}(x)])^2]\]</div>
+<div class="formula">\[\operatorname{MSE}=\operatorname{Bias}^2+\operatorname{Variance}+\operatorname{Var}(\varepsilon)\quad\text{(Reducible + Irreducible Error)}\]</div>
 <h3>Underfitting vs Overfitting</h3>
 <div class="cards">
 <div class="card"><div class="card-label">Too simple</div><h4>High Bias, Low Variance → Underfits</h4><p>e.g. a straight line for y=x² data. Models trained on different samples end up very similar to each other, but all fail to capture the curve.</p></div>
@@ -980,14 +981,14 @@ cv_r2 = cross_val_score(model, X_demo, y, cv=cv, scoring=<span class="str">"r2"<
 </tbody>
 </table></div>
 <h3>Step 1 — Centering (and when to standardize)</h3>
-<div class="formula">X<sub>c</sub> = X − 1μᵀ     z<sub>ij</sub> = (x<sub>ij</sub> − μ<sub>j</sub>) / s<sub>j</sub>  (standardization)</div>
+<div class="formula">\[X_c=X-\mathbf{1}\mu^{\mathsf T},\quad z_{ij}=\frac{x_{ij}-\mu_j}{s_j}\;\text{(standardization)}\]</div>
 <ul>
 <li><strong>Centering only</strong> when features share comparable units and their raw variances are meaningful.</li>
 <li><strong>Standardize</strong> (divide by std) when features have different units/scales (rupees vs years) — otherwise the biggest-scale column dominates the covariance matrix and hence PC₁.</li>
 <li>After standardizing, every feature has variance 1, so the <strong>total variance = p</strong> (number of features).</li>
 </ul>
 <h3>Step 2 — Covariance: how two features move together</h3>
-<div class="formula">Cov(x, y) = (1/(n−1)) Σ (xᵢ − x̄)(yᵢ − ȳ)</div>
+<div class="formula">\[\operatorname{Cov}(x,y)=\frac{1}{n-1}\sum_i(x_i-\bar{x})(y_i-\bar{y})\]</div>
 <div class="tablewrap"><table>
 <thead><tr><th>Sign</th><th>Meaning</th><th>Example</th></tr></thead>
 <tbody>
@@ -1008,7 +1009,7 @@ cv_r2 = cross_val_score(model, X_demo, y, cv=cv, scoring=<span class="str">"r2"<
 </table></div>
 <p>Diagonal = variances. Off-diagonal = covariances. It is <strong>symmetric</strong> (S<sub>jk</sub> = S<sub>kj</sub>). Its <strong>trace</strong> (sum of diagonal) = total variance = sum of eigenvalues.</p>
 <h3>Step 3 — Eigenvectors and eigenvalues (the heart of PCA)</h3>
-<div class="formula">S v = λ v   ⟺   |S − λI| = 0</div>
+<div class="formula">\[Sv=\lambda v\quad\Longleftrightarrow\quad|S-\lambda I|=0\]</div>
 <p>Multiply a general vector by a matrix and it usually <strong>rotates and stretches</strong>. An <strong>eigenvector</strong> v is a special non-zero direction that the matrix does <em>not rotate</em> — it only <strong>scales</strong> it, by the factor λ (the <strong>eigenvalue</strong>). For PCA the matrix is the covariance matrix S:</p>
 <ul>
 <li><strong>Eigenvectors of S</strong> = the principal directions (the new axes).</li>
@@ -1018,7 +1019,7 @@ cv_r2 = cross_val_score(model, X_demo, y, cv=cv, scoring=<span class="str">"r2"<
 </ul>
 <h3>Step 4 — Project onto a direction</h3>
 <p>For a <strong>unit</strong> vector u (‖u‖ = 1) the coordinate (score) of a centered observation x<sub>i</sub> along u is just a dot product:</p>
-<div class="formula">z<sub>i</sub> = uᵀ x<sub>i</sub>     projected point = z<sub>i</sub> · u     residual e<sub>i</sub> = x<sub>i</sub> − z<sub>i</sub>u</div>
+<div class="formula">\[z_i=u^{\mathsf T}x_i,\quad\text{projected point}=z_i u,\quad\text{residual }e_i=x_i-z_i u\]</div>
 <div class="callout callout-info"><strong>Why this works:</strong> the projection of x onto u is (uᵀx / ‖u‖²) u. When ‖u‖ = 1 the denominator is 1, so the length along u is exactly uᵀx. Also ‖x‖² = z² + ‖e‖² (Pythagoras) and ‖x‖ is fixed, so <strong>maximising the variance of z is the same as minimising the reconstruction error ‖e‖²</strong>. That is the whole optimisation PCA solves — and its answer is "take the top eigenvectors of S".</div>
 <h3>The Complete PCA Recipe</h3>
 <ol>
@@ -1033,7 +1034,7 @@ cv_r2 = cross_val_score(model, X_demo, y, cv=cv, scoring=<span class="str">"r2"<
 </ol>
 <div class="callout callout-danger"><strong><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><path d="M12 4 2.5 20h19z"></path><path d="M12 10v4M12 17h.01"></path></svg> Leakage rule:</strong> never fit the scaler or PCA on the full dataset and <em>then</em> cross-validate. Fit them inside each fold on that fold's training part only (use an sklearn <code>Pipeline</code>).</div>
 <h3>Choosing k — Explained Variance Ratio (EVR)</h3>
-<div class="formula">total variance = Σλ<sub>j</sub> = trace(S)    EVR(PC<sub>j</sub>) = λ<sub>j</sub> / Σλ    cumulative EVR(k) = (λ₁+…+λ<sub>k</sub>) / Σλ</div>
+<div class="formula">\[\text{total variance}=\sum_j\lambda_j=\operatorname{tr}(S),\quad\operatorname{EVR}(\mathrm{PC}_j)=\frac{\lambda_j}{\sum_j\lambda_j},\quad\text{cumulative EVR}(k)=\frac{\sum_{j=1}^{k}\lambda_j}{\sum_j\lambda_j}\]</div>
 <ul>
 <li><strong>Cumulative threshold:</strong> smallest k reaching 90% or 95% variance, then validate.</li>
 <li><strong>Scree / elbow:</strong> plot eigenvalues; keep components before the curve flattens.</li>
@@ -1188,7 +1189,7 @@ baseline_scores = <span class="fn">cross_val_score</span>(baseline, X_train, y_t
 </table></div>
 <div class="callout callout-info">λ ≥ 0 is a <strong>hyperparameter</strong> (called <code>alpha</code> in scikit-learn). The intercept (w₀ or c) is <strong>not</strong> penalised: it is the baseline prediction (≈ ȳ), unrelated to complexity.</div>
 <h3>Ridge Regression (L2)</h3>
-<div class="formula">L<sub>Ridge</sub> = Σᵢ (yᵢ − mxᵢ − c)² + λ m²</div>
+<div class="formula">\[L_{\mathrm{Ridge}}=\sum_i(y_i-mx_i-c)^2+\lambda m^2\]</div>
 <p>Option check from the lecture: to stop the optimiser choosing large coefficients, <strong>add a penalty proportional to the squared coefficients</strong> (subtracting them would encourage large values; multiplying by the feature count does nothing about magnitude).</p>
 <div class="tab-bar sub">
 <div class="tab active" data-sub="regd0">Ridge: full derivation</div>
@@ -1196,30 +1197,30 @@ baseline_scores = <span class="fn">cross_val_score</span>(baseline, X_train, y_t
 </div>
 <div class="pane active" id="regd0">
 <p><strong>Step 1 — ∂L/∂c = 0</strong> (the penalty has no c, so this is identical to OLS):</p>
-<div class="formula">−2 Σ(yᵢ − mxᵢ − c) = 0 ⟹ c = ȳ − m·x̄</div>
+<div class="formula">\[-2\sum_i(y_i-mx_i-c)=0\quad\Longrightarrow\quad c=\bar{y}-m\bar{x}\]</div>
 <p><strong>Step 2 — substitute c</strong> to remove the intercept. Then yᵢ − mxᵢ − c = (yᵢ − ȳ) − m(xᵢ − x̄), so the loss depends only on m:</p>
-<div class="formula">L(m) = Σ [(yᵢ − ȳ) − m(xᵢ − x̄)]² + λ m²</div>
+<div class="formula">\[L(m)=\sum_i[(y_i-\bar{y})-m(x_i-\bar{x})]^2+\lambda m^2\]</div>
 <p><strong>Step 3 — differentiate w.r.t. m</strong> (chain rule on the square, plus d/dm of λm² = 2λm), set to 0:</p>
-<div class="formula">−2 Σ (xᵢ − x̄)[(yᵢ − ȳ) − m(xᵢ − x̄)] + 2λm = 0</div>
+<div class="formula">\[-2\sum_i(x_i-\bar{x})[(y_i-\bar{y})-m(x_i-\bar{x})]+2\lambda m=0\]</div>
 <p>Divide by 2 and expand the bracket:</p>
-<div class="formula">−Σ(xᵢ−x̄)(yᵢ−ȳ) + m Σ(xᵢ−x̄)² + λm = 0</div>
+<div class="formula">\[-\sum_i(x_i-\bar{x})(y_i-\bar{y})+m\sum_i(x_i-\bar{x})^2+\lambda m=0\]</div>
 <p>Group the m terms and solve:</p>
-<div class="formula">m ( Σ(xᵢ−x̄)² + λ ) = Σ(xᵢ−x̄)(yᵢ−ȳ)  ⟹  <strong>m<sub>Ridge</sub> = Σ(xᵢ−x̄)(yᵢ−ȳ) / ( Σ(xᵢ−x̄)² + λ )</strong></div>
+<div class="formula">\[m(\sum_i(x_i-\bar{x})^2+\lambda)=\sum_i(x_i-\bar{x})(y_i-\bar{y})\Longrightarrow m_{\mathrm{Ridge}}=\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})}{\sum_i(x_i-\bar{x})^2+\lambda}\]</div>
 <div class="callout callout-tip"><strong>Read the formula:</strong> λ sits in the <strong>denominator</strong>. λ = 0 gives back OLS. Larger λ makes the denominator bigger so m shrinks — but a finite number divided by a finite number is never exactly 0, so <strong>Ridge never produces exact zeros</strong>.</div>
 </div>
 <div class="pane" id="regd1">
-<div class="formula">L<sub>Lasso</sub> = Σᵢ (yᵢ − mxᵢ − c)² + λ |m|</div>
+<div class="formula">\[L_{\mathrm{Lasso}}=\sum_i(y_i-mx_i-c)^2+\lambda|m|\]</div>
 <p>|m| has a sharp "V" kink at m = 0 and is <strong>not differentiable</strong> there, so analyse it piecewise (the OLS part is unchanged; only the penalty derivative differs):</p>
 <p><strong>Case m &gt; 0:</strong> |m| = m, penalty derivative = +λ ⟹</p>
-<div class="formula">m = ( OLS numerator − λ ) / denominator</div>
+<div class="formula">\[m=\frac{\text{OLS numerator}-\lambda}{\text{denominator}}\]</div>
 <p><strong>Case m &lt; 0:</strong> |m| = −m, penalty derivative = −λ ⟹</p>
-<div class="formula">m = ( OLS numerator + λ ) / denominator</div>
+<div class="formula">\[m=\frac{\text{OLS numerator}+\lambda}{\text{denominator}}\]</div>
 <p>λ enters the <strong>numerator</strong> as a direct subtraction. Once λ ≥ |OLS numerator| the formula would give a value with the wrong sign (violating the case assumption), so the algorithm <strong>clips m to exactly 0</strong>. Example: numerator 100 — λ=50 ⟹ numerator 50 (m &gt; 0 <svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><path d="m5 12 5 5 9-10"></path></svg>); λ=100 ⟹ 0; λ=120 ⟹ negative, assumption broken ⟹ clip to m = 0.</p>
 <div class="callout callout-warn">The course writes the Lasso slope as (numerator − λ)/denominator. If you differentiate carefully with the loss exactly as written you get λ/2 (the exact constant depends on how the penalty is scaled), but for the exam use the lecture form: <strong>λ in the numerator ⇒ exact zeros; λ in the denominator ⇒ never zero.</strong></div>
 <div class="callout callout-info"><strong>Optimisation note:</strong> Ridge has a closed form (one matrix computation). Lasso has no closed form — it needs iterative numerical optimisation (e.g. coordinate descent) because of the non-differentiable kink at 0.</div>
 </div>
 <h3>Multiple Ridge (N features) and why it fixes multicollinearity</h3>
-<div class="formula">β<sub>OLS</sub> = (XᵀX)⁻¹ Xᵀy      <strong>β<sub>Ridge</sub> = (XᵀX + λI)⁻¹ Xᵀy</strong></div>
+<div class="formula">\[\beta_{\mathrm{OLS}}=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y,\quad\beta_{\mathrm{Ridge}}=(X^{\mathsf T}X+\lambda I)^{-1}X^{\mathsf T}y\]</div>
 <p>Adding λI to XᵀX makes the matrix <strong>invertible for every λ &gt; 0</strong>, even when XᵀX is singular (perfectly collinear features). Reason: XᵀX is symmetric with eigenvalues ≥ 0 (zero for the collinear directions); adding λI adds λ to <em>every</em> eigenvalue, so all become ≥ λ &gt; 0 ⟹ the determinant (product of eigenvalues) is non-zero ⟹ invertible. So Ridge handles multicollinearity gracefully. (The derivation of this normal equation is out of scope; just remember the formula.)</p>
 <h3>Six properties of Ridge to memorise</h3>
 <div class="cards">
@@ -1381,7 +1382,7 @@ ridge01 = <span class="cl">Ridge</span>(alpha=<span class="num">0.1</span>).<spa
 </table></div>
 <div class="callout callout-danger"><strong>Data leakage in time series:</strong> a random split could train on 2026 data to predict 2024, breaking the arrow of time. Always split by time: e.g. first 80% of days = train, last 20% = test, <em>no shuffling</em>.</div>
 <h3>Components: Trend + Seasonality + Noise</h3>
-<div class="formula">Observed<sub>t</sub> = Trend<sub>t</sub> + Seasonality<sub>t</sub> + Residual<sub>t</sub>   (additive model)</div>
+<div class="formula">\[\text{Observed}_t=\text{Trend}_t+\text{Seasonality}_t+\text{Residual}_t\quad\text{(additive model)}\]</div>
 <div class="tablewrap"><table>
 <thead><tr><th>Component</th><th>Meaning</th><th>Examples</th></tr></thead>
 <tbody>
@@ -1422,10 +1423,10 @@ ridge01 = <span class="cl">Ridge</span>(alpha=<span class="num">0.1</span>).<spa
 </table></div>
 <p>A time series has only one column — its own past. Treating lags as <strong>feature columns</strong> turns forecasting into ordinary supervised regression: predict y<sub>t</sub> from y<sub>t−1</sub>, y<sub>t−2</sub>, …. In pandas: <code>series.shift(k)</code> creates the lag-k column; the first k rows become NaN and are dropped.</p>
 <h3>Making a series stationary: Differencing</h3>
-<div class="formula">ΔY<sub>t</sub> = Y<sub>t</sub> − Y<sub>t−1</sub></div>
+<div class="formula">\[\Delta Y_t=Y_t-Y_{t-1}\]</div>
 <p>Instead of absolute values, model the <strong>change</strong> from one step to the next. This removes the <strong>trend</strong> (first-order differencing); the differenced series hovers around a constant mean. It loses the first observation (no previous day). <strong>Misconception:</strong> first-order differencing does not remove seasonality — that needs <em>seasonal differencing</em> (subtract the value from the same season last cycle, e.g. Y<sub>t</sub> − Y<sub>t−7</sub>). "Looks stationary" is not proof — a formal test like ADF is needed.</p>
 <h3>Auto Regression — AR(p)</h3>
-<div class="formula">y<sub>t</sub> = c + φ₁y<sub>t−1</sub> + φ₂y<sub>t−2</sub> + … + φ<sub>p</sub>y<sub>t−p</sub> + ε<sub>t</sub></div>
+<div class="formula">\[y_t=c+\phi_1y_{t-1}+\phi_2y_{t-2}+\cdots+\phi_py_{t-p}+\varepsilon_t\]</div>
 <div class="tablewrap"><table>
 <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
 <tbody>
@@ -1438,7 +1439,7 @@ ridge01 = <span class="cl">Ridge</span>(alpha=<span class="num">0.1</span>).<spa
 </table></div>
 <p>"Auto" = self: a regression of a variable on <em>its own history</em>. It encodes <strong>momentum</strong>: if recent values were high, positive φ carries that forward. If p is too large (e.g. 365) the model overfits (learns noise from a random day months ago); too small misses real structure — so choose p with PACF.</p>
 <h3>ACF and PACF — choosing the order</h3>
-<div class="formula">ρ<sub>k</sub> = Σₜ₌ₖ₊₁ᴺ (y<sub>t</sub> − ȳ)(y<sub>t−k</sub> − ȳ)  /  Σₜ₌₁ᴺ (y<sub>t</sub> − ȳ)²</div>
+<div class="formula">\[\rho_k=\frac{\sum_{t=k+1}^{N}(y_t-\bar{y})(y_{t-k}-\bar{y})}{\sum_{t=1}^{N}(y_t-\bar{y})^2}\]</div>
 <div class="tablewrap"><table>
 <thead><tr><th>ACF value</th><th>Interpretation</th></tr></thead>
 <tbody>
@@ -1457,7 +1458,7 @@ ridge01 = <span class="cl">Ridge</span>(alpha=<span class="num">0.1</span>).<spa
 <div class="callout callout-warn"><strong>Memory hook:</strong> <strong>P</strong>ACF → <strong>p</strong> (AR). ACF → q (MA). Students often reverse these. Reading a PACF plot: count the bars sticking out of the shaded confidence band before they drop inside it; if lags 1 and 2 are significant ⟹ p = 2. A significant bar at lag 7 in daily data hints at weekly seasonality.</div>
 <h3>Random shocks and the Moving Average model — MA(q)</h3>
 <p>A <strong>random shock</strong> (innovation) is an unpredictable external event; mathematically it is the forecast error ε<sub>t</sub> = actual − predicted.</p>
-<div class="formula">y<sub>t</sub> = c + ε<sub>t</sub> + θ₁ε<sub>t−1</sub> + θ₂ε<sub>t−2</sub> + … + θ<sub>q</sub>ε<sub>t−q</sub></div>
+<div class="formula">\[y_t=c+\varepsilon_t+\theta_1\varepsilon_{t-1}+\theta_2\varepsilon_{t-2}+\cdots+\theta_q\varepsilon_{t-q}\]</div>
 <div class="callout callout-danger"><strong>Do NOT confuse MA with a rolling average</strong> (like a 50-day moving average on a stock chart)! In forecasting, MA uses <strong>past forecast errors</strong> (shocks), not past values.</div>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>AR model</th><th>MA model</th></tr></thead>
@@ -1621,7 +1622,7 @@ ma_residuals = test.values - ma_forecast.values
 <li><strong>Squash with the sigmoid</strong> so the output lies in (0, 1): p̂ = σ(z) = 1 / (1 + e<sup>−z</sup>).</li>
 <li><strong>Interpret</strong> p̂ as P(y = 1 | x). Classify as 1 if p̂ ≥ 0.5 (threshold can be changed).</li>
 </ol>
-<div class="formula">σ(z) = 1 / (1 + e<sup>−z</sup>)    σ(0) = 0.5    σ(z) → 1 as z → +∞    σ(z) → 0 as z → −∞    σ(−z) = 1 − σ(z)</div>
+<div class="formula">\[\sigma(z)=\frac{1}{1+e^{-z}},\quad\sigma(0)=0.5,\quad\lim_{z\to+\infty}\sigma(z)=1,\quad\lim_{z\to-\infty}\sigma(z)=0,\quad\sigma(-z)=1-\sigma(z)\]</div>
 <div class="tablewrap"><table>
 <thead><tr><th>z</th><th>−2</th><th>−1</th><th>0</th><th>1</th><th>2</th></tr></thead>
 <tbody>
@@ -1630,11 +1631,11 @@ ma_residuals = test.values - ma_forecast.values
 </table></div>
 <div class="callout callout-info"><strong>Decision boundary:</strong> p̂ ≥ 0.5 ⟺ σ(z) ≥ 0.5 ⟺ z ≥ 0 ⟺ xᵀβ ≥ 0. So the boundary is the straight line/plane <strong>β₀ + β₁x₁ + … = 0</strong>: logistic regression is a <em>linear classifier</em> even though the probability curve is S-shaped. Step function (hard 0/1, not differentiable) vs sigmoid (smooth, differentiable, gives a probability) — sigmoid is what makes gradient descent possible.</div>
 <h3>Odds and log-odds (why "logistic")</h3>
-<div class="formula">odds = p / (1 − p)   →   log-odds (logit) = ln( p / (1 − p) ) = z = xᵀβ</div>
+<div class="formula">\[\text{odds}=\frac{p}{1-p}\quad\Longrightarrow\quad\text{log-odds (logit)}=\ln\left(\frac{p}{1-p}\right)=z=x^{\mathsf T}\beta\]</div>
 <p>The model assumes the <strong>log-odds are linear</strong> in the features. If z = 0 then p = 0.5 and odds = 1. Each +1 in x<sub>j</sub> adds β<sub>j</sub> to the log-odds, i.e. multiplies the odds by e<sup>β<sub>j</sub></sup>. Example: p = 0.8 ⟹ odds = 0.8/0.2 = 4 ⟹ log-odds = ln 4 ≈ 1.386.</p>
 <h3>The Bernoulli likelihood of one sample</h3>
 <p>For a single sample with true label y ∈ {0,1} and predicted p̂ = P(y=1|x):</p>
-<div class="formula">q = P(y | x) = p̂<sup>y</sup> · (1 − p̂)<sup>1−y</sup></div>
+<div class="formula">\[q=P(y\mid x)=\hat{p}^{y}(1-\hat{p})^{1-y}\]</div>
 <p>If y = 1 this equals p̂ (the exponent 1−y = 0 kills the second factor); if y = 0 it equals 1 − p̂. So q is "the probability the model assigned to the <strong>correct</strong> label". A good model makes q close to 1 for every sample.</p>
 <h3>Likelihood → Log-likelihood → Loss (full derivation)</h3>
 <ol>
@@ -1712,44 +1713,44 @@ p = np.<span class="fn">array</span>([<span class="num">0.9</span>, <span class=
 <div class="section-body">
 <div class="tab-bar"><button class="tab active" data-t="th">Theory</button><button class="tab" data-t="code">Code</button></div>
 <div class="pane active" data-p="th">
-<div class="tldr"><div class="card-label">In 30 seconds</div><p>The BCE gradient is beautifully simple: <strong>∇J = Xᵀ(p̂ − y)/n</strong>. For K classes use one-vs-rest (K independent models) or softmax with categorical cross-entropy.</p></div>
+<div class="tldr"><div class="card-label">In 30 seconds</div><p>The BCE gradient is beautifully simple: <strong>\(\nabla_{\beta} J = \frac{1}{n}X^{\mathsf T}(\hat{p}-y)\)</strong>. For \(K\) classes use one-vs-rest (\(K\) independent models) or softmax with categorical cross-entropy.</p></div>
 <h3>The goal</h3>
-<p>Logistic regression has no closed-form solution, so we minimize the BCE loss J(β) with <strong>gradient descent</strong>: repeatedly step β in the direction that decreases J. You already know the recipe from Batch GD: <em>β ← β − α · ∇J(β)</em>. All we need is the gradient of BCE.</p>
+<p>Logistic regression has no closed-form solution, so we minimize the BCE loss \(J(\beta)\) with <strong>gradient descent</strong>: repeatedly step \(\beta\) in the direction that decreases \(J\). You already know the recipe from Batch GD: <em>\(\beta \leftarrow \beta - \alpha \nabla J(\beta)\)</em>. All we need is the gradient of BCE.</p>
 <h3>Gradient derivation (chain rule, step by step)</h3>
-<p>Work with one sample i. Let z = xᵀβ, p̂ = σ(z), loss Lᵢ = −[ y ln p̂ + (1−y) ln(1−p̂) ].</p>
+<p>Work with one sample \(i\). Let \(z_i=\mathbf{x}_i^{\mathsf T}\beta\), \(\hat{p}_i=\sigma(z_i)\), and loss \(L_i=-[y_i\ln\hat{p}_i+(1-y_i)\ln(1-\hat{p}_i)]\).</p>
 <ol>
-<li><strong>Loss w.r.t. p̂:</strong> ∂L/∂p̂ = −[ y/p̂ − (1−y)/(1−p̂) ] = (p̂ − y) / ( p̂(1−p̂) ).</li>
-<li><strong>Sigmoid derivative:</strong> σ′(z) = σ(z)(1−σ(z)), so ∂p̂/∂z = p̂(1−p̂).</li>
-<li><strong>Linear part:</strong> ∂z/∂βⱼ = xⱼ.</li>
-<li><strong>Chain rule:</strong> ∂L/∂βⱼ = (∂L/∂p̂)(∂p̂/∂z)(∂z/∂βⱼ) = (p̂−y)/(p̂(1−p̂)) · p̂(1−p̂) · xⱼ = <strong>(p̂ − y) xⱼ</strong>. The ugly p̂(1−p̂) terms cancel!</li>
-<li><strong>Average over n samples:</strong> ∂J/∂βⱼ = (1/n) Σᵢ (p̂ᵢ − yᵢ) xᵢⱼ.</li>
+<li><strong>Loss with respect to the predicted probability:</strong> \(\frac{\partial L_i}{\partial\hat{p}_i}=-\left[\frac{y_i}{\hat{p}_i}-\frac{1-y_i}{1-\hat{p}_i}\right]=\frac{\hat{p}_i-y_i}{\hat{p}_i(1-\hat{p}_i)}\).</li>
+<li><strong>Sigmoid derivative:</strong> \(\sigma\prime(z)=\sigma(z)[1-\sigma(z)]\), so \(\frac{\partial\hat{p}_i}{\partial z_i}=\hat{p}_i(1-\hat{p}_i)\).</li>
+<li><strong>Linear part:</strong> \(\frac{\partial z_i}{\partial\beta_j}=x_{ij}\).</li>
+<li><strong>Chain rule:</strong> \(\frac{\partial L_i}{\partial\beta_j}=\frac{\partial L_i}{\partial\hat{p}_i}\frac{\partial\hat{p}_i}{\partial z_i}\frac{\partial z_i}{\partial\beta_j}=\frac{\hat{p}_i-y_i}{\hat{p}_i(1-\hat{p}_i)}\,\hat{p}_i(1-\hat{p}_i)x_{ij}=(\hat{p}_i-y_i)x_{ij}\). The \(\hat{p}_i(1-\hat{p}_i)\) terms cancel.</li>
+<li><strong>Average over \(n\) samples:</strong> \(\frac{\partial J}{\partial\beta_j}=\frac{1}{n}\sum_{i=1}^{n}(\hat{p}_i-y_i)x_{ij}\).</li>
 </ol>
-<div class="callout callout-tip">This has exactly the same form as the linear regression gradient: <strong>(prediction − truth) × input</strong>. Only the prediction changes: p̂ = σ(xᵀβ) instead of xᵀβ.</div>
+<div class="callout callout-tip">This has exactly the same form as the linear regression gradient: <strong>(prediction − truth) × input</strong>. Only the prediction changes: \(\hat{p}_i=\sigma(\mathbf{x}_i^{\mathsf T}\beta)\) instead of \(\mathbf{x}_i^{\mathsf T}\beta\).</div>
 <h3>Vectorised update</h3>
-<div class="formula">∇J(β) = (1/n) · Xᵀ (p̂ − y)     <strong>β ← β − α · (1/n) Xᵀ (p̂ − y)</strong></div>
+<div class="formula">\[\[\nabla_{\beta}J(\beta)=\frac{1}{n}X^{\mathsf T}(\hat{p}-y)\]\]</div><div>\[\beta\leftarrow\beta-\alpha\nabla_{\beta}J(\beta)\]</div></div>
 <div class="tablewrap"><table>
 <thead><tr><th>Symbol</th><th>Shape</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td>X</td><td>n × (d+1)</td><td>features with a leading column of ones</td></tr>
 <tr><td>β</td><td>(d+1) × 1</td><td>weights incl. intercept</td></tr>
-<tr><td>p̂ = σ(Xβ)</td><td>n × 1</td><td>predicted probabilities</td></tr>
-<tr><td>Xᵀ(p̂ − y)</td><td>(d+1) × 1</td><td>one gradient entry per parameter</td></tr>
+<tr><td>\(\hat{p}=\sigma(X\beta)\)</td><td>\(n\times1\)</td><td>predicted probabilities</td></tr>
+<tr><td>\(X^{\mathsf T}(\hat{p}-y)\)</td><td>\((d+1)\times1\)</td><td>one gradient entry per parameter</td></tr>
 <tr><td>α</td><td>scalar</td><td>learning rate</td></tr>
 </tbody>
 </table></div>
 <div class="callout callout-warn"><strong>Simultaneous update:</strong> compute the full gradient with the <em>old</em> β, then update all βⱼ together. Updating β₀ first and then using the new β₀ to compute the others is wrong.</div>
 <h3>Algorithm</h3>
 <ol>
-<li>Add intercept column; initialise β = 0 (or small random).</li>
+<li>Add intercept column; initialise \(\beta=\mathbf{0}\) (or small random).</li>
 <li>Repeat for a number of epochs:</li>
-<li>compute z = Xβ, p̂ = σ(z).</li>
-<li>compute gradient g = Xᵀ(p̂ − y)/n.</li>
-<li>β ← β − αg; optionally record the BCE loss.</li>
+<li>Compute \(z=X\beta\), \(\hat{p}=\sigma(z)\).</li>
+<li>Compute gradient \(g=\frac{1}{n}X^{\mathsf T}(\hat{p}-y)\).</li>
+<li>Update \(\beta\leftarrow\beta-\alpha g\); optionally record the BCE loss.</li>
 <li>Stop after max epochs or when the loss change is tiny. Loss should <strong>decrease</strong> every epoch; if it rises or oscillates α is too large.</li>
 </ol>
 <div class="callout callout-info">Everything from Lecture 5/6 carries over: batch (all n rows), SGD (1 row), mini-batch (k rows); feature scaling speeds convergence; learning-rate too small = slow, too large = diverge. And since BCE is convex, GD reaches the global minimum.</div>
 <h3>Non-linear boundaries and regularization</h3>
-<p>Adding polynomial features (x₁², x₁x₂, …) lets logistic regression draw curved boundaries (still linear in the new features). Too many features overfit, so add an L2 penalty: <strong>J = BCE + (λ/2n)·Σⱼ βⱼ²</strong> (intercept excluded). In sklearn the regularization strength is <code>C = 1/λ</code>: <strong>small C ⟹ strong regularization</strong>.</p>
+<p>Adding polynomial features \((x_1^2,x_1x_2,\ldots)\) lets logistic regression draw curved boundaries (still linear in the new features). Too many features overfit, so add an L2 penalty: <strong>\(J=\operatorname{BCE}+\frac{\lambda}{2n}\sum_{j=1}^{d}\beta_j^2\)</strong> (intercept excluded). In sklearn the regularization strength is <code>C = 1/λ</code>: <strong>small \(C\Rightarrow\) strong regularization</strong>.</p>
 <h3>Multiclass classification</h3>
 <p>With K &gt; 2 classes (e.g. iris: 3 species) there are two standard strategies.</p>
 <div class="tablewrap"><table>
@@ -1763,8 +1764,8 @@ p = np.<span class="fn">array</span>([<span class="num">0.9</span>, <span class=
 <tr><td>sklearn</td><td><code>OneVsRestClassifier(LogisticRegression())</code></td><td><code>LogisticRegression(multi_class="multinomial")</code></td></tr>
 </tbody>
 </table></div>
-<div class="formula">softmax(z)<sub>k</sub> = e<sup>z<sub>k</sub></sup> / Σⱼ e<sup>z<sub>j</sub></sup>     Loss = −Σₖ yₖ ln p̂ₖ = −ln p̂<sub>true class</sub></div>
-<p>With one-hot labels only the true-class term survives, so the loss is simply −ln(probability assigned to the correct class). Softmax outputs are positive and sum to 1; it reduces to the sigmoid when K = 2.</p>
+<div class="formula">\[\[p_k=\operatorname{softmax}(z)_k=\frac{e^{z_k}}{\sum_{j=1}^{K}e^{z_j}}\qquad L=-\sum_{k=1}^{K}y_k\ln p_k=-\ln p_{\text{true cl\\text{as}s}}\]\]</div>
+<p>With one-hot labels only the true-class term survives, so the loss is simply \(-\ln(p_{\text{true class}})\). Softmax outputs are positive and sum to \(1\); it reduces to the sigmoid when \(K=2\).</p>
 </div>
 
 <div class="pane" data-p="code">
@@ -1886,7 +1887,7 @@ soft = <span class="cl">LogisticRegression</span>(multi_class=<span class="str">
 <div class="callout callout-tip"><strong>Unifying view:</strong> mini-batch with <code>batch_size = 1</code> is SGD and with <code>batch_size = N</code> is Batch GD, exactly how the Newton problem states it. If you remember only the mini-batch code, you can write all three.</div>
 <div class="callout callout-warn"><strong>Seed and shuffle:</strong> <code>np.random.seed(42)</code> then <code>np.random.shuffle(indices)</code> shuffles <em>in place</em> and returns None (do not write <code>idx = np.random.shuffle(idx)</code>). Seeding once before the loop vs before every shuffle can change the result on some data; follow the question wording. The Newton examples give the same answers either way.</div>
 <h3>PCA from scratch — the five lines and the five traps</h3>
-<div class="formula">Z = Xₛ · W    where   Xₛ = standardised X (n×m),   S = cov(Xₛ) (m×m),   S·u = λ·u,   W = top-k eigenvector COLUMNS (m×k)</div>
+<div class="formula">\[Z = Xₛ \\cdot W where Xₛ = standardised X (n\\timesm), S = \\text{cov}(Xₛ) (m\\timesm), S\\cdotu = \\lambda\\cdotu, W = top-k eigenvector COLUMNS (m\\timesk)\]</div>
 <div class="tablewrap"><table>
 <thead><tr><th>#</th><th>Step</th><th>Code</th><th>Trap</th></tr></thead>
 <tbody>
@@ -2602,21 +2603,21 @@ loss = -np.<span class="fn">mean</span>(y * np.<span class="fn">log</span>(p) + 
 <div class="callout callout-tip"><strong>Trace a new case:</strong> (Hours, Attendance)=(7,82) answers Yes to 82&gt;75, then Yes to 7&gt;3.5, so it reaches Placed (1). Yes/No are answers to feature conditions, not class labels.</div>
 <h3>2. Classification splits: Gini impurity</h3>
 <p>For a node D, p<sub>k</sub> is the share of rows in class k. If we draw two labels independently from that node, Σp<sub>k</sub>² is the probability that they match. Gini is the probability they differ:</p>
-<div class="formula">G(D) = 1 − Σ<sub>k</sub> p<sub>k</sub>²</div>
+<div class="formula">\[G(D) = 1 - \\sumk pk^2\]</div>
 <p>A pure node has G=0. For a candidate binary question, D<sub>Y</sub> and D<sub>N</sub> are the Yes and No children, and n, n<sub>Y</sub>, n<sub>N</sub> their row counts. Weight each child by its share of the parent.</p>
-<div class="formula">J<sub>G</sub> = (n<sub>Y</sub>/n)G(D<sub>Y</sub>) + (n<sub>N</sub>/n)G(D<sub>N</sub>), &nbsp; ΔG = G(D) − J<sub>G</sub></div>
+<div class="formula">\[JG = (nY/n)G(DY) + (nN/n)G(DN), ΔG = G(D) - JG\]</div>
 <p>CART chooses the smallest weighted child Gini (equivalently, the largest decrease) and searches again inside each still-mixed child. A tiny child cannot outweigh a much larger child. For numerical inputs, sort distinct values and test midpoints between adjacent values; identical feature values stay together.</p>
 <h4>Worked root comparison: employment</h4>
 <p>The worksheet's ten rows have inputs Degree, Field, Average Grade and target E/U. The parent has 6 E and 4 U:</p>
-<div class="formula">G(D)=1−(6/10)²−(4/10)²=0.48</div>
+<div class="formula">\[G(D)=1-(6/10)^2-(4/10)^2=0.48\]</div>
 <div class="tablewrap"><table><thead><tr><th>Candidate question</th><th>Child label counts</th><th>Weighted Gini</th></tr></thead><tbody><tr><td>Field = Science</td><td>4E/1U and 2E/3U</td><td>0.4000</td></tr><tr><td>Degree = UG</td><td>1E/3U and 5E/1U</td><td>19/60 ≈ 0.3167</td></tr><tr><td>Degree = PG</td><td>10 rows split by category</td><td>10/21 ≈ 0.4762</td></tr><tr><td>Degree = PhD</td><td>10 rows split by category</td><td>12/35 ≈ 0.3429</td></tr><tr><td>Best Grade cutpoints</td><td>&gt;87, &gt;91, or &gt;96.5</td><td>0.4000</td></tr></tbody></table></div>
 <p>For Degree=UG, G(Yes)=1−(1/4)²−(3/4)²=3/8, G(No)=1−(5/6)²−(1/6)²=5/18. Thus J=(4/10)(3/8)+(6/10)(5/18)=19/60. It beats the other candidates and is the root question. Recursing creates five pure leaves of depth at most 3; that means zero training impurity on these rows, not guaranteed future accuracy.</p>
 <h4>Gini is not the majority prediction's error</h4>
 <p>Three oranges and two apples give G=1−(3/5)²−(2/5)²=12/25=0.48. Always guessing Orange makes 2/5=0.40 errors. Gini is a two-draw label mismatch probability; majority-class error is a different calculation. With K equally common classes, Gini is 1−1/K (so five equal classes give 0.8).</p>
 <h3>3. Regression splits: squared error</h3>
 <p>A regression leaf predicts the mean of the target values that reach it. MSE measures the average squared distance from that mean. Here y<sub>i</sub> is a score, ȳ<sub>D</sub> the node mean, and n the number of rows.</p>
-<div class="formula">ȳ<sub>D</sub> = (1/n)Σy<sub>i</sub>, &nbsp; MSE(D) = (1/n)Σ(y<sub>i</sub> − ȳ<sub>D</sub>)²</div>
-<div class="formula">J<sub>MSE</sub> = (n<sub>Y</sub>/n)MSE(D<sub>Y</sub>) + (n<sub>N</sub>/n)MSE(D<sub>N</sub>), &nbsp; ΔMSE = MSE(D) − J<sub>MSE</sub></div>
+<div class="formula">\[\\bar{y}D = (1/n)\\sumyi, MSE(D) = (1/n)\\sum(yi - \\bar{y}D)^2\]</div>
+<div class="formula">\[JMSE = (nY/n)MSE(DY) + (nN/n)MSE(DN), ΔMSE = MSE(D) - JMSE\]</div>
 <p>The second worksheet dataset has eight Subject/Grade/Hours records and Test Score targets: (Math, Freshman, 4,59), (Physics, Freshman,1,82), (Physics, Freshman,4,81), (Math,Junior,6,60), (Physics,Sophomore,1,73), (Physics,Junior,3,85), (Physics,Junior,4,61), (Physics,Freshman,9,78). Its parent mean is 72.375 and parent MSE is 102.4844.</p>
 <p>For Subject=Math, child targets are {59,60} (mean 59.5, MSE .25) and {82,81,73,85,61,78} (mean 76.6667, MSE 62.8889). The weighted score is 47.2292. Best Grade-category score is 94.2333; best Hours split, Hours≤3.5, is 67.6000. Subject=Math is selected. Sorting the distinct Hours values 1,3,4,6,9 gives cuts 2,3.5,5,7.5. The full tree's eight one-row leaves have zero training MSE and depth 4. Equal Hours values (three rows at 4) cannot be separated by an Hours cut even though their scores differ.</p>
 <h3>4. Strengths and limitations</h3>
@@ -2628,9 +2629,9 @@ loss = -np.<span class="fn">mean</span>(y * np.<span class="fn">log</span>(p) + 
 <div class="tablewrap"><table><thead><tr><th>Choice</th><th>CART</th><th>Basic ID3</th></tr></thead><tbody><tr><td>Classification score</td><td>Minimize weighted child Gini</td><td>Maximize information gain from entropy</td></tr><tr><td>Branch structure</td><td>Binary</td><td>One child per categorical value</td></tr><tr><td>Task / leaf</td><td>Class majority or regression mean</td><td>Classification; majority class, worksheet breaks ties with U</td></tr><tr><td>Numeric inputs</td><td>Can test thresholds</td><td>No direct numeric split in basic version used here</td></tr></tbody></table></div>
 <h3>2. Entropy and information gain</h3>
 <p>Entropy measures uncertainty in the class label. If every example has the same class, uncertainty is zero; a balanced set of classes is less certain. p<sub>k</sub> is the fraction in class k. Base-2 logarithms make the score bits; a class with probability 0 contributes 0.</p>
-<div class="formula">H(D) = −Σ<sub>k</sub>p<sub>k</sub>log₂(p<sub>k</sub>)</div>
+<div class="formula">\[H(D) = -\\sumkpklog_{2}(pk)\]</div>
 <p>When feature A divides parent D into category groups D<sub>v</sub>, weight each child by the fraction of parent rows that reached it. IG is how much uncertainty was removed.</p>
-<div class="formula">H<sub>after</sub>(D,A) = Σ<sub>v</sub>(|D<sub>v</sub>|/|D|)H(D<sub>v</sub>), &nbsp; IG(D,A) = H(D) − H<sub>after</sub>(D,A)</div>
+<div class="formula">\[Hafter(D,A) = \\sumv(|Dv|/|D|)H(Dv), IG(D,A) = H(D) - Hafter(D,A)\]</div>
 <p>Compare features at the same node and pick the largest IG. When you recurse, start over with just that child’s rows. Do not give a tiny and a large child equal weight.</p>
 <h4>Three-row hand calculation</h4>
 <p>Rows 0, 1, 8 have labels E, U, U. Therefore p<sub>E</sub>=1/3, p<sub>U</sub>=2/3, and H(D)=−(1/3)log₂(1/3)−(2/3)log₂(2/3)=0.9183 bits. Field splits the rows into Science:{0E} and Arts:{1U,8U}; each child is pure, so H<sub>after</sub>=(1/3)(0)+(2/3)(0)=0 and IG=0.9183 bits. Degree is UG for all three rows, so it cannot reduce this subset's uncertainty.</p>
@@ -2646,12 +2647,12 @@ loss = -np.<span class="fn">mean</span>(y * np.<span class="fn">log</span>(p) + 
 <p>Pre-pruning can save time and stop branches that would later be removed. Limits that are too strict block later useful splits and underfit. max_features is feature subsampling, not strictly a pruning criterion; a new feature subset can be considered at a later node.</p>
 <h3>6. Post-pruning: compare smaller versions after growth</h3>
 <p>Cost-complexity pruning charges for tree size in addition to training error/impurity:</p>
-<div class="formula">Cost(T) = R(T) + αL(T)</div>
+<div class="formula">\[Cost(T) = R(T) + \\alphaL(T)\]</div>
 <p>R(T) is the training score (here, summed weighted leaf impurity), L(T) the number of leaves, and α≥0 the penalty per leaf. For each fixed α, choose the least-cost tree.</p>
 <div class="tablewrap"><table><thead><tr><th>Tree</th><th>Leaves</th><th>Training score</th><th>Cost at .005</th><th>Cost at .010</th><th>Cost at .020</th></tr></thead><tbody><tr><td>T8</td><td>8</td><td>.10</td><td>.140</td><td>.180</td><td>.260</td></tr><tr><td>T5</td><td>5</td><td>.12</td><td>.145</td><td>.170</td><td>.220</td></tr><tr><td>T2</td><td>2</td><td>.15</td><td>.160</td><td>.170</td><td>.190</td></tr><tr><td>T1</td><td>1</td><td>.20</td><td>.205</td><td>.210</td><td>.220</td></tr></tbody></table></div>
 <p>At α=.005, T8 wins. At α=.020, T2 wins. At α=.010, T5 and T2 tie at .170; the worksheet's tie rule prefers fewer leaves, so choose T2. At α=.060, T1 costs .260 and wins. Larger α favors smaller trees because every leaf costs more.</p>
 <h4>Weakest-link score</h4>
-<div class="formula">α<sub>eff</sub> = (score after replacing branch with a leaf − current branch score) / (current leaves − 1)</div>
+<div class="formula">\[\\alphaeff = (score after replacing branch with a leaf - current branch score) / (current leaves - 1)\]</div>
 <p>Branch A: (.08−.02)/(4−1)=.020. Branch B: (.06−.05)/(2−1)=.010. Remove B first: the increase per saved leaf is smaller. Recompute after each removal. Then evaluate candidate α values on validation data; the worksheet's example selects α=.010 because it has the highest validation accuracy, 88%.</p>
 <h4>Reduced-error pruning</h4>
 <p>Start with a grown tree and validation set; test deeper branches first. Replace a branch temporarily with one leaf that predicts the majority class among training rows at that node (tie → U). Recalculate validation accuracy. Keep the replacement if accuracy is unchanged or higher; otherwise undo it and continue from the currently retained tree. In the example, 17/20=85% stays 17/20 after removing A, so keep it. Removing B next drops to 16/20=80%, so restore B. Validation chooses whether to keep the change; it does not choose the replacement label.</p>
@@ -2686,34 +2687,34 @@ loss = -np.<span class="fn">mean</span>(y * np.<span class="fn">log</span>(p) + 
 <section class="section" data-sec="aml19" id="aml19"><div class="section-header" onclick="toggleSection(this)"><div class="section-title"><span class="ico"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 6v6"/></svg></span> 19 · Gradient Boosting <span class="section-tag">Worksheet 19 · Residuals · Gradient · Newton updates</span></div><div class="hdr-right"><label class="donebox"><input class="done" data-done="aml19" type="checkbox"> done</label><span class="chevron"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></div></div><div class="section-body"><div class="tab-bar"><button class="tab active" data-t="th" type="button">Theory</button><button class="tab" data-t="code" type="button">Code</button></div><div class="pane active" data-p="th"><div class="tldr"><div class="card-label">In 30 seconds</div><p>Gradient boosting adds trees one at a time. Each tree targets the errors that remain after the current model; a learning rate scales the correction. For classification, trees fit signed pseudo-residuals and use the worksheet's Newton ratio for leaf score updates.</p></div>
 <h3>1. The additive update</h3>
 <p>Let F<sub>m</sub>(x) be the ensemble score after round m, and T<sub>m</sub>(x) the new tree's correction for input x. The worksheet uses learning rate α=.5:</p>
-<div class="formula">F<sub>m</sub>(x) = F<sub>m−1</sub>(x) + αT<sub>m</sub>(x)</div>
+<div class="formula">\[Fm(x) = Fm-1(x) + \\alphaTm(x)\]</div>
 <p>After M rounds, retain the starting model F₀ as well as every tree:</p>
-<div class="formula">F<sub>M</sub>(x) = F<sub>0</sub>(x) + αΣ<sub>m=1</sub><sup>M</sup>T<sub>m</sub>(x)</div>
+<div class="formula">\[FM(x) = F0(x) + \\alpha\\summ=1MTm(x)\]</div>
 <p>The worksheet also writes T<sub>m</sub>=γ<sub>m</sub>h<sub>m</sub>, where h<sub>m</sub> is the added tree and γ<sub>m</sub> is an extra weight. The learning rate scales the full tree correction. The model is an additive sum, not a vote or an average.</p>
 <h3>2. Regression: fit the current residuals</h3>
 <p>The eight-row example uses X₁ and X₂ as inputs and Y as the numeric target. The initial constant is the mean, F₀=18. A residual is actual minus current prediction: positive means the model is low, negative means it is high.</p>
 <div class="tablewrap"><table><thead><tr><th>X₁</th><th>X₂</th><th>Y</th><th>F₀</th><th>r⁽⁰⁾=Y−F₀</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>10</td><td>18</td><td>−8</td></tr><tr><td>2</td><td>0</td><td>12</td><td>18</td><td>−6</td></tr><tr><td>3</td><td>0</td><td>14</td><td>18</td><td>−4</td></tr><tr><td>4</td><td>0</td><td>16</td><td>18</td><td>−2</td></tr><tr><td>5</td><td>1</td><td>20</td><td>18</td><td>+2</td></tr><tr><td>6</td><td>1</td><td>22</td><td>18</td><td>+4</td></tr><tr><td>7</td><td>1</td><td>24</td><td>18</td><td>+6</td></tr><tr><td>8</td><td>1</td><td>26</td><td>18</td><td>+8</td></tr></tbody></table></div>
 <p>Tree 1 fits these residuals. Its leaves predict their mean residual: −5 for X₂=0, +5 for X₂=1. Applying half of each correction gives F₁=18+.5(−5)=15.5 in the first group and F₁=18+.5(5)=20.5 in the second. The next tree must target fresh residuals Y−F₁, not the old column: −5.5, −3.5, −1.5, +.5, −.5, +1.5, +3.5, +5.5.</p>
 <p>Tree 2 groups the first three rows (mean correction −3.5) and the last five (mean +2.1). It adds half of its own leaf value to the current score:</p>
-<div class="formula">15.5 + .5(−3.5) = 13.75; &nbsp; 15.5 + .5(2.1) = 16.55; &nbsp; 20.5 + .5(2.1) = 21.55</div>
+<div class="formula">\[15.5 + .5(-3.5) = 13.75; 15.5 + .5(2.1) = 16.55; 20.5 + .5(2.1) = 21.55\]</div>
 <p>These are F₂ for rows 1–3, row 4, and rows 5–8. The next residuals for X₁=2, 4, 8 are respectively 12−13.75=−1.75, 16−16.55=−.55, and 26−21.55=+4.45. Later trees keep X₁/X₂ as inputs while updating their target column.</p>
 <div class="callout callout-tip"><strong>Prediction uses the whole ensemble.</strong> For (X₁,X₂)=(6,1), F₂=18 + .5(5) + .5(2.1)=21.55. Do not replace the old model with Tree 2. A leaf correction can help a group on average without improving every row individually.</div>
 <h3>3. Gradient interpretation</h3>
 <p>For one numeric target and current prediction F, the worksheet writes half squared loss. Differentiate with respect to F:</p>
-<div class="formula">L = ½(y−F)², &nbsp; ∂L/∂F = F−y, &nbsp; −∂L/∂F = y−F</div>
+<div class="formula">\[L = ½(y-F)^2, \\partialL/\\partialF = F-y, -\\partialL/\\partialF = y-F\]</div>
 <p>The residual y−F is the negative gradient: it points in the direction that reduces squared loss. A tree approximates these per-row directions as feature-dependent leaf corrections. This is gradient descent in function space: add a new prediction rule instead of only changing coefficients in one fixed model.</p>
 <h3>4. Binary classification: score, probability, label</h3>
 <p>The classification example has Hours X=1,2,3,4 and labels y=0,0,1,1. Here F is a log-odds score, not a probability. The sigmoid maps it into the class-1 probability p:</p>
-<div class="formula">p(x) = σ(F(x)) = 1/(1+e<sup>−F(x)</sup>)</div>
+<div class="formula">\[p(x) = \\sigma(F(x)) = 1/(1+e-F(x))\]</div>
 <p>There are two positives and two negatives, so the stated constant BCE starting point is F₀=ln(N₁/N₀)=ln(2/2)=0; hence p₀=σ(0)=.5 for every row. N₁ and N₀ count positive and negative labels. A score of zero does not mean zero chance; it maps to probability one-half.</p>
 <h3>5. Why the classification tree target is y−p</h3>
 <p>For one row, BCE is L=−[y ln p+(1−y)ln(1−p)]. Because F changes p, use the chain rule. With ∂p/∂F=p(1−p):</p>
-<div class="formula">∂L/∂p = −y/p + (1−y)/(1−p)</div>
-<div class="formula">∂L/∂F = [−y/p + (1−y)/(1−p)]p(1−p) = −y(1−p)+(1−y)p = p−y</div>
+<div class="formula">\[\\partialL/\\partialp = -y/p + (1-y)/(1-p)\]</div>
+<div class="formula">\[\\partialL/\\partialF = [-y/p + (1-y)/(1-p)]p(1-p) = -y(1-p)+(1-y)p = p-y\]</div>
 <p>Thus the negative gradient, or pseudo-residual, is r=y−p. It can be negative because it is a signed direction, not a probability. A regression tree fits these numeric corrections even though the final task is classification.</p>
 <h3>6. Newton leaf correction, then convert the updated score</h3>
 <p>A stump with split X≤2.5 puts the two negative rows in the left leaf and the two positive rows in the right. Their pseudo-residuals are −.5,−.5 and +.5,+.5. The mean shows the correction direction; the worksheet refines its size with a Newton ratio. R<sub>j</sub> is the rows in leaf j, and p<sub>i</sub>(1−p<sub>i</sub>) supplies each row's curvature term.</p>
-<div class="formula">γ<sub>j</sub> = [Σ<sub>i∈Rⱼ</sub>(y<sub>i</sub>−p<sub>i</sub>)] / [Σ<sub>i∈Rⱼ</sub>p<sub>i</sub>(1−p<sub>i</sub>)]</div>
+<div class="formula">\[γj = [\\sumi∈R_{j}(yi-pi)] / [\\sumi∈R_{j}pi(1-pi)]\]</div>
 <p>All p=.5, so each denominator term is .25. Left: γ=(−.5−.5)/(.25+.25)=−2. Right: γ=(.5+.5)/(.25+.25)=+2. With α=.5 and F₀=0, updated scores are −1 and +1. Those are valid log-odds scores even though they are outside the probability interval.</p>
 <p>Convert scores after updating: σ(−1)≈.269 and σ(1)≈.731. Recompute pseudo-residuals y−p: −.269 for each negative row, +.269 for each positive row. Repeat: fit a regression tree to current pseudo-residuals, calculate Newton leaf corrections from current probabilities, update the scores, and then convert to probabilities. The worksheet presents the Newton leaf value as an approximation.</p>
 <h3>7. Keep the two tasks straight</h3>
@@ -2729,13 +2730,13 @@ loss = -np.<span class="fn">mean</span>(y * np.<span class="fn">log</span>(p) + 
 <div class="callout callout-tip"><strong>Read the diagram:</strong> horizontal and vertical coordinates are the two features. Point markers identify group membership; crosses identify the centroids. The point coordinates do not change when an assignment changes.</div>
 <h3>3. K-Means objective and valid clusters</h3>
 <p>The input X contains n observations and d numerical features. Choose K non-empty groups, with 1&le;K&le;n. The clusters must not overlap, must cover every observation, and must not be empty:</p>
-<div class="formula">C<sub>i</sub>&cap;C<sub>j</sub>=&empty; (i&ne;j), &nbsp; C<sub>1</sub>&cup;&hellip;&cup;C<sub>K</sub>=X, &nbsp; C<sub>k</sub>&ne;&empty;</div>
+<div class="formula">\[Ci∩Cj=∅ (i\\nej), C1∪\\cdots∪CK=X, Ck\\ne∅\]</div>
 <p>For a fixed assignment, the centroid is the mean of the points in that cluster. K-Means seeks a partition with low total squared distance from points to their assigned centroids:</p>
-<div class="formula">&mu;<sub>k</sub> = (1/|C<sub>k</sub>|)&Sigma;<sub>x<sub>i</sub>&isin;C<sub>k</sub></sub>x<sub>i</sub>; &nbsp; minimize<sub>C<sub>1</sub>,&hellip;,C<sub>K</sub></sub> WCSS</div>
+<div class="formula">\[\\muk = (1/|Ck|)\\sum xi∈Ckxi; minimizeC1,\\cdots,CK WCSS\]</div>
 <p>Here |C<sub>k</sub>| is the number of observations assigned to cluster k. Trying every possible grouping is computationally difficult in general (the worksheet identifies the problem as NP-hard). Lloyd's algorithm improves one current grouping iteratively; it does not guarantee the globally best partition. Different starts can converge to different local solutions.</p>
 <h3>4. Squared Euclidean distance and WCSS</h3>
 <p>For a point x=(f<sub>1</sub>,f<sub>2</sub>) and centroid &mu;=(m<sub>1</sub>,m<sub>2</sub>), add the squared gap in each feature. In d dimensions the same rule sums all feature gaps:</p>
-<div class="formula">d<sup>2</sup>(x,&mu;) = (f<sub>1</sub>&minus;m<sub>1</sub>)<sup>2</sup>+(f<sub>2</sub>&minus;m<sub>2</sub>)<sup>2</sup>; &nbsp; WCSS = &Sigma;<sub>k=1</sub><sup>K</sup>&Sigma;<sub>x<sub>i</sub>&isin;C<sub>k</sub></sub>||x<sub>i</sub>&minus;&mu;<sub>k</sub>||<sup>2</sup></div>
+<div class="formula">\[d2(x,\\mu) = (f1-m1)2+(f2-m2)2; WCSS = \\sumk=1K\\sum xi∈Ck||xi-\\muk||2\]</div>
 <p>For P<sub>3</sub>=(3,3) and &mu;<sub>A</sub>=(2,2), d<sup>2</sup>=(3&minus;2)<sup>2</sup>+(3&minus;2)<sup>2</sup>=2. Its ordinary Euclidean distance is &radic;2, while its contribution to WCSS is the squared distance 2.</p>
 <div class="tablewrap"><table><thead><tr><th>Point</th><th>Coordinates</th><th>Own centroid</th><th>Squared distance</th></tr></thead><tbody><tr><td>P<sub>1</sub></td><td>(1,1)</td><td>(2,2)</td><td>2</td></tr><tr><td>P<sub>2</sub></td><td>(2,2)</td><td>(2,2)</td><td>0</td></tr><tr><td>P<sub>3</sub></td><td>(3,3)</td><td>(2,2)</td><td>2</td></tr><tr><td>P<sub>4</sub></td><td>(8,1)</td><td>(9,2)</td><td>2</td></tr><tr><td>P<sub>5</sub></td><td>(9,2)</td><td>(9,2)</td><td>0</td></tr><tr><td>P<sub>6</sub></td><td>(10,3)</td><td>(9,2)</td><td>2</td></tr></tbody></table></div>
 <p>Thus WCSS<sub>A</sub>=4, WCSS<sub>B</sub>=4, and total WCSS=8. WCSS is also called inertia. It is a sum, not an average; more centers can lower it, so a smaller value alone does not prove that a partition is useful.</p>
@@ -2747,11 +2748,11 @@ loss = -np.<span class="fn">mean</span>(y * np.<span class="fn">log</span>(p) + 
 <p>Use the six points above. The random start selects &mu;<sub>1</sub>=(1,1) and &mu;<sub>2</sub>=(2,2). Compare squared distances; squaring preserves which center is nearer.</p>
 <div class="tablewrap"><table><thead><tr><th>Point</th><th>Coordinates</th><th>d<sup>2</sup> to (1,1)</th><th>d<sup>2</sup> to (2,2)</th><th>Assigned</th></tr></thead><tbody><tr><td>P<sub>1</sub></td><td>(1,1)</td><td>0</td><td>2</td><td>C<sub>1</sub></td></tr><tr><td>P<sub>2</sub></td><td>(2,2)</td><td>2</td><td>0</td><td>C<sub>2</sub></td></tr><tr><td>P<sub>3</sub></td><td>(3,3)</td><td>8</td><td>2</td><td>C<sub>2</sub></td></tr><tr><td>P<sub>4</sub></td><td>(8,1)</td><td>49</td><td>37</td><td>C<sub>2</sub></td></tr><tr><td>P<sub>5</sub></td><td>(9,2)</td><td>65</td><td>49</td><td>C<sub>2</sub></td></tr><tr><td>P<sub>6</sub></td><td>(10,3)</td><td>85</td><td>65</td><td>C<sub>2</sub></td></tr></tbody></table></div>
 <p>For these memberships, WCSS<sub>initial</sub>=0+0+2+37+49+65=153. Keep the assignments fixed and update the means:</p>
-<div class="formula">&mu;<sub>1</sub>&prime;=(1,1); &nbsp; &mu;<sub>2</sub>&prime;=((2+3+8+9+10)/5, (2+3+1+2+3)/5)=(6.4,2.2)</div>
+<div class="formula">\[\\mu1′=(1,1); \\mu2′=((2+3+8+9+10)/5, (2+3+1+2+3)/5)=(6.4,2.2)\]</div>
 <p>Recalculate distances to the updated centroids for the same groups. For example, d<sup>2</sup>(P<sub>2</sub>,&mu;<sub>2</sub>&prime;)=(2&minus;6.4)<sup>2</sup>+(2&minus;2.2)<sup>2</sup>=19.4.</p>
-<div class="formula">WCSS<sub>updated</sub>=0+19.4+12.2+4+6.8+13.6=56; &nbsp; reduction=153&minus;56=97 (about 63.4%)</div>
+<div class="formula">\[WCSSupdated=0+19.4+12.2+4+6.8+13.6=56; reduction=153-56=97 (about 63.4%)\]</div>
 <p>Now reassign using the updated centers (1,1) and (6.4,2.2). The second squared-distance column is 0, 19.4, 12.2, 4, 6.8, 13.6; the first is 0, 2, 8, 49, 65, 85. P<sub>2</sub> and P<sub>3</sub> move to C<sub>1</sub>. The groups become {P<sub>1</sub>,P<sub>2</sub>,P<sub>3</sub>} and {P<sub>4</sub>,P<sub>5</sub>,P<sub>6</sub>}. With the old centers, this reassignment has WCSS=0+2+8+4+6.8+13.6=34.4. Update the means again:</p>
-<div class="formula">&mu;<sub>1</sub><sup>new</sup>=(2,2), &nbsp; &mu;<sub>2</sub><sup>new</sup>=(9,2)</div>
+<div class="formula">\[\\mu1new=(2,2), \\mu2new=(9,2)\]</div>
 <p>Check every point against both final centers. The assignments remain unchanged. The final squared distances are 2, 0, 2, 2, 0, 2, so WCSS=8. The worksheet's sequence is 153 (initial assignment), 56 (first mean update), 34.4 (reassignment measured against the previous centers), and 8 (second mean update).</p>
 <h3>7. Choosing K with the elbow method</h3>
 <p>K is chosen before a run; K-Means updates the centers but does not discover the number of clusters. Try candidate K values, record the best WCSS for each, then look for a large decrease followed by smaller gains:</p>
@@ -2763,13 +2764,13 @@ loss = -np.<span class="fn">mean</span>(y * np.<span class="fn">log</span>(p) + 
 <p>The worksheet compares two starts on the same data with K=3: Trial 1 ends at WCSS 77.275 and splits the lower cloud while combining upper clouds; Trial 2 keeps the three visible clouds separate and ends at WCSS 12.495. Both converge, but convergence alone does not identify the better grouping.</p>
 <h3>9. Silhouette: compare a point with neighboring clusters</h3>
 <p>WCSS compares each point with its centroid. Silhouette instead compares point-to-point distances. For point i, a<sub>i</sub> is its mean distance to the other points in its own cluster (exclude i). For every other cluster, calculate the mean distance from i; b<sub>i</sub> is the smallest of those means. Then:</p>
-<div class="formula">s<sub>i</sub>=(b<sub>i</sub>&minus;a<sub>i</sub>)/max(a<sub>i</sub>,b<sub>i</sub>); &nbsp; S=(1/n)&Sigma;<sub>i=1</sub><sup>n</sup>s<sub>i</sub></div>
+<div class="formula">\[si=(bi-ai)/max(ai,bi); S=(1/n)\\sumi=1nsi\]</div>
 <p>For P<sub>2</sub>=(2,2) in group A, distances to P<sub>1</sub> and P<sub>3</sub> are both &radic;2, so a<sub>2</sub>=(&radic;2+&radic;2)/2=1.4142. Distances to P<sub>4</sub>, P<sub>5</sub>, P<sub>6</sub> in group B are &radic;37, 7, &radic;65, so b<sub>2</sub>=(&radic;37+7+&radic;65)/3=7.0483. Therefore s<sub>2</sub>=(7.0483&minus;1.4142)/7.0483&asymp;0.7994. The positive score supports its assignment: it is much closer on average to its own group.</p>
 <div class="tablewrap"><table><thead><tr><th>a<sub>i</sub></th><th>b<sub>i</sub></th><th>Calculation</th><th>Interpretation</th></tr></thead><tbody><tr><td>2</td><td>8</td><td>(8&minus;2)/8=0.75</td><td>Good separation for this point</td></tr><tr><td>4</td><td>4</td><td>0</td><td>Similar average distances</td></tr><tr><td>6</td><td>2</td><td>(2&minus;6)/6&asymp;&minus;0.667</td><td>Check the assignment; not proof of an outlier</td></tr></tbody></table></div>
 <p>Scores range from &minus;1 to +1. Near +1 means own-cluster distances are much smaller; near 0 means similar average distances; near &minus;1 means another cluster is closer on average. A negative score means a<sub>i</sub>&gt;b<sub>i</sub>, not that the point is necessarily an outlier. The overall silhouette is the mean of n point scores. Compare candidate results using 2&le;K&le;n&minus;1; a singleton point conventionally receives 0. WCSS and silhouette answer different questions, so a lower WCSS does not alone prove a higher silhouette.</p>
 <h3>10. K-Means++ initialization</h3>
 <p>K-Means++ chooses starting centers more carefully to reduce sensitivity to initialization. It does not choose K and does not remove the other K-Means limitations. First select one observed point uniformly (probability 1/n each). If M is the set of already selected centroids, find each point's nearest selected centroid and square the distance:</p>
-<div class="formula">D(x<sub>i</sub>)<sup>2</sup>=min<sub>c&isin;M</sub>||x<sub>i</sub>&minus;c||<sup>2</sup>; &nbsp; P(x<sub>i</sub> next)=D(x<sub>i</sub>)<sup>2</sup>/&Sigma;<sub>j=1</sub><sup>n</sup>D(x<sub>j</sub>)<sup>2</sup></div>
+<div class="formula">\[D(xi)2=minc∈M||xi-c||2; P(xi next)=D(xi)2/\\sumj=1nD(xj)2\]</div>
 <p>Sample the next center using these probabilities, recompute nearest-center distances after each draw, and continue until K centers are chosen. Then run standard K-Means (assign, update means, repeat). A larger squared distance gives a larger chance; it is not a rule to always select the farthest point.</p>
 <p>In the worksheet's six-point example, if the first center is P<sub>2</sub>=(2,2), the squared-distance weights are 2, 0, 2, 37, 49, 65 and sum to 155. The corresponding probabilities are 2/155, 0, 2/155, 37/155, 49/155, 65/155. P<sub>6</sub> is not guaranteed to be selected; the combined chance of selecting P<sub>4</sub>, P<sub>5</sub>, or P<sub>6</sub> is (37+49+65)/155=151/155&asymp;97.4%.</p>
 <div class="callout callout-info"><strong>Source worksheet:</strong> <a href="pdfs/aml-worksheets/20.pdf" target="_blank" rel="noopener">Open the original PDF</a> (17 pages).</div></div><div class="pane" data-p="code"><h3>Code</h3><p>Worksheet 20 teaches K-Means using concepts, diagrams, algorithms, and worked calculations. It contains no runnable code listing.</p><div class="callout callout-info"><a href="pdfs/aml-worksheets/20.pdf" target="_blank" rel="noopener">Open Worksheet PDF (17 pages)</a></div></div></div></section>
@@ -2779,9 +2780,9 @@ loss = -np.<span class="fn">mean</span>(y * np.<span class="fn">log</span>(p) + 
 <p>K-Means asks which centroid is closest. It needs k in advance, favors roughly round groups, can be pulled by outliers, and assigns every point somewhere. DBSCAN (Density-Based Spatial Clustering of Applications with Noise) instead groups crowded neighborhoods, discovers the number of clusters, and can leave isolated points unclustered.</p>
 <h3>2. ε, MinPts, and point types</h3>
 <p>ε is the maximum neighbor distance. For a point p, its ε-neighborhood is:</p>
-<div class="formula">N<sub>ε</sub>(p) = {q : d(p,q) ≤ ε}</div>
+<div class="formula">\[N\\\\text{var}epsilon(p) = {q : d(p,q) \\le \\\\text{var}epsilon}\]</div>
 <p>MinPts is the minimum neighborhood count that qualifies as dense. Count p itself. For the worksheet's 2D example, Euclidean distance is used:</p>
-<div class="formula">d(p,q) = √[(p₁−q₁)² + (p₂−q₂)²]</div>
+<div class="formula">\[d(p,q) = \\sqrt{}[(p_{1}-q_{1})^2 + (p_{2}-q_{2})^2]\]</div>
 <p>If ε=2, A=(0,0), B=(1,1), and C=(3,0), then d(A,B)=√2≈1.41≤2, while d(A,C)=3&gt;2. Thus N₂(A)={A,B} when A itself is included.</p>
 <div class="tablewrap"><table><thead><tr><th>Type</th><th>Count in own ε-neighborhood</th><th>Inside a core's neighborhood?</th><th>What it can do</th></tr></thead><tbody><tr><td>Core</td><td>≥ MinPts</td><td>Yes</td><td>Belongs to a cluster and expands it.</td></tr><tr><td>Border</td><td>&lt; MinPts</td><td>Yes</td><td>Joins that cluster but cannot expand it.</td></tr><tr><td>Noise</td><td>&lt; MinPts</td><td>No</td><td>Remains outside clusters; scikit-learn label −1.</td></tr></tbody></table></div>
 <p>A point below the MinPts threshold may still be a border point if a core point reaches it. Too-small ε or too-large MinPts can label genuine members noise; too-large ε can merge groups, and too-small MinPts can treat sparse accidents as dense.</p>
