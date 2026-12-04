@@ -62,6 +62,21 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:1.4rem 0}
 .card h4{margin:0 0 .3rem}
 .card p{font-size:.82rem;margin:0}
 .tablewrap{overflow-x:auto;margin:.6rem 0 1rem;border:1px solid var(--border);border-radius:2px}
+
+#formulasheet .tablewrap{display:block;width:100%;max-width:100%;min-width:0;overflow:visible}
+#formulasheet .tablewrap table{width:100%;max-width:100%;table-layout:fixed}
+#formulasheet .tablewrap th,#formulasheet .tablewrap td{min-width:0;overflow-wrap:anywhere}
+#formulasheet .tablewrap table:not(:has(th:nth-child(3))) th:first-child,#formulasheet .tablewrap table:not(:has(th:nth-child(3))) td:first-child{width:44%}
+#formulasheet .tablewrap table:not(:has(th:nth-child(3))) th:nth-child(2),#formulasheet .tablewrap table:not(:has(th:nth-child(3))) td:nth-child(2){width:56%}
+#formulasheet .tablewrap table:has(th:nth-child(3)) th:first-child,#formulasheet .tablewrap table:has(th:nth-child(3)) td:first-child{width:24%}
+#formulasheet .tablewrap table:has(th:nth-child(3)) th:nth-child(2),#formulasheet .tablewrap table:has(th:nth-child(3)) td:nth-child(2){width:44%}
+#formulasheet .tablewrap table:has(th:nth-child(3)) th:nth-child(3),#formulasheet .tablewrap table:has(th:nth-child(3)) td:nth-child(3){width:32%}
+#formulasheet .tablewrap td code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+#formulasheet .math-formula{white-space:normal;overflow-wrap:anywhere}
+#formulasheet .math-formula mjx-container{display:block;max-width:100%;overflow:visible}
+#formulasheet .math-formula mjx-container svg{display:block;max-width:100%;height:auto}
+#formulasheet th{white-space:normal}
+
 table{width:100%;border-collapse:collapse;font-size:.82rem}
 th{background:var(--bg3);padding:.55rem .8rem;text-align:left;font-family:var(--f-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);border-bottom:1px solid var(--border);white-space:nowrap}
 td{padding:.55rem .8rem;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
@@ -171,6 +186,22 @@ a{color:var(--purple)}.donebox{font-family:var(--f-body)}.donebox input{accent-c
 .hub-set,.hub-nsec{margin:1.2rem 0}.set-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:1px solid var(--border);padding-bottom:.4rem;margin-bottom:.6rem}.set-head h3{margin:0;font-size:1.05rem}.set-head h3 span{color:var(--text3)}
 @media (max-width:720px){.hero{padding:.5rem .7rem .45rem;gap:.35rem}.hero-sub{display:none}.hero-title{font-size:1.05rem}.score-display{font-size:.6rem;padding:.28rem .35rem;white-space:nowrap}.hero-right .btn{padding:.28rem .45rem;font-size:.68rem;gap:.25rem}.hero-right{flex-wrap:nowrap;flex-wrap:wrap}.hero-right{display:contents}.hero-left{order:0}.hero-right .btn:not(.primary){order:1}.score-display{order:2}#hubBtn{order:3}.search-wrap{order:4}.search-wrap{flex:1 1 100%}.search-bar input{width:100%}.search-bar{width:100%}.btn{padding:.34rem .6rem;font-size:.72rem}
 .nav-bar{gap:.2rem;padding:.3rem .7rem .45rem}.nav-pill{padding:.16rem .38rem;font-size:.66rem}.nav-pill .lf{display:none}.nav-pill .ls{display:inline}.main,.hub{padding:.8rem .6rem 2rem}.section-body{padding:.8rem}.search-wrap{position:static}.sres{position:absolute;left:.5rem;right:.5rem;width:auto;top:100%}}
+
+#formulasheet .formula-reference-table{width:100%;table-layout:fixed}
+#formulasheet .formula-reference-table th:first-child,#formulasheet .formula-reference-table td:first-child{width:100%}
+#formulasheet .formula-only-equation{margin-top:.35rem}
+#formulasheet .formula-note{margin-top:.25rem;color:var(--text3);font-size:.75rem}
+
+@media(max-width:720px){
+#formulasheet .tablewrap table:has(th:nth-child(3)),#formulasheet .tablewrap table:has(th:nth-child(3)) tbody{display:block;width:100%;max-width:100%}
+#formulasheet .tablewrap table:has(th:nth-child(3)) thead{display:none}
+#formulasheet .tablewrap table:has(th:nth-child(3)) tr{display:block;width:100%;border-bottom:1px solid var(--border)}
+#formulasheet .tablewrap table:has(th:nth-child(3)) td{display:block;width:100%!important;min-width:0;padding:.4rem .6rem;border:0;overflow-wrap:anywhere}
+#formulasheet .tablewrap table:has(th:nth-child(3)) td:first-child{font-weight:600;background:var(--bg2)}
+#formulasheet .tablewrap table:has(th:nth-child(3)) td:nth-child(2)::before,#formulasheet .tablewrap table:has(th:nth-child(3)) td:nth-child(3)::before{display:block;margin-bottom:.12rem;color:var(--text3);font:600 .62rem var(--f-body);letter-spacing:.04em;text-transform:uppercase}
+#formulasheet .tablewrap table:has(th:nth-child(3)) td:nth-child(2)::before{content:"Formula"}
+#formulasheet .tablewrap table:has(th:nth-child(3)) td:nth-child(3)::before{content:"Use / interpretation"}
+}
 </style></head><body><div class="stick" id="stick"><header class="hero"><div class="hero-left"><div class="hero-title">AML EndSem Dashboard</div><div class="hero-sub">Advanced Machine Learning · Lectures 1–16 + Worksheets 16–21 · theory, code, practice hub</div></div>
 <div class="hero-right"><a class="home-dashboard-link" href="../index.html" aria-label="Back to main dashboard" title="Back to main dashboard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9m-9 11v-7h4v7"/></svg><span>Home</span></a><div class="score-display" id="scoreDisplay">MCQ answered: 0/155 · correct: 0</div>
 <div class="search-wrap"><div class="search-bar"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="text" id="searchInput" placeholder="Search notes, numericals, MCQs" aria-label="Search" autocomplete="off"></div><div class="sres" id="sres" hidden></div></div>
@@ -2042,8 +2073,8 @@ soft = <span class="cl">LogisticRegression</span>(multi_class=<span class="str">
 <div class="callout callout-info"><strong>Source worksheet:</strong> <a href="pdfs/aml-worksheets/21.pdf" target="_blank" rel="noopener">Open the original PDF</a> (13 pages).</div></div><div class="pane" data-p="code"><h3>Code</h3><p>The supplied worksheet is taught through concepts, diagrams, algorithms, and worked calculations. It contains no runnable code listing. Follow the complete algorithm and worked examples in the Theory tab.</p><div class="callout callout-info"><a href="pdfs/aml-worksheets/21.pdf" target="_blank" rel="noopener">Open Worksheet PDF (13 pages)</a></div></div></div></section>
 <section class="section" data-sec="formulasheet" id="formulasheet">
 <div class="section-header" onclick="toggleSection(this)">
-<div class="section-title"><span class="ico"><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"></path></svg></span> Final Sheet — All Formulas &amp; Key Definitions <span class="section-tag">Last look before the contest</span></div>
-<div class="hdr-right"><label class="donebox"><input class="done" type="checkbox"/> done</label><span class="chevron"><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><path d="m6 9 6 6 6-6"></path></svg></span></div>
+<div class="section-title"><span class="ico"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span> Final Sheet — All Formulas &amp; Key Definitions <span class="section-tag">Last look before the contest</span></div>
+<div class="hdr-right"><label class="donebox"><input class="done" type="checkbox"/> done</label><span class="chevron"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></div>
 </div>
 <div class="section-body">
 
@@ -2057,109 +2088,109 @@ soft = <span class="cl">LogisticRegression</span>(multi_class=<span class="str">
 
 
 
-<h3><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"></path></svg> All Formulas → Code (this is what the coding questions test)</h3>
-<p>Every coding question is a formula translated to NumPy. Read left to right until you can write the right column from the left without looking.</p>
+<h3><svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"></path></svg> All formulas · LaTeX math</h3>
+<p>Mathematical equations are shown in readable LaTeX notation and grouped by lecture.</p>
 <h4>Lectures 2–3 · Linear regression (SLR / MLR)</h4>
-<div class="tablewrap"><table>
-<thead><tr><th>Formula</th><th>NumPy / pandas / sklearn</th></tr></thead>
+<div class="tablewrap"><table class="formula-reference-table">
+<thead><tr><th>Formula / quantity</th></tr></thead>
 <tbody>
-<tr><td><span class="math-formula">\(\hat{y}=mx+c\)</span></td><td><code>y_hat = m * x + c</code></td></tr>
-<tr><td><span class="math-formula">\(\text{SLR slope: }m=\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})}{\sum_i(x_i-\bar{x})^2}\)</span></td><td><code>m = np.sum((x-x.mean())*(y-y.mean())) / np.sum((x-x.mean())**2)</code></td></tr>
-<tr><td><span class="math-formula">\(\text{SLR intercept: }c=\bar{y}-m\bar{x}\)</span></td><td><code>c = y.mean() - m * x.mean()</code></td></tr>
-<tr><td><span class="math-formula">\(e_i=y_i-\hat{y}_i\)</span></td><td><code>e = y - y_hat</code></td></tr>
-<tr><td><span class="math-formula">\(\operatorname{SSE}=\sum_i e_i^2\)</span></td><td><code>sse = np.sum(e**2)</code></td></tr>
-<tr><td><span class="math-formula">\(\text{MLR: }\hat{y}=X\beta\)</span></td><td><code>H = np.hstack([np.ones((n,1)), X]); y_hat = H @ beta</code></td></tr>
-<tr><td><span class="math-formula">\(\text{Normal equation: }\beta=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y\)</span></td><td><code>beta = np.linalg.inv(H.T @ H) @ H.T @ y</code></td></tr>
+<tr><td><span class="math-formula">\(\hat{y}=mx+c\)</span></td></tr>
+<tr><td><span class="math-formula">\(\text{SLR slope: }m=\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})}{\sum_i(x_i-\bar{x})^2}\)</span></td></tr>
+<tr><td><span class="math-formula">\(\text{SLR intercept: }c=\bar{y}-m\bar{x}\)</span></td></tr>
+<tr><td><span class="math-formula">\(e_i=y_i-\hat{y}_i\)</span></td></tr>
+<tr><td><span class="math-formula">\(\operatorname{SSE}=\sum_i e_i^2\)</span></td></tr>
+<tr><td><span class="math-formula">\(\text{MLR: }\hat{y}=X\beta\)</span></td></tr>
+<tr><td><span class="math-formula">\(\text{Normal equation: }\beta=(X^{\mathsf T}X)^{-1}X^{\mathsf T}y\)</span></td></tr>
 </tbody>
 </table></div>
 <h4>Lectures 4–5 · Gradient descent</h4>
-<div class="tablewrap"><table>
-<thead><tr><th>Formula</th><th>NumPy / pandas / sklearn</th></tr></thead>
+<div class="tablewrap"><table class="formula-reference-table">
+<thead><tr><th>Formula / quantity</th></tr></thead>
 <tbody>
-<tr><td><span class="math-formula">\(J=\frac{1}{n}\sum_i(\hat{y}_i-y_i)^2\)</span></td><td><code>J = np.mean((y_hat - y)**2)</code></td></tr>
-<tr><td><span class="math-formula">\(\frac{\partial J}{\partial m}=\frac{2}{n}\sum_i(\hat{y}_i-y_i)x_i\)</span></td><td><code>dm = (2/n) * np.sum((y_hat-y) * x)</code></td></tr>
-<tr><td><span class="math-formula">\(\frac{\partial J}{\partial c}=\frac{2}{n}\sum_i(\hat{y}_i-y_i)\)</span></td><td><code>dc = (2/n) * np.sum(y_hat - y)</code></td></tr>
-<tr><td><span class="math-formula">\(\theta\leftarrow\theta-\alpha\frac{\partial J}{\partial\theta}\)</span></td><td><code>m = m - lr*dm; c = c - lr*dc</code>  (compute both gradients first)</td></tr>
-<tr><td><span class="math-formula">\(\nabla_\beta J=\frac{2}{n}X^{\mathsf T}(X\beta-y)\)</span></td><td><code>grad = (2/n) * H.T @ (H @ beta - y)</code></td></tr>
-<tr><td>Batch GD  (one update / epoch)</td><td><code>dw = np.mean(2*(w*X - Y)*X); w -= lr*dw</code></td></tr>
-<tr><td>SGD  (N updates / epoch)</td><td><code>for i in idx: w -= lr * 2*(w*X[i]-Y[i])*X[i]</code></td></tr>
-<tr><td>Mini-batch (ceil(N/b) updates / epoch)</td><td><code>for s in range(0,N,b): g=idx[s:s+b]; dw=np.mean(2*(w*X[g]-Y[g])*X[g]); w-=lr*dw</code></td></tr>
-<tr><td>Shuffle indices</td><td><code>idx = np.arange(N); np.random.shuffle(idx)</code></td></tr>
-<tr><td><span class="math-formula">\(\alpha_t=\frac{\alpha_0}{1+kt}\)</span></td><td><code>lr_t = lr0 / (1 + k*t)</code></td></tr>
+<tr><td><span class="math-formula">\(J=\frac{1}{n}\sum_i(\hat{y}_i-y_i)^2\)</span></td></tr>
+<tr><td><span class="math-formula">\(\frac{\partial J}{\partial m}=\frac{2}{n}\sum_i(\hat{y}_i-y_i)x_i\)</span></td></tr>
+<tr><td><span class="math-formula">\(\frac{\partial J}{\partial c}=\frac{2}{n}\sum_i(\hat{y}_i-y_i)\)</span></td></tr>
+<tr><td><span class="math-formula">\(\theta\leftarrow\theta-\alpha\frac{\partial J}{\partial\theta}\)</span><div class="formula-note">(compute both gradients first)</div></td></tr>
+<tr><td><span class="math-formula">\(\nabla_\beta J=\frac{2}{n}X^{\mathsf T}(X\beta-y)\)</span></td></tr>
+<tr><td>Batch GD  (one update / epoch)<div class="formula-only-equation"><span class="math-formula">\(g_t=\frac{1}{N}\sum_{i=1}^{N}2(wx_i-y_i)x_i,\quad w\leftarrow w-\eta g_t\)</span></div></td></tr>
+<tr><td>SGD  (N updates / epoch)<div class="formula-only-equation"><span class="math-formula">\(w\leftarrow w-\eta\,2(wx_i-y_i)x_i\)</span></div></td></tr>
+<tr><td>Mini-batch (ceil(N/b) updates / epoch)<div class="formula-only-equation"><span class="math-formula">\(g_B=\frac{1}{|B|}\sum_{i\in B}2(wx_i-y_i)x_i,\quad w\leftarrow w-\eta g_B\)</span></div></td></tr>
+<tr><td>Shuffle indices<div class="formula-only-equation"><span class="math-formula">\(\pi\sim\operatorname{Uniform}\!\left(\operatorname{Perm}\{1,\ldots,N\}\right)\)</span></div></td></tr>
+<tr><td><span class="math-formula">\(\alpha_t=\frac{\alpha_0}{1+kt}\)</span></td></tr>
 </tbody>
 </table></div>
 <h4>Lecture 6 · Evaluation metrics</h4>
-<div class="tablewrap"><table>
-<thead><tr><th>Formula</th><th>NumPy / pandas / sklearn</th></tr></thead>
+<div class="tablewrap"><table class="formula-reference-table">
+<thead><tr><th>Formula / quantity</th></tr></thead>
 <tbody>
-<tr><td><span class="math-formula">\(\operatorname{MSE}=\operatorname{mean}(e^2),\quad\operatorname{RMSE}=\sqrt{\operatorname{MSE}},\quad\operatorname{MAE}=\operatorname{mean}(|e|)\)</span></td><td><code>mse=np.mean(e**2); rmse=np.sqrt(mse); mae=np.mean(np.abs(e))</code></td></tr>
-<tr><td><span class="math-formula">\(R^2=1-\frac{SS_{\mathrm{res}}}{SS_{\mathrm{tot}}}\)</span></td><td><code>r2 = 1 - np.sum(e**2)/np.sum((y-y.mean())**2)</code></td></tr>
-<tr><td>TP, TN, FP, FN</td><td><code>TP=np.sum((y==1)&amp;(p==1)); FP=np.sum((y==0)&amp;(p==1)); FN=np.sum((y==1)&amp;(p==0)); TN=np.sum((y==0)&amp;(p==0))</code></td></tr>
-<tr><td><span class="math-formula">\(\operatorname{Accuracy}=\frac{TP+TN}{N}\)</span></td><td><code>acc = (TP+TN)/len(y)</code></td></tr>
-<tr><td><span class="math-formula">\(\operatorname{Precision}=\frac{TP}{TP+FP},\quad\operatorname{Recall}=\frac{TP}{TP+FN}\)</span></td><td><code>prec = TP/(TP+FP); rec = TP/(TP+FN)</code></td></tr>
-<tr><td><span class="math-formula">\(F_1=\frac{2PR}{P+R}\)</span></td><td><code>f1 = 2*prec*rec/(prec+rec)</code></td></tr>
+<tr><td><span class="math-formula">\(\operatorname{MSE}=\operatorname{mean}(e^2),\quad\operatorname{RMSE}=\sqrt{\operatorname{MSE}},\quad\operatorname{MAE}=\operatorname{mean}(|e|)\)</span></td></tr>
+<tr><td><span class="math-formula">\(R^2=1-\frac{SS_{\mathrm{res}}}{SS_{\mathrm{tot}}}\)</span></td></tr>
+<tr><td>TP, TN, FP, FN<div class="formula-only-equation"><span class="math-formula">\(\begin{aligned}TP&=\sum_i\mathbb{1}[y_i=1\land\hat y_i=1],&TN&=\sum_i\mathbb{1}[y_i=0\land\hat y_i=0],\\FP&=\sum_i\mathbb{1}[y_i=0\land\hat y_i=1],&FN&=\sum_i\mathbb{1}[y_i=1\land\hat y_i=0]\end{aligned}\)</span></div></td></tr>
+<tr><td><span class="math-formula">\(\operatorname{Accuracy}=\frac{TP+TN}{N}\)</span></td></tr>
+<tr><td><span class="math-formula">\(\operatorname{Precision}=\frac{TP}{TP+FP},\quad\operatorname{Recall}=\frac{TP}{TP+FN}\)</span></td></tr>
+<tr><td><span class="math-formula">\(F_1=\frac{2PR}{P+R}\)</span></td></tr>
 </tbody>
 </table></div>
 <h4>Lecture 7 · Polynomial features and preprocessing</h4>
-<div class="tablewrap"><table>
-<thead><tr><th>Formula</th><th>NumPy / pandas / sklearn</th></tr></thead>
+<div class="tablewrap"><table class="formula-reference-table">
+<thead><tr><th>Formula / quantity</th></tr></thead>
 <tbody>
-<tr><td><span class="math-formula">\(z=\frac{x-\mu}{\sigma}\)</span></td><td><code>(X - X.mean(0)) / X.std(0)</code>  or  <code>StandardScaler().fit_transform(X)</code></td></tr>
-<tr><td><span class="math-formula">\(x_{\mathrm{scaled}}=\frac{x-x_{\min}}{x_{\max}-x_{\min}}\)</span></td><td><code>(X - X.min(0)) / (X.max(0) - X.min(0))</code></td></tr>
-<tr><td>Train/test without leakage</td><td><code>sc.fit_transform(X_tr); sc.transform(X_te)</code></td></tr>
-<tr><td>Polynomial features</td><td><code>PolynomialFeatures(degree=2, include_bias=False).fit_transform(X)</code></td></tr>
+<tr><td><span class="math-formula">\(z=\frac{x-\mu}{\sigma}\)</span><div class="formula-note">or</div></td></tr>
+<tr><td><span class="math-formula">\(x_{\mathrm{scaled}}=\frac{x-x_{\min}}{x_{\max}-x_{\min}}\)</span></td></tr>
+<tr><td>Train/test without leakage<div class="formula-only-equation"><span class="math-formula">\(\theta_{sc}=\operatorname{fit}(X_{train}),\quad X^{\prime}_{test}=\operatorname{transform}_{\theta_{sc}}(X_{test})\)</span></div></td></tr>
+<tr><td>Polynomial features<div class="formula-only-equation"><span class="math-formula">\(\phi_2(x)=(x_1,\ldots,x_d,x_1^2,x_1x_2,\ldots,x_{d-1}x_d,x_d^2)\)</span></div></td></tr>
 </tbody>
 </table></div>
 <h4>Lecture 8 · Bias–variance</h4><div class="tablewrap"><table><thead><tr><th>Quantity</th><th>Formula</th><th>Interpretation</th></tr></thead><tbody><tr><td>Data-generating model</td><td><span class="math-formula">\(Y=f(X)+\varepsilon,\quad\mathbb{E}[\varepsilon]=0,\quad\operatorname{Var}(\varepsilon)=\sigma^2\)</span></td><td>Noise has zero mean and variance σ².</td></tr><tr><td>Bias</td><td><span class="math-formula">\(\operatorname{Bias}(\hat f(x))=\mathbb{E}[\hat f(x)]-f(x)\)</span></td><td>Difference between the average fitted prediction and the true function.</td></tr><tr><td>Variance</td><td><span class="math-formula">\(\operatorname{Variance}(\hat f(x))=\mathbb{E}[(\hat f(x)-\mathbb{E}[\hat f(x)])^2]\)</span></td><td>How much predictions vary across training samples.</td></tr><tr><td>Expected squared error</td><td><span class="math-formula">\(\operatorname{MSE}=\operatorname{Bias}^2+\operatorname{Variance}+\operatorname{Var}(\varepsilon)\)</span></td><td>Reducible bias and variance plus irreducible noise.</td></tr></tbody></table></div><h4>Lecture 10 · PCA</h4>
-<div class="tablewrap"><table>
-<thead><tr><th>Formula</th><th>NumPy / pandas / sklearn</th></tr></thead>
+<div class="tablewrap"><table class="formula-reference-table">
+<thead><tr><th>Formula / quantity</th></tr></thead>
 <tbody>
-<tr><td><span class="math-formula">\(X_c=X-\mu\)</span></td><td><code>Xc = X - X.mean(axis=0)</code></td></tr>
-<tr><td><span class="math-formula">\(S=\frac{X_c^{\mathsf T}X_c}{n-1}\)</span></td><td><code>S = np.cov(Xc.T)</code>  or  <code>Xc.T @ Xc / (len(Xc)-1)</code></td></tr>
-<tr><td><span class="math-formula">\(Su=\lambda u\)</span></td><td><code>vals, vecs = np.linalg.eigh(S)</code></td></tr>
-<tr><td>Sort descending</td><td><code>order = np.argsort(vals)[::-1]; vals, vecs = vals[order], vecs[:, order]</code></td></tr>
-<tr><td><span class="math-formula">\(Z=X_cW\)</span></td><td><code>Z = Xc @ vecs[:, :k]</code></td></tr>
-<tr><td><span class="math-formula">\(\operatorname{EVR}_i=\frac{\lambda_i}{\sum_j\lambda_j}\)</span></td><td><code>evr = vals / vals.sum(); cum = np.cumsum(evr)</code></td></tr>
-<tr><td><span class="math-formula">\(k=\min\left\{r:\sum_{i=1}^{r}\operatorname{EVR}_i\geq0.95\right\}\)</span></td><td><code>k = np.argmax(cum &gt;= 0.95) + 1</code></td></tr>
-<tr><td><span class="math-formula">\(\hat X=ZW^{\mathsf T}+\mu\)</span></td><td><code>X_hat = Z @ vecs[:, :k].T + X.mean(0)</code></td></tr>
+<tr><td><span class="math-formula">\(X_c=X-\mu\)</span></td></tr>
+<tr><td><span class="math-formula">\(S=\frac{X_c^{\mathsf T}X_c}{n-1}\)</span><div class="formula-note">or</div></td></tr>
+<tr><td><span class="math-formula">\(Su=\lambda u\)</span></td></tr>
+<tr><td>Sort descending<div class="formula-only-equation"><span class="math-formula">\(\lambda_{\pi_1}\geq\lambda_{\pi_2}\geq\cdots\geq\lambda_{\pi_d}\)</span></div></td></tr>
+<tr><td><span class="math-formula">\(Z=X_cW\)</span></td></tr>
+<tr><td><span class="math-formula">\(\operatorname{EVR}_i=\frac{\lambda_i}{\sum_j\lambda_j}\)</span></td></tr>
+<tr><td><span class="math-formula">\(k=\min\left\{r:\sum_{i=1}^{r}\operatorname{EVR}_i\geq0.95\right\}\)</span></td></tr>
+<tr><td><span class="math-formula">\(\hat X=ZW^{\mathsf T}+\mu\)</span></td></tr>
 </tbody>
 </table></div>
 <h4>Lecture 11 · Regularization</h4>
-<div class="tablewrap"><table>
-<thead><tr><th>Formula</th><th>NumPy / pandas / sklearn</th></tr></thead>
+<div class="tablewrap"><table class="formula-reference-table">
+<thead><tr><th>Formula / quantity</th></tr></thead>
 <tbody>
-<tr><td><span class="math-formula">\(J_{\mathrm{Ridge}}=\operatorname{SSE}+\lambda\sum_{j=1}^{d}\beta_j^2\)</span></td><td><code>loss = np.sum(e**2) + lam*np.sum(beta[1:]**2)</code></td></tr>
-<tr><td><span class="math-formula">\(\beta_{\mathrm{Ridge}}=(X^{\mathsf T}X+\lambda I)^{-1}X^{\mathsf T}y\)</span></td><td><code>I=np.eye(d+1); I[0,0]=0; beta=np.linalg.inv(H.T@H + lam*I)@H.T@y</code></td></tr>
-<tr><td><span class="math-formula">\(\frac{\partial J_{\mathrm{Ridge}}}{\partial m}=\frac{2}{n}\sum_i(\hat{y}_i-y_i)x_i+2\lambda m\)</span></td><td><code>dm = (2/n)*np.sum(err*x) + 2*alpha*m</code></td></tr>
-<tr><td><span class="math-formula">\(J_{\mathrm{Lasso}}=\operatorname{SSE}+\lambda\sum_{j=1}^{d}|\beta_j|\)</span></td><td><code>loss = np.sum(e**2) + lam*np.sum(np.abs(beta[1:]))</code></td></tr>
-<tr><td>sklearn</td><td><code>Ridge(alpha=1.0), Lasso(alpha=0.1, max_iter=10000)</code></td></tr>
+<tr><td><span class="math-formula">\(J_{\mathrm{Ridge}}=\operatorname{SSE}+\lambda\sum_{j=1}^{d}\beta_j^2\)</span></td></tr>
+<tr><td><span class="math-formula">\(\beta_{\mathrm{Ridge}}=(X^{\mathsf T}X+\lambda I)^{-1}X^{\mathsf T}y\)</span></td></tr>
+<tr><td><span class="math-formula">\(\frac{\partial J_{\mathrm{Ridge}}}{\partial m}=\frac{2}{n}\sum_i(\hat{y}_i-y_i)x_i+2\lambda m\)</span></td></tr>
+<tr><td><span class="math-formula">\(J_{\mathrm{Lasso}}=\operatorname{SSE}+\lambda\sum_{j=1}^{d}|\beta_j|\)</span></td></tr>
+
 </tbody>
 </table></div>
 <h4>Lecture 12 · Time series</h4>
-<div class="tablewrap"><table>
-<thead><tr><th>Formula</th><th>NumPy / pandas / sklearn</th></tr></thead>
+<div class="tablewrap"><table class="formula-reference-table">
+<thead><tr><th>Formula / quantity</th></tr></thead>
 <tbody>
-<tr><td><span class="math-formula">\(\Delta y_t=y_t-y_{t-1}\)</span></td><td><code>s.diff().dropna()</code></td></tr>
-<tr><td><span class="math-formula">\(y_{t-k}=\text{the value of the series at lag }k\)</span></td><td><code>s.shift(k)</code></td></tr>
-<tr><td><span class="math-formula">\(\rho_k=\frac{\sum_{t=k+1}^{N}(y_t-\bar{y})(y_{t-k}-\bar{y})}{\sum_{t=1}^{N}(y_t-\bar{y})^2}\)</span></td><td><code>np.sum((y[k:]-y.mean())*(y[:-k]-y.mean())) / np.sum((y-y.mean())**2)</code></td></tr>
-<tr><td><span class="math-formula">\(\hat{y}_t=c+\sum_{i=1}^{p}\phi_i y_{t-i}\)</span></td><td><code>y_hat = c + phi1*y1 + phi2*y2</code></td></tr>
-<tr><td><span class="math-formula">\(\hat{y}_t=c+\varepsilon_t+\sum_{i=1}^{q}\theta_i\varepsilon_{t-i}\)</span></td><td><code>y_hat = c + th1*e1 + th2*e2</code></td></tr>
-<tr><td>Chronological split</td><td><code>cut=int(len(s)*0.8); train, test = s[:cut], s[cut:]</code></td></tr>
-<tr><td><span class="math-formula">\(\text{Trend variance share}=100\frac{\operatorname{Var}(\text{trend})}{\operatorname{Var}(\text{series})}\)</span></td><td><code>100*res.trend.dropna().var()/series.var()</code></td></tr>
+<tr><td><span class="math-formula">\(\Delta y_t=y_t-y_{t-1}\)</span></td></tr>
+<tr><td><span class="math-formula">\(y_{t-k}=\text{the value of the series at lag }k\)</span></td></tr>
+<tr><td><span class="math-formula">\(\rho_k=\frac{\sum_{t=k+1}^{N}(y_t-\bar{y})(y_{t-k}-\bar{y})}{\sum_{t=1}^{N}(y_t-\bar{y})^2}\)</span></td></tr>
+<tr><td><span class="math-formula">\(\hat{y}_t=c+\sum_{i=1}^{p}\phi_i y_{t-i}\)</span></td></tr>
+<tr><td><span class="math-formula">\(\hat{y}_t=c+\varepsilon_t+\sum_{i=1}^{q}\theta_i\varepsilon_{t-i}\)</span></td></tr>
+<tr><td>Chronological split<div class="formula-only-equation"><span class="math-formula">\(t_{cut}=\lfloor0.8N\rfloor,\quad Train=\{1,\ldots,t_{cut}\},\quad Test=\{t_{cut}+1,\ldots,N\}\)</span></div></td></tr>
+<tr><td><span class="math-formula">\(\text{Trend variance share}=100\frac{\operatorname{Var}(\text{trend})}{\operatorname{Var}(\text{series})}\)</span></td></tr>
 </tbody>
 </table></div>
 <h4>Lectures 13–14 · Logistic regression and multiclass</h4>
-<div class="tablewrap"><table>
-<thead><tr><th>Formula</th><th>NumPy / pandas / sklearn</th></tr></thead>
+<div class="tablewrap"><table class="formula-reference-table">
+<thead><tr><th>Formula / quantity</th></tr></thead>
 <tbody>
-<tr><td><span class="math-formula">\(\sigma(z)=\frac{1}{1+e^{-z}}\)</span></td><td><code>1 / (1 + np.exp(-z))</code></td></tr>
-<tr><td><span class="math-formula">\(\hat{p}=\sigma(X\beta)\)</span></td><td><code>p = sigmoid(H @ beta)</code></td></tr>
-<tr><td><span class="math-formula">\(\operatorname{BCE}=-\frac{1}{n}\sum_i[y_i\ln\hat{p}_i+(1-y_i)\ln(1-\hat{p}_i)]\)</span></td><td><code>-np.mean(y*np.log(p) + (1-y)*np.log(1-p))</code></td></tr>
-<tr><td><span class="math-formula">\(\nabla J=\frac{1}{n}X^{\mathsf T}(\hat{p}-y)\)</span></td><td><code>grad = H.T @ (p - y) / len(y)</code></td></tr>
-<tr><td><span class="math-formula">\(p_k=\frac{e^{z_k}}{\sum_j e^{z_j}}\)</span></td><td><code>E=np.exp(Z-Z.max(1,keepdims=True)); P=E/E.sum(1,keepdims=True)</code></td></tr>
-<tr><td><span class="math-formula">\(\operatorname{CE}=-\frac{1}{n}\sum_i\ln P_{i,y_i}\)</span></td><td><code>-np.mean(np.log(P[np.arange(n), y]))</code></td></tr>
-<tr><td><span class="math-formula">\(\operatorname{odds}=\frac{p}{1-p},\quad\operatorname{logit}(p)=\ln\frac{p}{1-p}\)</span></td><td><code>p/(1-p); np.log(p/(1-p))</code></td></tr>
-<tr><td><span class="math-formula">\(\hat{y}=\mathbb{1}[p\geq0.5]\quad\text{or}\quad\hat{y}=\arg\max_k p_k\)</span></td><td><code>(p &gt;= 0.5).astype(int)</code>  /  <code>np.argmax(P, axis=1)</code></td></tr>
+<tr><td><span class="math-formula">\(\sigma(z)=\frac{1}{1+e^{-z}}\)</span></td></tr>
+<tr><td><span class="math-formula">\(\hat{p}=\sigma(X\beta)\)</span></td></tr>
+<tr><td><span class="math-formula">\(\operatorname{BCE}=-\frac{1}{n}\sum_i[y_i\ln\hat{p}_i+(1-y_i)\ln(1-\hat{p}_i)]\)</span></td></tr>
+<tr><td><span class="math-formula">\(\nabla J=\frac{1}{n}X^{\mathsf T}(\hat{p}-y)\)</span></td></tr>
+<tr><td><span class="math-formula">\(p_k=\frac{e^{z_k}}{\sum_j e^{z_j}}\)</span></td></tr>
+<tr><td><span class="math-formula">\(\operatorname{CE}=-\frac{1}{n}\sum_i\ln P_{i,y_i}\)</span></td></tr>
+<tr><td><span class="math-formula">\(\operatorname{odds}=\frac{p}{1-p},\quad\operatorname{logit}(p)=\ln\frac{p}{1-p}\)</span></td></tr>
+<tr><td><span class="math-formula">\(\hat{y}=\mathbb{1}[p\geq0.5]\quad\text{or}\quad\hat{y}=\arg\max_k p_k\)</span><div class="formula-note">/</div></td></tr>
 </tbody>
 </table></div>
 <h3>Additional formulas · Lectures 14–21</h3><p>Formula entries follow the lecture notes and worksheets. Worksheet 21 introduces GMM conceptually but does not state an explicit GMM equation.</p><h4>Lecture 14 · GD Logistic & Multiclass</h4><div class="tablewrap"><table><thead><tr><th>Quantity</th><th>Formula / rule</th><th>Use / interpretation</th></tr></thead><tbody><tr><td>Logistic score and probability</td><td><span class="math-formula">\(z_i=\mathbf{x}_i^{\mathsf T}\beta,\quad\hat p_i=\sigma(z_i)=\frac{1}{1+e^{-z_i}}\)</span></td><td>Map the linear score z to a class-1 probability.</td></tr><tr><td>Binary cross-entropy</td><td><span class="math-formula">\(J(\beta)=-\frac{1}{n}\sum_{i=1}^{n}[y_i\ln\hat p_i+(1-y_i)\ln(1-\hat p_i)]\)</span></td><td>Average negative log-likelihood for binary labels.</td></tr><tr><td>BCE gradient</td><td><span class="math-formula">\(\nabla_{\beta}J(\beta)=\frac{1}{n}X^{\mathsf T}(\hat p-y)\)</span></td><td>Gradient used by batch gradient descent.</td></tr><tr><td>Gradient update</td><td><span class="math-formula">\(\beta\leftarrow\beta-\alpha\nabla_{\beta}J(\beta)\)</span></td><td>Move parameters opposite the loss gradient.</td></tr><tr><td>L2-regularized objective</td><td><span class="math-formula">\(J_{\mathrm{reg}}=\mathrm{BCE}+\frac{\lambda}{2n}\sum_{j=1}^{d}\beta_j^2\)</span></td><td>The worksheet excludes the intercept from this penalty.</td></tr><tr><td>Softmax probability</td><td><span class="math-formula">\(p_k=\frac{e^{z_k}}{\sum_{j=1}^{K}e^{z_j}}\)</span></td><td>Normalize the K class scores into probabilities.</td></tr><tr><td>Categorical cross-entropy</td><td><span class="math-formula">\(L=-\sum_{k=1}^{K}y_k\ln p_k=-\ln p_{\mathrm{true\ class}}\)</span></td><td>With one-hot labels, only the true-class term remains.</td></tr></tbody></table></div><h4>Lecture 15 · Coding From Scratch</h4><div class="tablewrap"><table><thead><tr><th>Quantity</th><th>Formula / rule</th><th>Use / interpretation</th></tr></thead><tbody><tr><td>Standardization and covariance</td><td><span class="math-formula">\(X_s=\operatorname{standardize}(X),\quad S=\operatorname{Cov}(X_s)\)</span></td><td>Standardize features before computing their covariance.</td></tr><tr><td>Eigenvalue equation</td><td><span class="math-formula">\(Su=\lambda u\)</span></td><td>Eigenvectors give component directions; eigenvalues give their variance.</td></tr><tr><td>PCA projection</td><td><span class="math-formula">\(Z=X_sW\)</span></td><td>W contains the selected top-k eigenvectors as columns.</td></tr><tr><td>Explained variance ratio</td><td><span class="math-formula">\(\operatorname{EVR}_j=\frac{\lambda_j}{\sum_r\lambda_r}\)</span></td><td>Fraction of total variance represented by component j.</td></tr><tr><td>First difference</td><td><span class="math-formula">\(\Delta y_t=y_t-y_{t-1}\)</span></td><td>Differencing used to remove the trend in the worksheet example.</td></tr><tr><td>Worksheet ARIMA example</td><td><span class="math-formula">\(\operatorname{ARIMA}(p,d,q)=\operatorname{ARIMA}(1,1,1)\)</span></td><td>The example uses one difference and one AR and MA term.</td></tr></tbody></table></div><h4>Worksheet 16 · Decision Trees and CART</h4><div class="tablewrap"><table><thead><tr><th>Quantity</th><th>Formula / rule</th><th>Use / interpretation</th></tr></thead><tbody><tr><td>Gini impurity</td><td><span class="math-formula">\(G(D)=1-\sum_{k=1}^{K}p_k^2\)</span></td><td>p_k is the class-k proportion at node D.</td></tr><tr><td>Weighted child Gini</td><td><span class="math-formula">\(J_G=\frac{n_Y}{n}G(D_Y)+\frac{n_N}{n}G(D_N)\)</span></td><td>Score a binary split, weighted by child sizes.</td></tr><tr><td>Gini decrease</td><td><span class="math-formula">\(\Delta G=G(D)-J_G\)</span></td><td>A larger decrease indicates a stronger impurity reduction.</td></tr><tr><td>Regression-node MSE</td><td><span class="math-formula">\(\operatorname{MSE}(D)=\frac{1}{n}\sum_{i=1}^{n}(y_i-\bar y_D)^2\)</span></td><td>The leaf prediction is the mean target ar y_D.</td></tr><tr><td>Weighted child MSE</td><td><span class="math-formula">\(J_{\mathrm{MSE}}=\frac{n_Y}{n}\operatorname{MSE}(D_Y)+\frac{n_N}{n}\operatorname{MSE}(D_N)\)</span></td><td>Choose the split with the smallest weighted child score.</td></tr></tbody></table></div><h4>Worksheet 17 · Entropy, Information Gain and Pruning</h4><div class="tablewrap"><table><thead><tr><th>Quantity</th><th>Formula / rule</th><th>Use / interpretation</th></tr></thead><tbody><tr><td>Entropy</td><td><span class="math-formula">\(H(D)=-\sum_{k=1}^{K}p_k\log_2p_k\)</span></td><td>A pure node has zero entropy; a zero-probability term contributes zero.</td></tr><tr><td>Weighted entropy after split</td><td><span class="math-formula">\(H_{\mathrm{after}}(D,A)=\sum_v\frac{|D_v|}{|D|}H(D_v)\)</span></td><td>Child entropy averaged by child size.</td></tr><tr><td>Information gain</td><td><span class="math-formula">\(\operatorname{IG}(D,A)=H(D)-H_{\mathrm{after}}(D,A)\)</span></td><td>ID3 chooses the attribute with the largest gain.</td></tr><tr><td>Cost-complexity score</td><td><span class="math-formula">\(\operatorname{Cost}(T)=R(T)+\alpha L(T)\)</span></td><td>R(T) is training score and L(T) is number of leaves.</td></tr><tr><td>Effective pruning value</td><td><span class="math-formula">\(\alpha_{\mathrm{eff}}=\frac{\text{score after branch-to-leaf replacement}-\text{current branch score}}{\text{current leaves}-1}\)</span></td><td>The worksheet removes the branch with the smallest effective value first.</td></tr></tbody></table></div><h4>Worksheet 18 · Ensemble Learning</h4><div class="tablewrap"><table><thead><tr><th>Quantity</th><th>Formula / rule</th><th>Use / interpretation</th></tr></thead><tbody><tr><td>Probability average</td><td><span class="math-formula">\(\bar p_k=\frac{1}{M}\sum_{m=1}^{M}p_{m,k}\)</span></td><td>Average each model’s probability for class k, then choose the largest.</td></tr><tr><td>Majority vote</td><td><span class="math-formula">\(\hat y=\operatorname{mode}(\hat y_1,\ldots,\hat y_M)\)</span></td><td>Select the most frequently predicted class.</td></tr><tr><td>Bagging regression prediction</td><td><span class="math-formula">\(\hat y(x)=\frac{1}{M}\sum_{m=1}^{M}\hat y_m(x)\)</span></td><td>Average member predictions for regression.</td></tr><tr><td>Out-of-bag accuracy</td><td><span class="math-formula">\(\operatorname{OOB\ accuracy}=\frac{\text{correct OOB predictions}}{\text{rows with an OOB prediction}}\)</span></td><td>The worksheet example gives 4/5=80%.</td></tr></tbody></table></div><h4>Worksheet 19 · Gradient Boosting</h4><div class="tablewrap"><table><thead><tr><th>Quantity</th><th>Formula / rule</th><th>Use / interpretation</th></tr></thead><tbody><tr><td>Additive update</td><td><span class="math-formula">\(F_m(x)=F_{m-1}(x)+\alpha T_m(x)\)</span></td><td>Add a tree correction scaled by the learning rate α.</td></tr><tr><td>Ensemble after M rounds</td><td><span class="math-formula">\(F_M(x)=F_0(x)+\alpha\sum_{m=1}^{M}T_m(x)\)</span></td><td>Accumulate the tree corrections.</td></tr><tr><td>Squared-error residual</td><td><span class="math-formula">\(r_i=y_i-F(x_i)=-\frac{\partial L_i}{\partial F},\quad L_i=\frac{1}{2}(y_i-F(x_i))^2\)</span></td><td>The negative gradient is the residual fitted by the next tree.</td></tr><tr><td>Binary-class probability</td><td><span class="math-formula">\(p(x)=\sigma(F(x))=\frac{1}{1+e^{-F(x)}}\)</span></td><td>F is a log-odds score; sigmoid converts it to a probability.</td></tr><tr><td>BCE score derivative</td><td><span class="math-formula">\(\frac{\partial L}{\partial F}=p-y,\quad r=y-p\)</span></td><td>The signed pseudo-residual is the negative gradient.</td></tr><tr><td>Newton leaf correction</td><td><span class="math-formula">\(\gamma_j=\frac{\sum_{i\in R_j}(y_i-p_i)}{\sum_{i\in R_j}p_i(1-p_i)}\)</span></td><td>Uses current probabilities in leaf R_j to scale the correction.</td></tr><tr><td>Updated score</td><td><span class="math-formula">\(F_{\mathrm{new}}(x)=F_{\mathrm{old}}(x)+\alpha\gamma_j\)</span></td><td>Apply the learning-rate-scaled leaf correction.</td></tr></tbody></table></div><h3>Worksheet 20 · K-Means Clustering</h3>
@@ -2187,9 +2218,9 @@ soft = <span class="cl">LogisticRegression</span>(multi_class=<span class="str">
 <div class="callout callout-tip"><strong>Good luc!<svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><path d="M13 3 5 14h6l-1 7 8-11h-6z"></path></svg></strong> Work through every solved numerical by hand once, then hit every unsolved/MCQ block until your score at the top reads "all correct." That's the whole prep.</div>
 <hr class="divider"/>
 </div>
-</section>
-<div class="footer">AML EndSem Dashboard · Lectures 1–21 + Advanced ML Worksheets 16–21 · Good luck! <svg aria-hidden="true" class="ic" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="1em"><path d="M13 3 5 14h6l-1 7 8-11h-6z"></path></svg></div>
-</main><div id="hub" class="hub" hidden><div class="hub-top"><button class="btn primary" id="hubBack"><svg class="ic back" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg> Back to notes</button><div class="seg"><button class="tab active" data-hm="q">Quizzes (MCQs)</button><button class="tab" data-hm="n">Numericals</button></div></div>
+</section></main>
+<div id="hub" class="hub" hidden>
+<div class="hub-top"><button class="btn" id="hubBack" type="button"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg> Back to notes</button><div class="seg"><button class="tab active" data-hm="q" type="button">Quizzes</button><button class="tab" data-hm="n" type="button">Numericals</button></div></div>
 <div id="hubQ"><p class="hub-lead">Every MCQ, grouped by topic and subtopic. Each question appears once.</p><div class="hub-cards"><button class="hcard" data-t="lifecycle"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg></span><b>ML Lifecycle</b><span class="meta">4 questions</span><span class="subs">Concept MCQs · Numerical MCQs</span></button><button class="hcard" data-t="slr"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>SLR (OLS)</b><span class="meta">4 questions</span><span class="subs">Numerical MCQs · Concept MCQs · Code MCQs</span></button><button class="hcard" data-t="mlr"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-9 5 9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><b>MLR (OLS)</b><span class="meta">4 questions</span><span class="subs">Concept MCQs · Numerical MCQs</span></button><button class="hcard" data-t="bgd"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 19 6-11 4 7 3-4 5 8z"/></svg></span><b>Batch GD</b><span class="meta">4 questions</span><span class="subs">Concept MCQs · Code MCQs</span></button><button class="hcard" data-t="sgd"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h4v4M4 20 20 4M20 16v4h-4M4 4l5 5M15 15l5 5"/></svg></span><b>SGD &amp; Mini-Batch</b><span class="meta">4 questions</span><span class="subs">Numerical MCQs · Concept MCQs</span></button><button class="hcard" data-t="metrics"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg></span><b>Metrics</b><span class="meta">4 questions</span><span class="subs">Concept MCQs · Numerical MCQs · Code MCQs</span></button><button class="hcard" data-t="poly"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-8 6-8 9 0s6 8 9 0"/></svg></span><b>Polynomial &amp; Assumptions</b><span class="meta">4 questions</span><span class="subs">Concept MCQs</span></button><button class="hcard" data-t="biasvar"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M5 8h14"/><path d="m5 8-3 7a3 3 0 0 0 6 0zM19 8l-3 7a3 3 0 0 0 6 0z"/></svg></span><b>Bias-Variance</b><span class="meta">4 questions</span><span class="subs">Concept MCQs</span></button><button class="hcard" data-t="featsel"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span><b>Feature Selection</b><span class="meta">4 questions</span><span class="subs">Concept MCQs · Numerical MCQs</span></button><button class="hcard" data-t="pca"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><b>PCA</b><span class="meta">12 questions</span><span class="subs">Concept MCQs · Numerical MCQs · Code MCQs</span></button><button class="hcard" data-t="reg"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v8a7 7 0 0 0 14 0V3h-4v8a3 3 0 0 1-6 0V3z"/><path d="M5 7h4M15 7h4"/></svg></span><b>Regularization</b><span class="meta">14 questions</span><span class="subs">Concept MCQs · Numerical MCQs · Code MCQs</span></button><button class="hcard" data-t="ts"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Time Series</b><span class="meta">14 questions</span><span class="subs">Concept MCQs · Numerical MCQs · Code MCQs</span></button><button class="hcard" data-t="logit"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5H6l6 7-6 7h12"/></svg></span><b>MLE &amp; Logistic</b><span class="meta">14 questions</span><span class="subs">Concept MCQs · Code MCQs</span></button><button class="hcard" data-t="gdlog"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span><b>GD Logistic &amp; Multiclass</b><span class="meta">14 questions</span><span class="subs">Concept MCQs · Code MCQs</span></button></div><div class="chips" id="qTop"><button class="chip on" data-t="all">All topics</button><button class="chip" data-t="lifecycle">Lifecycle <i>4</i></button><button class="chip" data-t="slr">SLR <i>4</i></button><button class="chip" data-t="mlr">MLR <i>4</i></button><button class="chip" data-t="bgd">Batch GD <i>4</i></button><button class="chip" data-t="sgd">SGD <i>4</i></button><button class="chip" data-t="metrics">Metrics <i>4</i></button><button class="chip" data-t="poly">Poly <i>4</i></button><button class="chip" data-t="biasvar">Bias-Var <i>4</i></button><button class="chip" data-t="featsel">Features <i>4</i></button><button class="chip" data-t="pca">PCA <i>12</i></button><button class="chip" data-t="reg">Regular. <i>14</i></button><button class="chip" data-t="ts">Time Ser. <i>14</i></button><button class="chip" data-t="logit">Logistic <i>14</i></button><button class="chip" data-t="gdlog">GD Logit <i>14</i></button></div><div class="chips" id="qSub"></div><div class="hub-set" data-topic="lifecycle" data-sub="Concept MCQs"><div class="set-head"><h3>ML Lifecycle <span>/ Concept MCQs</span></h3><span class="badge">3 questions</span></div><div class="mcq-block" data-correct="1" data-qk="q0">
 <div class="mcq-q">Q1. Which paradigm best describes: "an autonomous drone that gets penalized for crashing and rewarded for stability, with no labelled dataset"?</div>
 <div class="mcq-options">
@@ -3647,7 +3678,7 @@ function showSec(id,noScroll){if(!document.getElementById(id)||secs.map(function
   hub.hidden=true;mainEl.hidden=false;$('#hubBtn').lastChild.textContent=' Practice Hub';
   secs.forEach(function(s){s.classList.toggle('on',s.id===id);});
   $$('.nav-pill').forEach(function(p){p.classList.toggle('active',p.dataset.sec===id);});
-  if(!noScroll)window.scrollTo(0,0);try{history.replaceState(null,'','#'+id);}catch(e){}measure();}
+  if(!noScroll)window.scrollTo({left:0,top:0});if(id==='formulasheet')document.querySelectorAll('#formulasheet .tablewrap').forEach(function(w){w.scrollLeft=0;});try{history.replaceState(null,'','#'+id);}catch(e){}measure();}
 function showHub(mode){hub.hidden=false;mainEl.hidden=true;$('#hubBtn').lastChild.textContent=' Back to notes';
   $$('.nav-pill').forEach(function(p){p.classList.remove('active');});setMode(mode||curMode);window.scrollTo(0,0);measure();}
 var lastSec=secs[0].id;
