@@ -24,7 +24,9 @@
     [hidden]:not([hidden=until-found i]) {
       display: none !important
     }
-  .home-dashboard-link{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;color:#fff;background:#2C2C2C;border:1px solid #2C2C2C;border-radius:2px;text-decoration:none;font-size:13px;white-space:nowrap}.home-dashboard-link:hover{color:#151515;background:#FFBB1E;border-color:#FFBB1E}.home-dashboard-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+  .home-dashboard-link{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;color:#fff;background:#2C2C2C;border:1px solid #2C2C2C;border-radius:2px;text-decoration:none;font-size:13px;white-space:nowrap}.home-dashboard-link:hover{color:#151515;background:#FFBB1E;border-color:#FFBB1E}.home-dashboard-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      .mock-main{max-width:1320px;margin:24px auto;padding:0 22px 48px}.mock-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.mock-heading h2{margin:0 0 5px;font-size:clamp(24px,3vw,32px)}.mock-heading p{margin:0;color:#656565}.mock-set-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 14px;border-bottom:1px solid #E3DCC6}.mock-set-tabs .active{background:#2C2C2C;color:#fff}.mock-summary{padding:10px 12px;margin:12px 0;background:#EEE8D4;border:1px solid #E3DCC6;font-weight:650}.mock-block{margin:18px 0 24px;padding:18px;background:#fff;border:1px solid #E3DCC6;border-radius:3px}.mock-block h3{margin:0 0 14px;font-size:21px}.mock-directions{color:#575757;margin:-6px 0 14px}.mock-q{padding:14px 0;border-top:1px solid #E3DCC6}.mock-q-title{font-weight:650;margin-bottom:9px}.mock-topic{display:inline-block;margin-left:7px;padding:2px 7px;background:#EEE8D4;color:#555;font-size:12px;font-weight:500}.mock-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px}.mock-options label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid #E3DCC6;cursor:pointer}.mock-options label:has(input:checked){background:#FFF3D6;border-color:#FFBB1E}.mock-options input{margin-top:3px;accent-color:#2C2C2C}.mock-feedback,.mock-answer{margin:8px 0 0;padding:9px 10px;background:#F4F0E5;border:1px solid #E3DCC6}.mock-answer[hidden]{display:none}.mock-numerical input{width:min(100%,420px);padding:9px 10px;border:1px solid #D9D2BF;font:inherit}.mock-match-row{display:grid;grid-template-columns:minmax(160px,1fr) minmax(240px,2fr);gap:12px;align-items:center;margin:8px 0}.mock-match-row select{width:100%;padding:8px;border:1px solid #D9D2BF;background:#fff;font:inherit}.mock-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}.mock-write{width:100%;min-height:100px;margin-top:8px;padding:10px;border:1px solid #D9D2BF;font:inherit;resize:vertical}.mock-score{font-weight:700}.mock-q.correct .mock-q-title{color:#21643c}.mock-q.incorrect .mock-q-title{color:#983b32}.mock-or{padding:10px;text-align:center}.mock-guide{margin-top:8px}@media(max-width:650px){.mock-main{padding:0 12px 32px;margin:16px auto}.mock-options{grid-template-columns:1fr}.mock-match-row{grid-template-columns:1fr;gap:5px}.mock-block{padding:13px}}@media print{header,.nav-bar,.mock-set-tabs,.mock-actions,.mock-heading button{display:none!important}.mock-main{max-width:none;margin:0;padding:0}.mock-answer{display:block!important}}
+</style>
 </head>
 
 <body>
@@ -1910,13 +1912,13 @@
           <div class="hero-sub"></div>
         </div>
         <div class="hero-right"><a class="home-dashboard-link" href="../index.html" aria-label="Back to main dashboard" title="Back to main dashboard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9m-9 11v-7h4v7"/></svg><span>Home</span></a>
-          <div class="lec-prog-display" id="lecProgDisplay" title="Lectures completed out of 23">Completed: 0/23</div>
+          <div class="lec-prog-display" id="lecProgDisplay" title="Completed lectures and completion percentage">Completed: 0/27 · 0%</div>
           <div class="score-display" id="scoreDisplay">MCQ answered: 0/0 · correct: 0</div>
           <div class="search-bar"><svg class="i">
               <use href="#i-search" />
             </svg><input type="text" id="searchInput" placeholder="Search notes, code, MCQs..." autocomplete="off">
             <div id="sres" hidden></div>
-          </div><button class="btn primary" id="mapBtn">Topic Map</button><button class="btn primary"
+          </div><button class="btn primary" id="mapBtn">Topic Map</button><button class="btn primary" id="mockBtn">Mock Tests</button><button class="btn primary"
             id="hubBtn">Practice Hub</button><button class="btn primary" id="backBtn" hidden>Back to
             notes</button><button class="btn" id="resetBtn">Reset quiz</button>
         </div>
@@ -13926,6 +13928,11 @@ total = s0 + s1 + s2 + s3;</pre>
         <div id="nSets"></div>
       </div>
     </main>
+      <main class="main mock-main" id="mockTests" hidden>
+        <div class="mock-heading"><div><h2>MCA Endsem · Mock Tests</h2><p>Three 100-mark papers · Objective 40 · Coding 20 (choose one option) · Subjective 40</p></div><button class="btn" id="printMockBtn" type="button">Print paper</button></div>
+        <div class="mock-set-tabs" role="tablist" aria-label="Mock test sets"></div>
+        <div class="mock-summary" id="mockSummary"></div><div id="mockPaper"></div>
+      </main>
     <script>
       mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { primaryColor: '#EEE8D4', primaryTextColor: '#151515', primaryBorderColor: '#2C2C2C', lineColor: '#2C2C2C', secondaryColor: '#FFBB1E', tertiaryColor: '#FDF8EC', background: '#FDF8EC', fontFamily: 'Inter Tight' } });
       function toggleSection(header) { header.parentElement.classList.toggle("collapsed"); }
@@ -14025,7 +14032,7 @@ total = s0 + s1 + s2 + s3;</pre>
           const doneCount = doneList.length;
           const totalLectures = LEC.length; // Lecture-tracked topics (reference sheets excluded)
           const progEl = $('#lecProgDisplay');
-          if (progEl) progEl.textContent = `Completed: ${doneCount}/${totalLectures}`;
+          if (progEl) progEl.textContent = `Completed: ${doneCount}/${totalLectures} · ${Math.round(doneCount * 100 / totalLectures)}%`;
           $$('.lec-check-btn').forEach(btn => {
             const id = btn.dataset.id;
             const isDone = isLectureDone(id);
@@ -14070,7 +14077,7 @@ total = s0 + s1 + s2 + s3;</pre>
         const st = $('#stick'), mm = () => document.documentElement.style.setProperty('--stickyH', st.offsetHeight + 'px');
         mm(); addEventListener('resize', mm); if (window.ResizeObserver) new ResizeObserver(mm).observe(st);
         const rm = root => { if (!window.mermaid || !root) return; const n = $$('.mermaid:not([data-processed])', root).filter(e => e.offsetParent); if (n.length) try { mermaid.run({ nodes: n }).catch(() => { }) } catch (e) { } };
-        const setView = v => { $('#scoreDisplay').hidden = v !== 'hub'; $('#resetBtn').hidden = v !== 'hub'; $('.prog').hidden = v !== 'hub'; $('#notesMain').hidden = v !== 'notes'; $('#hub').hidden = v !== 'hub'; $('#map').hidden = v !== 'map'; $('#hubBtn').hidden = v === 'hub'; $('#mapBtn').hidden = v === 'map'; $('#backBtn').hidden = v === 'notes'; mm() };
+        const setView = v => { $('#scoreDisplay').hidden = v !== 'hub'; $('#resetBtn').hidden = v !== 'hub'; $('.prog').hidden = v !== 'hub'; $('#notesMain').hidden = v !== 'notes'; $('#hub').hidden = v !== 'hub'; $('#map').hidden = v !== 'map'; $('#mockTests').hidden = v !== 'mock'; $('#hubBtn').hidden = v === 'hub'; $('#mapBtn').hidden = v === 'map'; $('#mockBtn').hidden = v === 'mock'; $('#backBtn').hidden = v === 'notes'; mm() };
         function go(id, keep) {
           if (id === 'mcqs') { hub('Q', 'mcqs'); return } if (!S[id]) return; last = id; setView('notes'); secs.forEach(x => x.hidden = x.id !== id);
           $$('.nav-pill').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id)); rm(S[id]); if (!keep) scrollTo(0, 0)
@@ -14168,10 +14175,11 @@ total = s0 + s1 + s2 + s3;</pre>
           box.oninput = () => { const q = box.value.trim().toLowerCase(); let n = 0; T.forEach(t => { const m = !q || t.dataset.q.includes(q); t.hidden = !m; if (m) n++ }); $$('.tm-group', body).forEach(g => g.hidden = !$$('.tm-topic', g).some(t => !t.hidden)); $('#mapNone').hidden = !!n };
           $('#mapEx').onclick = () => T.forEach(t => { if (!t.hidden) t.open = true }); $('#mapCo').onclick = () => T.forEach(t => t.open = false)
         }
-        buildMap(); $('#mapBtn').onclick = () => { setView('map'); scrollTo(0, 0) };
+        window.openMcaMockTests=()=>{setView('mock');scrollTo(0,0)}; buildMap(); $('#mapBtn').onclick = () => { setView('map'); scrollTo(0, 0) };
         upd(); render(); const h0 = location.hash.slice(1); go(S[h0] && !S[h0].dataset.moved ? h0 : 'boolean', 1);
       })();
     </script>
+    <script src="mock-tests.js"></script>
   </body>
 
   </html>
