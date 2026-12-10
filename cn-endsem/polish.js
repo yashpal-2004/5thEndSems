@@ -423,6 +423,11 @@
         link.appendChild(badge);
       } else if (!done && badge) badge.remove();
     });
+    $$('.recommended-study-order-list a[href^="#lec"]', document).forEach(link => {
+      const lectureId = link.getAttribute('href').slice(1);
+      link.classList.toggle('study-order-done', !!completedTopics[lectureId]);
+      link.setAttribute('aria-label', `${link.textContent.trim()}${completedTopics[lectureId] ? ', completed' : ''}`);
+    });
     $$('.topic-done-button').forEach(button => {
       const done = !!completedTopics[button.dataset.topicId];
       button.classList.toggle('done', done);
