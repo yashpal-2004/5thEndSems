@@ -493,13 +493,21 @@
   topicMap.innerHTML = '<div class="tm-head"><h2>Topic Map</h2><span class="tm-sub">All 24 lectures grouped by course sequence. Expand a lecture to review its concepts or open it.</span></div><div class="tm-flow"><h3>Course progression</h3><div class="tm-steps">01–08 Foundations &amp; applications → 09–17 Transport, addressing &amp; routing → 18–24 Routing, security &amp; cloud</div></div><div class="tm-tools"><input type="search" class="cn-map-search" placeholder="Filter lectures or concepts" aria-label="Filter topic map"><button class="btn" type="button" data-map-expand>Expand all</button><button class="btn" type="button" data-map-collapse>Collapse all</button></div><div class="cn-map-list"></div><p class="tm-empty cn-map-empty" hidden>No matching lectures.</p>';
   main.parentNode.insertBefore(topicMap, main);
   const mapList = $('.cn-map-list', topicMap), mapSearch = $('.cn-map-search', topicMap);
+  const mapUnits = [
+    {start:0,end:4,name:'Unit 1 · Internet foundations',detail:'Internet structure, core concepts, layering and network devices'},
+    {start:4,end:8,name:'Unit 2 · Application layer',detail:'HTTP, security, email, content delivery and DNS'},
+    {start:8,end:12,name:'Unit 3 · Transport layer',detail:'Transport services, reliable delivery, congestion and load balancing'},
+    {start:12,end:17,name:'Unit 4 · Network layer',detail:'IP addressing, subnetting, NAT, ICMP and routing'},
+    {start:17,end:24,name:'Unit 5 · Routing, security and cloud',detail:'Routing protocols, network security, physical networks and cloud connectivity'}
+  ];
+  const unitContainers = mapUnits.map(unit=>{const el=document.createElement('section');el.className='cn-map-unit';el.dataset.start=unit.start;el.dataset.end=unit.end;el.innerHTML=`<header><span class="tm-ltr">${mapUnits.indexOf(unit)+1}</span><div><h3>${unit.name}</h3><p>${unit.detail}</p></div><span class="tm-cnt">${unit.end-unit.start} lectures</span></header><div class="tm-topics"></div>`;mapList.appendChild(el);return el;});
   lectures.forEach((section, index) => {
     const title = $('.section-title', section)?.textContent.trim().replace(/\s+/g, ' ') || `Lecture ${index + 1}`;
     const topics = $$('.section-body h3, .section-body h4', section).map(h=>h.textContent.trim()).filter(Boolean).slice(0,14);
     const card = document.createElement('details'); card.className = 'tm-topic'; card.dataset.topicId=section.id; card.dataset.search = (title+' '+topics.join(' ')).toLowerCase();
     card.innerHTML = `<summary><span class="tm-no">${String(index + 1).padStart(2, '0')}</span><span class="tm-tt"><b>${title.replace(/</g,'&lt;')}</b><small>${topics.slice(0,3).join(' · ')}</small></span><span class="tm-chips"><span class="tm-chip">${topics.length} concepts</span></span></summary><div class="tm-inner"><h4>Topics covered</h4><ul>${topics.map(t=>`<li>${t.replace(/</g,'&lt;')}</li>`).join('')}</ul><button class="btn primary" type="button">Open lecture</button></div>`;
     $('button', card).onclick = () => { topicMap.hidden=true; openSection(section.id, true); };
-    mapList.appendChild(card);
+    unitContainers.find(u=>index>=Number(u.dataset.start)&&index<Number(u.dataset.end)).querySelector('.tm-topics').appendChild(card);
   });
   mapSearch.addEventListener('input', () => { const q=mapSearch.value.trim().toLowerCase(); let shown=0; $$('.tm-topic',mapList).forEach(c=>{c.hidden=!!q&&!c.dataset.search.includes(q);if(!c.hidden)shown++});$('.cn-map-empty',topicMap).hidden=!!shown; });
   $('[data-map-expand]',topicMap).onclick=()=>$$('.tm-topic:not([hidden])',mapList).forEach(d=>d.open=true);
