@@ -240,6 +240,19 @@
     body.insertBefore(theory, switcher.nextSibling);
     body.insertBefore(code, theory.nextSibling);
     theory.appendChild(oldBar);
+    oldBar.hidden = true;
+    remaining.forEach((item, index) => {
+      item.target.classList.add('lecture-topic-section');
+      item.target.classList.remove('active');
+      const normalizedLabel = item.label.replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+      $$('.section-body h3, .section-body h4', item.target).forEach(existingHeading => {
+        if (existingHeading.textContent.replace(/\s+/g, ' ').trim().toLocaleLowerCase() === normalizedLabel) existingHeading.remove();
+      });
+      const heading = document.createElement('h3');
+      heading.className = 'lecture-topic-heading';
+      heading.textContent = `${index + 1}. ${item.label}`;
+      item.target.prepend(heading);
+    });
     preExisting.forEach(node => {
       if (node === oldBar || node === switcher || node === theory || node === code) return;
       if (node.classList?.contains('tab-content') && moved.has(node)) return;
