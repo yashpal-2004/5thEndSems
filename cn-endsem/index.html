@@ -517,67 +517,28 @@
 <!-- ══════════ 0. EXAM BLUEPRINT ══════════ -->
 <div class="section" id="blueprint">
   <div class="section-header" onclick="toggleSection(this)">
-    <div class="section-title"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg></span> 0. Exam Blueprint <span class="section-tag">MIDSEM: Lectures 1-14 · 50% subjective</span></div>
+    <div class="section-title"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg></span> 0. Exam Blueprint <span class="section-tag">End-Term sample · 3 hours · 100 marks</span></div>
     <span class="chevron">▼</span>
   </div>
   <div class="section-body">
     <div class="callout callout-danger">
-      <strong><svg class="ico ico-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> MIDSEM FORMAT — scope is Lecture 1 to Lecture 14.</strong>
+      <strong><svg class="ico ico-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> END-TERM SAMPLE PAPER FORMAT — 3 hours · Maximum 100 marks · pen-and-paper.</strong>
+      <p>Scientific calculators are prohibited. Answer all questions in Sections A and B; in Section C, attempt exactly five of the six questions. Start each subjective answer on a fresh page, answer parts in order, include a clear labelled diagram, show intermediate working, and state additional assumptions.</p>
       <div class="table-wrap" style="margin-top:0.6rem">
       <table>
-        <thead><tr><th>Component</th><th>Count</th><th>Marks each</th><th>Where to prepare</th></tr></thead>
+        <thead><tr><th>Section</th><th>Format</th><th>Count and marks</th><th>Total</th></tr></thead>
         <tbody>
-          <tr><td><strong>MCQs</strong></td><td>10</td><td>2</td><td>Every lecture's MCQ tab + §10 MCQ Bank</td></tr>
-          <tr><td><strong>Comprehension MCQs</strong></td><td>5</td><td>2</td><td><strong>§18 Comprehension</strong></td></tr>
-          <tr><td><strong>Numericals</strong> — CIDR, subnet mask, fill in the blanks</td><td>5</td><td>2</td><td><strong>§15 Numericals Drill</strong> · L13 · L14</td></tr>
-          <tr><td><strong>Match the following</strong></td><td>5</td><td>2</td><td><strong>§17 Match the Following</strong></td></tr>
-          <tr><td><strong>Subjective</strong></td><td>3</td><td>10</td><td><strong>§11 Subjective Bank</strong></td></tr>
-          <tr><td><strong>Diagram drawing on sheet</strong> — TCP/TLS handshake, SYN-ACK, slow start etc.</td><td>2</td><td>5</td><td><strong>§16 Diagram Drill</strong></td></tr>
+          <tr><td><strong>A · Multiple choice</strong></td><td>Answer all; one option letter per question</td><td>15 × 2 marks</td><td><strong>30</strong></td></tr>
+          <tr><td><strong>B · Comprehension</strong></td><td>One networking scenario; fill in the blanks</td><td>5 × 2 marks</td><td><strong>10</strong></td></tr>
+          <tr><td><strong>C · Subjective</strong></td><td>Attempt exactly 5 of 6; each question has three parts</td><td>5 × 12 marks</td><td><strong>60</strong></td></tr>
+          <tr><td colspan="3"><strong>Maximum marks</strong></td><td><strong>100</strong></td></tr>
         </tbody>
       </table>
       </div>
-      <strong>Weighting: 50% subjective · 50% everything else.</strong> Half your marks come from <strong>3 subjective questions and 2 diagrams</strong> — so §11 and §16 deserve half your revision time, not half your attention.
+      <strong>Subjective questions are diagram-led and application-based.</strong> The sample asks for labelled drawings, protocol traces, comparisons, and calculations with visible working; calculators are not allowed.
     </div>
     <div class="callout callout-warn">
-      <strong>Where the new content sits:</strong> Lectures 1–6 and the Labs were built for Contest 1 and are still in scope. <strong>Lectures 7–14 are the midsem additions</strong> — and Lectures 13 &amp; 14 (CIDR and subnetting) are where the 5 numericals come from, while Lectures 9–11 (TCP) are where the 2 diagrams most likely come from.
-    </div>
-    <div class="callout callout-tip">
-      <strong>Official framing:</strong> "Use this syllabus as the boundary for contest preparation. Focus on understanding and application, not memorising isolated definitions." Preparation focus = <strong>concepts, comparisons, simple calculations, protocol flow, and scenario-based application</strong>.
-    </div>
-    <h3>Contest 1 scope (still examinable) — what each of Lectures 1-6 was examined on</h3>
-    <div class="table-wrap">
-    <table>
-      <thead><tr><th>Lec</th><th>Theme</th><th>Core exam areas</th></tr></thead>
-      <tbody>
-        <tr><td><span class="badge b-green">1</span></td><td><strong>How the Internet Works</strong></td><td>Internet as a network of networks; edge vs. core; access networks; end-to-end request journey; latency intuition; AWS Region/AZ/Edge vocabulary</td></tr>
-        <tr><td><span class="badge b-blue">2</span></td><td><strong>Moving Data Through the Core</strong></td><td>Packet vs. circuit switching; store-and-forward; delay components; L/R and d/s; throughput; bottleneck; packet loss</td></tr>
-        <tr><td><span class="badge b-orange">3</span></td><td><strong>Protocol Layers</strong></td><td>OSI vs. TCP/IP; purpose of layering; protocols and services; PDUs; encapsulation/decapsulation; device-to-layer mapping</td></tr>
-        <tr><td><span class="badge b-pink">4</span></td><td><strong>Devices, Topologies &amp; Cloud Network</strong></td><td>Hub/switch/router/firewall/load balancer; star/mesh/hybrid; Regions, AZs, VPC, Edge Locations; physical-to-cloud mapping</td></tr>
-        <tr><td><span class="badge b-red">5</span></td><td><strong>HTTP, P2P &amp; REST</strong></td><td>Client-server vs. P2P; HTTP request/response; methods/status codes; HTTP/1.1 vs 2 vs 3; HoL blocking; REST and CRUD</td></tr>
-        <tr><td><span class="badge b-green">6</span></td><td><strong>HTTPS &amp; TLS</strong></td><td>Security goals; symmetric vs. asymmetric crypto; certificates/CAs; chain of trust; TLS handshake; MITM defence; HTTPS layering</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <div class="callout callout-warn">
-      <strong><svg class="ico ico-warn" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg> Important scope note (stated in the syllabus):</strong> Lecture 2 calculations are limited to <strong>simple plug-in calculations for transmission delay and propagation delay</strong>. <strong>Queuing-delay mathematics is NOT part of the stated lecture scope</strong> — you must be able to name queuing delay and say why it is variable, but you will not be asked to compute it.
-    </div>
-    <h3>Lab scope</h3>
-    <div class="table-wrap">
-    <table>
-      <thead><tr><th>Lab</th><th>Theme (as listed in syllabus)</th></tr></thead>
-      <tbody>
-        <tr><td><span class="badge b-green">1</span></td><td>Peer to peer connection (Cloudflare tunnel) — plus network devices, ping, traceroute, local hosting</td></tr>
-        <tr><td><span class="badge b-blue">2</span></td><td>VPC EC2 instance (AWS and Networking) — plus Wireshark &amp; Packet Tracer</td></tr>
-        <tr><td><span class="badge b-orange">3</span></td><td>Service running, Security groups, Ports, traffic routing, Route tables, gateways etc. (sample question released in your course) — plus DNS deep dive</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <h3>How to use this page</h3>
-    <div class="cards">
-      <div class="card"><div class="card-label">Step 1</div><h4>Read the lecture section</h4><p>Each lecture is one collapsible section with tabs for its sub-topics. Everything from the slides + post-lecture notes is inside.</p></div>
-      <div class="card"><div class="card-label">Step 2</div><h4>Do the worked examples</h4><p>Numerical topics (Lecture 2, Lecture 4 cabling) have fully solved examples with units shown.</p></div>
-      <div class="card"><div class="card-label">Step 3</div><h4>Attempt the MCQs</h4><p>Click an option — it marks itself right or wrong instantly and reveals the reasoning. Score tracks in the header.</p></div>
-      <div class="card"><div class="card-label">Step 4</div><h4>Sweep the last three sections</h4><p>Quick Tables, Common Mistakes and the MCQ Bank are the final-hour revision pass.</p></div>
+      <strong>Sample-paper coverage:</strong> MCQs span queues and loss, topologies and devices, DHCP, routing, TCP tuples, Wireshark, DNS, HTTP/2, TLS, CDN, EC2, load balancing, RTT and TTL. The comprehension scenario tests IPv4 subnet comparison, ARP, default-gateway forwarding, and preservation of the final IP destination. The six subjective choices cover Ethernet switch learning, subnet troubleshooting, TCP flow control, HTTP cache revalidation, multi-link latency, and HTTP versus HTTPS packet captures. These are observed sample-paper topics, not a guarantee that other course topics are excluded.
     </div>
   </div>
 </div>
@@ -4552,7 +4513,7 @@ Usable     = 2^8 − 2 = 256 − 2 = <span class="num">254</span>  ✓</pre>
   </div>
   <div class="section-body">
     <div class="callout callout-danger">
-      <strong>This is the highest-value lecture on the paper.</strong> The 5 numericals (2 marks each) come from here and Lecture 13. Work the method until it is automatic — then see the dedicated <strong><svg class="ico ico-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Numericals Drill</strong> section for 12 solved problems.
+      <strong>Subnetting is directly exercised in the sample paper.</strong> Practise finding each host's network address from its configured prefix and deciding whether two hosts consider one another local. The paper also includes a subnet-troubleshooting question with working.
     </div>
     <div class="tab-bar">
       <div class="tab active" onclick="showTab(this,'l14-method')">The Method</div>
@@ -7444,7 +7405,7 @@ A newly created security group has <strong>no inbound rules at all</strong> — 
   </div>
   <div class="section-body">
     <div class="callout callout-danger">
-      <strong>Your format sheet says: "5 numericals — CIDR, subnet mask / fill in the blanks (2 marks)".</strong> That is <strong>10 marks of pure method</strong>, and the method is small enough to make automatic. Everything you need is on this page.
+      <strong>The sample paper's comprehension section contains five fill-in-the-blank items worth 2 marks each.</strong> Its scenario checks subnet membership, ARP resolution, default-gateway forwarding, and the packet's final IP destination. The subjective section also includes subnetting and latency calculations.
     </div>
 
     <h3>The four formulas — write these at the top of your rough sheet first</h3>
