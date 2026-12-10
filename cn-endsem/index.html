@@ -8468,6 +8468,6 @@ if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(ro
   @media(max-width:600px){#examTrackerProgress{font-size:.65rem;padding:.18rem .4rem}}
 </style>
 <script>
-(()=>{const key='cn-endsem-lectures-done',ids=Array.from({length:24},(_,i)=>'lec'+(i+1)),bar=document.querySelector('.lec-bar');if(!bar)return;const count=document.createElement('span');count.id='examTrackerProgress';count.setAttribute('aria-live','polite');bar.appendChild(count);function sync(){let done={};try{done=JSON.parse(localStorage.getItem(key)||'{}')}catch(_){}let n=0;ids.forEach(id=>{const on=!!done[id],link=bar.querySelector('a[href="#'+id+'"]');if(on)n++;if(link)link.classList.toggle('exam-done',on)});count.textContent='Completed: '+n+'/'+ids.length}sync();window.addEventListener('storage',e=>{if(e.key===key)sync()})})();
+(()=>{const key='cn_endsem_completed_topics',ids=Array.from({length:24},(_,i)=>'lec'+(i+1)),bar=document.querySelector('.lec-bar');if(!bar)return;const count=document.createElement('span');count.id='examTrackerProgress';count.setAttribute('aria-live','polite');bar.appendChild(count);function sync(){let done={};try{done=JSON.parse(localStorage.getItem(key)||'{}')}catch(_){}let n=0;ids.forEach(id=>{const on=!!done[id],link=bar.querySelector('a[href="#'+id+'"]');if(on)n++;if(link)link.classList.toggle('exam-done',on)});count.textContent='Completed: '+n+'/'+ids.length}sync();window.addEventListener('storage',e=>{if(e.key===key)sync()})})();
 </script>
 </body></html>

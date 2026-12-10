@@ -396,12 +396,21 @@
 
   // Keep topic completion separate from quiz answers, following the MCA dashboard pattern.
   const topicCompletionKey = 'cn_endsem_completed_topics';
+  const legacyTopicCompletionKey = 'cn-endsem-lectures-done';
   const topicIds = lectures.map(section => section.id);
   let completedTopics = {};
   try {
     const saved = JSON.parse(localStorage.getItem(topicCompletionKey) || '{}');
     if (saved && typeof saved === 'object' && !Array.isArray(saved)) completedTopics = saved;
   } catch (_) { completedTopics = {}; }
+  try {
+    const legacy = JSON.parse(localStorage.getItem(legacyTopicCompletionKey) || '{}');
+    if (legacy && typeof legacy === 'object' && !Array.isArray(legacy)) {
+      let changed = false;
+      Object.keys(legacy).forEach(id => { if (!(id in completedTopics)) { completedTopics[id] = legacy[id]; changed = true; } });
+      if (changed) localStorage.setItem(topicCompletionKey, JSON.stringify(completedTopics));
+    }
+  } catch (_) {}
   Object.keys(completedTopics).forEach(id => { if (!topicIds.includes(id)) delete completedTopics[id]; });
   const topicProgress = document.createElement('div');
   topicProgress.className = 'topic-progress-display';
