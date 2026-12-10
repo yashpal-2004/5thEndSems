@@ -383,7 +383,7 @@
 
   // Keep topic completion separate from quiz answers, following the MCA dashboard pattern.
   const topicCompletionKey = 'cn_endsem_completed_topics';
-  const topicIds = notesSections.map(section => section.id);
+  const topicIds = lectures.map(section => section.id);
   let completedTopics = {};
   try {
     const saved = JSON.parse(localStorage.getItem(topicCompletionKey) || '{}');
@@ -396,7 +396,9 @@
   if (heroRight) heroRight.insertBefore(topicProgress, score || heroRight.firstChild);
   const updateTopicCompletion = () => {
     const completedCount = topicIds.filter(id => completedTopics[id]).length;
-    topicProgress.textContent = `Topics done: ${completedCount}/${topicIds.length}`;
+    const completionPercent = topicIds.length ? Math.round(completedCount * 100 / topicIds.length) : 0;
+    topicProgress.textContent = `Lectures done: ${completedCount}/${topicIds.length} · ${completionPercent}%`;
+    $$('.tm-topic[data-topic-id]', topicMap).forEach(card => card.classList.toggle('done-topic', !!completedTopics[card.dataset.topicId]));
     $$('.nav-pill[data-topic-id]', firstNav).forEach(link => {
       const done = !!completedTopics[link.dataset.topicId];
       link.classList.toggle('done-pill', done);
@@ -417,7 +419,7 @@
       button.title = done ? 'Mark this topic as not done' : 'Mark this topic as done';
     });
   };
-  notesSections.forEach(section => {
+  lectures.forEach(section => {
     const header = $('.section-header', section);
     if (!header) return;
     const actions = document.createElement('span');
@@ -484,6 +486,27 @@
   hubButton.innerHTML = `${icon('hub')}<span>Practice Hub</span>`;
   hubButton.onclick = () => openPractice('quizzes', true);
   if (heroRight) heroRight.insertBefore(hubButton, oldReset || null), heroRight.appendChild(backButton);
+  const mapButton = document.createElement('button');
+  mapButton.type = 'button'; mapButton.className = 'practice-hub-button';
+  mapButton.innerHTML = `${icon('book')}<span>Topic Map</span>`;
+  const topicMap = document.createElement('main'); topicMap.className = 'main cn-topic-map'; topicMap.hidden = true;
+  topicMap.innerHTML = '<div class="tm-head"><h2>Topic Map</h2><span class="tm-sub">All 24 lectures grouped by course sequence. Expand a lecture to review its concepts or open it.</span></div><div class="tm-flow"><h3>Course progression</h3><div class="tm-steps">01–08 Foundations &amp; applications → 09–17 Transport, addressing &amp; routing → 18–24 Routing, security &amp; cloud</div></div><div class="tm-tools"><input type="search" class="cn-map-search" placeholder="Filter lectures or concepts" aria-label="Filter topic map"><button class="btn" type="button" data-map-expand>Expand all</button><button class="btn" type="button" data-map-collapse>Collapse all</button></div><div class="cn-map-list"></div><p class="tm-empty cn-map-empty" hidden>No matching lectures.</p>';
+  main.parentNode.insertBefore(topicMap, main);
+  const mapList = $('.cn-map-list', topicMap), mapSearch = $('.cn-map-search', topicMap);
+  lectures.forEach((section, index) => {
+    const title = $('.section-title', section)?.textContent.trim().replace(/\s+/g, ' ') || `Lecture ${index + 1}`;
+    const topics = $$('.section-body h3, .section-body h4', section).map(h=>h.textContent.trim()).filter(Boolean).slice(0,14);
+    const card = document.createElement('details'); card.className = 'tm-topic'; card.dataset.topicId=section.id; card.dataset.search = (title+' '+topics.join(' ')).toLowerCase();
+    card.innerHTML = `<summary><span class="tm-no">${String(index + 1).padStart(2, '0')}</span><span class="tm-tt"><b>${title.replace(/</g,'&lt;')}</b><small>${topics.slice(0,3).join(' · ')}</small></span><span class="tm-chips"><span class="tm-chip">${topics.length} concepts</span></span></summary><div class="tm-inner"><h4>Topics covered</h4><ul>${topics.map(t=>`<li>${t.replace(/</g,'&lt;')}</li>`).join('')}</ul><button class="btn primary" type="button">Open lecture</button></div>`;
+    $('button', card).onclick = () => { topicMap.hidden=true; openSection(section.id, true); };
+    mapList.appendChild(card);
+  });
+  mapSearch.addEventListener('input', () => { const q=mapSearch.value.trim().toLowerCase(); let shown=0; $$('.tm-topic',mapList).forEach(c=>{c.hidden=!!q&&!c.dataset.search.includes(q);if(!c.hidden)shown++});$('.cn-map-empty',topicMap).hidden=!!shown; });
+  $('[data-map-expand]',topicMap).onclick=()=>$$('.tm-topic:not([hidden])',mapList).forEach(d=>d.open=true);
+  $('[data-map-collapse]',topicMap).onclick=()=>$$('.tm-topic',mapList).forEach(d=>d.open=false);
+  if (heroRight) heroRight.insertBefore(mapButton, hubButton);
+  mapButton.onclick = () => { main.hidden=true; practice.hidden=true; topicMap.hidden=false; hubButton.hidden=false; backButton.hidden=false; scrollTo(0,0); };
+  backButton.addEventListener('click', () => { topicMap.hidden=true; main.hidden=false; });
 
   function openSection(id, updateHash = false, target = null) {
     if (['allmcq', 'numericals', 'mcqs'].includes(id)) {
@@ -494,6 +517,7 @@
     if (!section || !section.classList?.contains('section') || !main.contains(section)) return;
     window.lastNoteSection = section.id;
     practice.hidden = true;
+    topicMap.hidden = true;
     main.hidden = false;
     hubButton.hidden = false;
     backButton.hidden = true;
