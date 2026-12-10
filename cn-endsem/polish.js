@@ -398,7 +398,6 @@
     const completedCount = topicIds.filter(id => completedTopics[id]).length;
     const completionPercent = topicIds.length ? Math.round(completedCount * 100 / topicIds.length) : 0;
     topicProgress.textContent = `Lectures done: ${completedCount}/${topicIds.length} · ${completionPercent}%`;
-    $$('.tm-topic[data-topic-id]', topicMap).forEach(card => card.classList.toggle('done-topic', !!completedTopics[card.dataset.topicId]));
     $$('.nav-pill[data-topic-id]', firstNav).forEach(link => {
       const done = !!completedTopics[link.dataset.topicId];
       link.classList.toggle('done-pill', done);
@@ -490,28 +489,17 @@
   mapButton.type = 'button'; mapButton.className = 'practice-hub-button';
   mapButton.innerHTML = `${icon('book')}<span>Topic Map</span>`;
   const topicMap = document.createElement('main'); topicMap.className = 'main cn-topic-map'; topicMap.hidden = true;
-  topicMap.innerHTML = '<div class="tm-head"><h2>Topic Map</h2><span class="tm-sub">All 24 lectures grouped by course sequence. Expand a lecture to review its concepts or open it.</span></div><div class="tm-flow"><h3>Course progression</h3><div class="tm-steps">01–08 Foundations &amp; applications → 09–17 Transport, addressing &amp; routing → 18–24 Routing, security &amp; cloud</div></div><div class="tm-tools"><input type="search" class="cn-map-search" placeholder="Filter lectures or concepts" aria-label="Filter topic map"><button class="btn" type="button" data-map-expand>Expand all</button><button class="btn" type="button" data-map-collapse>Collapse all</button></div><div class="cn-map-list"></div><p class="tm-empty cn-map-empty" hidden>No matching lectures.</p>';
+  topicMap.innerHTML = '<h2>Topic Map</h2><p>All lecture topics, grouped by lecture. Search or open a lecture.</p><input type="search" class="cn-map-search" placeholder="Filter lectures and topics" aria-label="Filter topic map"><div class="cn-map-list"></div><p class="cn-map-empty" hidden>No matching lectures.</p>';
   main.parentNode.insertBefore(topicMap, main);
   const mapList = $('.cn-map-list', topicMap), mapSearch = $('.cn-map-search', topicMap);
-  const mapUnits = [
-    {start:0,end:4,name:'Unit 1 · Internet foundations',detail:'Internet structure, core concepts, layering and network devices'},
-    {start:4,end:8,name:'Unit 2 · Application layer',detail:'HTTP, security, email, content delivery and DNS'},
-    {start:8,end:12,name:'Unit 3 · Transport layer',detail:'Transport services, reliable delivery, congestion and load balancing'},
-    {start:12,end:17,name:'Unit 4 · Network layer',detail:'IP addressing, subnetting, NAT, ICMP and routing'},
-    {start:17,end:24,name:'Unit 5 · Routing, security and cloud',detail:'Routing protocols, network security, physical networks and cloud connectivity'}
-  ];
-  const unitContainers = mapUnits.map(unit=>{const el=document.createElement('section');el.className='cn-map-unit';el.dataset.start=unit.start;el.dataset.end=unit.end;el.innerHTML=`<header><span class="tm-ltr">${mapUnits.indexOf(unit)+1}</span><div><h3>${unit.name}</h3><p>${unit.detail}</p></div><span class="tm-cnt">${unit.end-unit.start} lectures</span></header><div class="tm-topics"></div>`;mapList.appendChild(el);return el;});
   lectures.forEach((section, index) => {
     const title = $('.section-title', section)?.textContent.trim().replace(/\s+/g, ' ') || `Lecture ${index + 1}`;
-    const topics = $$('.section-body h3, .section-body h4', section).map(h=>h.textContent.trim()).filter(Boolean).slice(0,14);
-    const card = document.createElement('details'); card.className = 'tm-topic'; card.dataset.topicId=section.id; card.dataset.search = (title+' '+topics.join(' ')).toLowerCase();
-    card.innerHTML = `<summary><span class="tm-no">${String(index + 1).padStart(2, '0')}</span><span class="tm-tt"><b>${title.replace(/</g,'&lt;')}</b><small>${topics.slice(0,3).join(' · ')}</small></span><span class="tm-chips"><span class="tm-chip">${topics.length} concepts</span></span></summary><div class="tm-inner"><h4>Topics covered</h4><ul>${topics.map(t=>`<li>${t.replace(/</g,'&lt;')}</li>`).join('')}</ul><button class="btn primary" type="button">Open lecture</button></div>`;
-    $('button', card).onclick = () => { topicMap.hidden=true; openSection(section.id, true); };
-    unitContainers.find(u=>index>=Number(u.dataset.start)&&index<Number(u.dataset.end)).querySelector('.tm-topics').appendChild(card);
+    const card = document.createElement('article'); card.className = 'cn-map-card'; card.dataset.search = title.toLowerCase();
+    card.innerHTML = `<span class="cn-map-number">${String(index + 1).padStart(2, '0')}</span><strong>${title.replace(/</g,'&lt;')}</strong><span class="cn-map-status">Lecture</span><button type="button">Open lecture</button>`;
+    $('button', card).onclick = () => openSection(section.id, true);
+    mapList.appendChild(card);
   });
-  mapSearch.addEventListener('input', () => { const q=mapSearch.value.trim().toLowerCase(); let shown=0; $$('.tm-topic',mapList).forEach(c=>{c.hidden=!!q&&!c.dataset.search.includes(q);if(!c.hidden)shown++});$('.cn-map-empty',topicMap).hidden=!!shown; });
-  $('[data-map-expand]',topicMap).onclick=()=>$$('.tm-topic:not([hidden])',mapList).forEach(d=>d.open=true);
-  $('[data-map-collapse]',topicMap).onclick=()=>$$('.tm-topic',mapList).forEach(d=>d.open=false);
+  mapSearch.addEventListener('input', () => { const q=mapSearch.value.trim().toLowerCase(); let shown=0; $$('.cn-map-card',mapList).forEach(c=>{c.hidden=!!q&&!c.dataset.search.includes(q);if(!c.hidden)shown++});$('.cn-map-empty',topicMap).hidden=!!shown; });
   if (heroRight) heroRight.insertBefore(mapButton, hubButton);
   mapButton.onclick = () => { main.hidden=true; practice.hidden=true; topicMap.hidden=false; hubButton.hidden=false; backButton.hidden=false; scrollTo(0,0); };
   backButton.addEventListener('click', () => { topicMap.hidden=true; main.hidden=false; });
@@ -525,7 +513,6 @@
     if (!section || !section.classList?.contains('section') || !main.contains(section)) return;
     window.lastNoteSection = section.id;
     practice.hidden = true;
-    topicMap.hidden = true;
     main.hidden = false;
     hubButton.hidden = false;
     backButton.hidden = true;
