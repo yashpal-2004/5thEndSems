@@ -330,6 +330,12 @@
       min-width: 0;
       min-height: 0;
     }
+    .archive-space { align-self:flex-end; margin:0 12px 12px; border:1px solid var(--line); border-radius:999px; padding:6px 11px; color:var(--ink); background:#f4eee4; font:inherit; font-size:11px; cursor:pointer; }
+    .archive-space:hover { background:#e9dcc9; }
+    .resource-wrap .resource-entry { height:auto; min-height:210px; }
+    .resource-wrap.is-archived { display:none; }
+    .resource-wrap.show-archived { display:flex; flex-direction:column; }
+    .archive-toggle { border:1px solid var(--line); border-radius:999px; background:#f4eee4; color:var(--ink); padding:7px 12px; font:inherit; font-size:12px; cursor:pointer; }
 
     .resource-entry {
       height: 100%;
@@ -535,7 +541,7 @@
     </header>
 
     <section aria-labelledby="spaces-title">
-      <div class="section-head"><h2 id="spaces-title">Study by subject</h2><span>5 subjects · 1 study tool</span></div>
+      <div class="section-head"><h2 id="spaces-title">Study by subject</h2><span>5 subjects · 1 study tool <button class="archive-toggle" type="button">Show archived</button></span></div>
       <div class="cards" id="spaces"></div>
     </section>
   </main>
@@ -593,17 +599,25 @@
       if (!p) return '';
       return `<span class="resource-status"><span class="status-done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>${p.done} done</span><span class="status-pending"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>${p.total - p.done} pending</span></span>`;
     };
+    const archiveKey = 'exam-tracker-archived-spaces';
+    const readArchived = () => { try { return JSON.parse(localStorage.getItem(archiveKey) || '{}'); } catch (_) { return {}; } };
+    let showArchivedSpaces = false;
     function renderDashboardGroups() {
       container.innerHTML = subjectGroups.map(group => {
         const resources = group.spaces.map(space => {
           const href = space.href || ('./' + encodeURIComponent(space.folder).replace(/%2F/gi, '/') + '/index.html');
-          return `<div class="resource-wrap"><a class="resource-entry" href="${href}"><span class="resource-title">${escapeHtml(space.title)}<span class="resource-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span><span class="resource-meta">${escapeHtml(space.detail)}</span>${progressMarkup(space)}</a></div>`;
+          const archived = !!readArchived()[space.folder || space.title];
+          return `<div class="resource-wrap${archived ? ` is-archived${showArchivedSpaces ? ' show-archived' : ''}` : ''}"><a class="resource-entry" href="${href}"><span class="resource-title">${escapeHtml(space.title)}<span class="resource-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span><span class="resource-meta">${escapeHtml(space.detail)}</span>${progressMarkup(space)}</a><button class="archive-space" type="button" data-space="${escapeHtml(space.folder || space.title)}">${archived ? 'Unarchive' : 'Archive'}</button></div>`;
         }).join('');
-        return `<article class="subject-group" data-subject="${group.key}"><header class="subject-heading"><span class="subject-icon">${icons[group.icon]}</span><div><h3>${escapeHtml(group.title)}</h3><p>${group.spaces.length} ${group.spaces.length === 1 ? 'space' : 'spaces'}</p></div></header><div class="resource-list">${resources}</div></article>`;
+        const visibleCount = group.spaces.filter(space => showArchivedSpaces || !readArchived()[space.folder || space.title]).length;
+        if (!visibleCount) return '';
+        return `<article class="subject-group" data-subject="${group.key}"><header class="subject-heading"><span class="subject-icon">${icons[group.icon]}</span><div><h3>${escapeHtml(group.title)}</h3><p>${visibleCount} ${visibleCount === 1 ? 'space' : 'spaces'}</p></div></header><div class="resource-list">${resources}</div></article>`;
       }).join('');
     }
     renderDashboardGroups();
-    const dashboardStorageKeys = new Set(['dl-c1-midsem-notes-done','dl-contest-2-notes-done','mca_endsem_completed_lectures','mca-contest-2-topics-done','cn-endsem-lectures-done','dl-exam-lectures-done','aml-derivations-completion-v1','sbg_endsem_completed_lectures','sbg-done']);
+    container.addEventListener('click', event => { const button=event.target.closest('.archive-space'); if(!button)return; event.preventDefault();event.stopPropagation();const states=readArchived();const id=button.dataset.space;if(states[id])delete states[id];else states[id]=true;localStorage.setItem(archiveKey,JSON.stringify(states));renderDashboardGroups(); });
+    document.querySelector('.archive-toggle').addEventListener('click', event => { showArchivedSpaces=!showArchivedSpaces;event.currentTarget.textContent=showArchivedSpaces?'Hide archived':'Show archived';renderDashboardGroups(); });
+    const dashboardStorageKeys = new Set(['exam-tracker-archived-spaces','dl-c1-midsem-notes-done','dl-contest-2-notes-done','mca_endsem_completed_lectures','mca-contest-2-topics-done','cn-endsem-lectures-done','dl-exam-lectures-done','aml-derivations-completion-v1','sbg_endsem_completed_lectures','sbg-done']);
     window.addEventListener('storage', event => { if (!event.key || dashboardStorageKeys.has(event.key) || event.key.startsWith('aml-done-')) renderDashboardGroups(); });
     const refreshDashboardProgress = () => { if (document.visibilityState !== 'hidden') renderDashboardGroups(); };
     window.addEventListener('pageshow', refreshDashboardProgress);
