@@ -489,17 +489,32 @@
   mapButton.type = 'button'; mapButton.className = 'practice-hub-button';
   mapButton.innerHTML = `${icon('book')}<span>Topic Map</span>`;
   const topicMap = document.createElement('main'); topicMap.className = 'main cn-topic-map'; topicMap.hidden = true;
-  topicMap.innerHTML = '<h2>Topic Map</h2><p>All lecture topics, grouped by lecture. Search or open a lecture.</p><input type="search" class="cn-map-search" placeholder="Filter lectures and topics" aria-label="Filter topic map"><div class="cn-map-list"></div><p class="cn-map-empty" hidden>No matching lectures.</p>';
+  topicMap.innerHTML = '<div class="tm-head"><h2>Topic Map</h2><span class="tm-sub">All 24 lectures grouped by course unit.</span></div><div class="tm-tools"><input type="search" class="cn-map-search" placeholder="Filter lectures or concepts" aria-label="Filter topic map"><button class="btn" type="button" data-map-expand>Expand all</button><button class="btn" type="button" data-map-collapse>Collapse all</button></div><div class="cn-map-list"></div><p class="tm-empty cn-map-empty" hidden>No matching lectures.</p>';
   main.parentNode.insertBefore(topicMap, main);
   const mapList = $('.cn-map-list', topicMap), mapSearch = $('.cn-map-search', topicMap);
-  lectures.forEach((section, index) => {
-    const title = $('.section-title', section)?.textContent.trim().replace(/\s+/g, ' ') || `Lecture ${index + 1}`;
-    const card = document.createElement('article'); card.className = 'cn-map-card'; card.dataset.search = title.toLowerCase();
-    card.innerHTML = `<span class="cn-map-number">${String(index + 1).padStart(2, '0')}</span><strong>${title.replace(/</g,'&lt;')}</strong><span class="cn-map-status">Lecture</span><button type="button">Open lecture</button>`;
-    $('button', card).onclick = () => openSection(section.id, true);
-    mapList.appendChild(card);
+  const unitSpecs = [
+    ['A', 'Unit 1 · Foundations and application services', 'Internet, core, layers, devices, HTTP, security, email, DNS', 1, 8],
+    ['B', 'Unit 2 · Transport and congestion', 'Transport protocols, reliable delivery, congestion control and load balancing', 9, 12],
+    ['C', 'Unit 3 · Network layer and routing', 'IPv4, subnetting, NAT, ICMP, IPv6 and routing protocols', 13, 18],
+    ['D', 'Unit 4 · Security, physical networks and cloud', 'Network security, physical layer, wireless and cloud connectivity', 19, 24]
+  ];
+  const unitGroups = unitSpecs.map(([letter, title, desc, first, last]) => {
+    const group = document.createElement('section'); group.className = 'tm-group cn-map-unit';
+    group.dataset.first = first; group.dataset.last = last;
+    group.innerHTML = `<header><span class="tm-ltr">${letter}</span><div><h3>${title}</h3><p>${desc}</p></div><span class="tm-cnt">${last-first+1} lectures</span></header><div class="tm-topics"></div>`;
+    mapList.appendChild(group); return group;
   });
-  mapSearch.addEventListener('input', () => { const q=mapSearch.value.trim().toLowerCase(); let shown=0; $$('.cn-map-card',mapList).forEach(c=>{c.hidden=!!q&&!c.dataset.search.includes(q);if(!c.hidden)shown++});$('.cn-map-empty',topicMap).hidden=!!shown; });
+  lectures.forEach((section, index) => {
+    const title = ($('.section-title', section)?.textContent.trim().replace(/\s+/g, ' ') || `Lecture ${index + 1}`).replace(/^\d+\s*\.\s*/, '').trim();
+    const topics = $$('.section-body h3, .section-body h4', section).map(h=>h.textContent.trim()).filter(Boolean).slice(0,14);
+    const card = document.createElement('details'); card.className = 'tm-topic'; card.dataset.topicId=section.id; card.dataset.search=(title+' '+topics.join(' ')).toLowerCase();
+    card.innerHTML = `<summary><span class="tm-no">${String(index+1).padStart(2,'0')}</span><span class="tm-tt"><b>${title.replace(/</g,'&lt;')}</b><small>${topics.slice(0,3).join(' · ')}</small></span><span class="tm-chips"><span class="tm-chip">${topics.length} topics</span></span></summary><div class="tm-inner"><h4>Topics covered</h4><ul>${topics.map(t=>`<li>${t.replace(/</g,'&lt;')}</li>`).join('')}</ul><button class="btn primary" type="button">Open lecture</button></div>`;
+    $('button', card).onclick = () => { topicMap.hidden=true; openSection(section.id,true); };
+    const group=unitGroups.find(g=>index+1>=Number(g.dataset.first)&&index+1<=Number(g.dataset.last)); group.querySelector('.tm-topics').appendChild(card);
+  });
+  mapSearch.addEventListener('input', () => { const q=mapSearch.value.trim().toLowerCase(); let shown=0; $$('.tm-topic',mapList).forEach(c=>{c.hidden=!!q&&!c.dataset.search.includes(q);if(!c.hidden)shown++}); $$('.cn-map-unit',mapList).forEach(g=>g.hidden=!$$('.tm-topic',g).some(c=>!c.hidden)); $('.cn-map-empty',topicMap).hidden=!!shown; });
+  $('[data-map-expand]',topicMap).onclick=()=>$$('.tm-topic:not([hidden])',mapList).forEach(d=>d.open=true);
+  $('[data-map-collapse]',topicMap).onclick=()=>$$('.tm-topic',mapList).forEach(d=>d.open=false);
   if (heroRight) heroRight.insertBefore(mapButton, hubButton);
   mapButton.onclick = () => { main.hidden=true; practice.hidden=true; topicMap.hidden=false; hubButton.hidden=false; backButton.hidden=false; scrollTo(0,0); };
   backButton.addEventListener('click', () => { topicMap.hidden=true; main.hidden=false; });
