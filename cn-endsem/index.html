@@ -3527,20 +3527,15 @@ Chunk 2: <span class="num">01010110</span>   (86 decimal)
    10010011
  + 01010110
  ───────────
-  <span class="str">1</span> 11101001        <span class="cm">← a carry-out of 1</span>
+    11101001        <span class="cm">= 233 decimal; no carry-out</span>
 
-<span class="cm">STEP 2 — Take that carry-over 1 and add it back to the result
-          (this is "wrap-around carry" / one's-complement addition).</span>
-   11101001
- +        1
- ───────────
-   11101010
+<span class="cm">STEP 2 — No wrap-around carry is needed because the sum fits in 8 bits.</span>
 
 <span class="cm">STEP 3 — Perform a 1's complement: FLIP ALL THE BITS.</span>
-   11101010  →  <span class="num">00010101</span>
+   11101001  →  <span class="num">00010110</span>
 
-<span class="cm">So the checksum is the flipped value. The slides quote the
-checksum for this example as 11110101.</span></pre>
+<span class="cm">So the checksum for these two chunks is 00010110. The quoted slide value
+11110101 does not match the supplied chunks; adding the chunks and this checksum gives all 1s.</span></pre>
       <h3>What Bob does</h3>
       <ol>
         <li>Alice sends the <strong>original data chunks AND the checksum</strong>.</li>
@@ -3549,7 +3544,7 @@ checksum for this example as 11110101.</span></pre>
         <li><strong>If the final result is all 1s</strong>, TCP knows with high probability that the data is perfect <svg class="ico ico-ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></li>
       </ol>
       <div class="callout callout-warn">
-        <strong>The three steps to write in an exam:</strong> ① add the chunks (with wrap-around carry) ② add the carry back in ③ take the <strong>1's complement</strong> (flip every bit). <strong>Verification = sum everything including the checksum; all 1s means no error detected.</strong>
+        <strong>The method:</strong> ① add the chunks ② if there is a carry-out, add it back in (wrap-around carry) ③ take the <strong>1's complement</strong> (flip every bit). <strong>For this example the checksum is 00010110; verification = sum everything including the checksum, and all 1s means no error detected.</strong>
       </div>
     </div>
 

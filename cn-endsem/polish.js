@@ -70,7 +70,7 @@
   if (firstNav) {
     firstNav.replaceChildren();
     firstNav.setAttribute('aria-label', 'Study topics');
-    const primaryIds = ['blueprint', ...Array.from({ length: 24 }, (_, i) => `lec${i + 1}`), 'labs', 'tables'];
+    const primaryIds = ['blueprint'];
     const shortLabels = { blueprint: 'Guide', labs: 'Labs', tables: 'Tables' };
     const makeNavLink = id => {
       const a = document.createElement('a');
@@ -82,14 +82,62 @@
       a.setAttribute('aria-label', full);
       return a;
     };
-    primaryIds.forEach(id => { if ($(`#${CSS.escape(id)}`)) firstNav.appendChild(makeNavLink(id)); });
+    const utilityRow = document.createElement('div');
+    utilityRow.className = 'nav-utility-row';
+    primaryIds.forEach(id => { if ($(`#${CSS.escape(id)}`)) utilityRow.appendChild(makeNavLink(id)); });
     const more = document.createElement('details');
     more.className = 'nav-more';
     more.innerHTML = `<summary class="nav-pill"><span class="nav-full">More topics</span><span class="nav-short">More</span>${icon('chevron')}</summary><div class="nav-more-panel"></div>`;
-    ['mistakes', 'subjective', 'aws', 'playbook', 'diagrams', 'match', 'comprehension'].forEach(id => {
+    ['labs', 'tables', 'mistakes', 'subjective', 'aws', 'playbook', 'diagrams', 'match', 'comprehension'].forEach(id => {
       if ($(`#${CSS.escape(id)}`)) more.querySelector('.nav-more-panel').appendChild(makeNavLink(id));
     });
-    firstNav.appendChild(more);
+    const morePanel = $('.nav-more-panel', more);
+    const placeMorePanel = () => {
+      if (!more.open) return;
+      const anchor = more.querySelector('summary').getBoundingClientRect();
+      const panelWidth = Math.min(420, window.innerWidth - 20);
+      morePanel.style.width = `${panelWidth}px`;
+      const left = Math.max(10, Math.min(anchor.left, window.innerWidth - panelWidth - 10));
+      morePanel.style.left = `${left}px`;
+      morePanel.style.top = `${Math.max(10, Math.min(anchor.bottom + 4, window.innerHeight - morePanel.offsetHeight - 10))}px`;
+    };
+    more.addEventListener('toggle', () => requestAnimationFrame(placeMorePanel));
+    window.addEventListener('resize', placeMorePanel);
+    utilityRow.appendChild(more);
+    firstNav.appendChild(utilityRow);
+    const unitGrid = document.createElement('div');
+    unitGrid.className = 'nav-unit-grid';
+    for (let unitIndex = 0; unitIndex < 6; unitIndex++) {
+      const firstLecture = unitIndex * 4 + 1;
+      const lastLecture = firstLecture + 3;
+      const unit = document.createElement('div');
+      unit.className = 'nav-unit';
+      unit.dataset.unit = String(unitIndex + 1);
+      unit.setAttribute('role', 'group');
+      unit.setAttribute('aria-label', `Unit ${unitIndex + 1}, Lectures ${firstLecture} to ${lastLecture}`);
+      const lectureList = document.createElement('div');
+      lectureList.className = 'nav-unit-lectures';
+      for (let lecture = firstLecture; lecture <= lastLecture; lecture++) {
+        const id = `lec${lecture}`;
+        if ($(`#${CSS.escape(id)}`)) lectureList.appendChild(makeNavLink(id));
+      }
+      if (lectureList.childElementCount) {
+        unit.dataset.lectureIds = [...lectureList.querySelectorAll('[data-topic-id]')].map(link => link.dataset.topicId).join(' ');
+        const label = document.createElement('div');
+        label.className = 'nav-unit-label';
+        label.textContent = `UNIT ${unitIndex + 1} · LECTURES ${firstLecture}–${lastLecture}`;
+        const doneMark = document.createElement('span');
+        doneMark.className = 'nav-unit-done-mark';
+        doneMark.hidden = true;
+        doneMark.setAttribute('role', 'img');
+        doneMark.setAttribute('aria-label', `Unit ${unitIndex + 1} complete`);
+        doneMark.appendChild(document.createTextNode('✓'));
+        label.appendChild(doneMark);
+        unit.append(label, lectureList);
+        unitGrid.appendChild(unit);
+      }
+    }
+    firstNav.appendChild(unitGrid);
   }
 
   const sections = $$('.main .section');
@@ -130,7 +178,7 @@
   practice.className = 'practice-view';
   practice.id = 'practiceHubView';
   practice.hidden = true;
-  practice.innerHTML = `<div class="practice-toolbar"><button class="practice-mode-button active" type="button" data-mode="quizzes">Quizzes (MCQs)</button><button class="practice-mode-button" type="button" data-mode="numericals">Numericals</button></div><h1 class="practice-heading">Practice Hub</h1><p class="practice-intro" id="practiceIntro"></p><div class="practice-mode" id="quizMode"><h2 class="practice-heading">Quizzes (MCQs)</h2><p class="practice-intro">Choose a source, then narrow to a topic or subtopic. Each unique question appears once.</p><div class="quiz-overview" id="quizOverview"></div><h3>Topics</h3><div class="chip-row" id="quizTopicChips"></div><h3>Subtopics</h3><div class="chip-row" id="quizSubtopicChips"></div></div><div class="practice-mode" id="numericalMode" hidden><h2 class="practice-heading">Numericals</h2><p class="practice-intro">How-to notes, worked examples and unsolved practice from the lectures.</p><div id="numericalExtras"></div></div>`;
+  practice.innerHTML = `<div class="practice-toolbar"><button class="practice-mode-button active" type="button" data-mode="quizzes">Quizzes (MCQs)</button><button class="practice-mode-button" type="button" data-mode="numericals">Numericals</button></div><h1 class="practice-heading">Practice Hub</h1><p class="practice-intro" id="practiceIntro"></p><div class="practice-mode" id="quizMode"><h2 class="practice-heading">Quizzes (MCQs)</h2><p class="practice-intro">Choose a source, then narrow to a topic or subtopic. Each unique question appears once.</p><div class="quiz-overview" id="quizOverview"></div><h3>Topics</h3><div class="chip-row" id="quizTopicChips"></div><h3>Subtopics</h3><div class="chip-row" id="quizSubtopicChips"></div></div><div class="practice-mode" id="numericalMode" hidden><h2 class="practice-heading">Numericals</h2><p class="practice-intro">Practice sets are organized under the lectures they cover.</p><div id="numericalExtras"></div></div>`;
   main.parentNode.insertBefore(practice, main);
   const quizMode = $('#quizMode', practice);
   const numericalMode = $('#numericalMode', practice);
@@ -189,19 +237,6 @@
         archive.appendChild(item.target);
         moved.add(item.target);
         return;
-      }
-      if (/worked|math|formula|numerical|cidr|subnet|magic|mask|calculation/i.test(`${item.label} ${item.target.id}`)) {
-        item.tab.remove();
-        item.target.classList.remove('tab-content', 'active');
-        item.target.classList.add('moved-numerical-content');
-        const group = document.createElement('section');
-        group.className = 'numerical-topic';
-        group.dataset.topic = `Lecture ${section.id.slice(3)}`;
-        const heading = document.createElement('h3');
-        heading.textContent = `Lecture ${section.id.slice(3)} · ${item.label}`;
-        group.append(heading, item.target);
-        extras.appendChild(group);
-        moved.add(item.target);
       }
     });
     const remaining = tabContents.filter(item => !moved.has(item.target));
@@ -278,11 +313,221 @@
     code.hidden = true;
   });
 
-  // If any numericals were found in lecture tabs, keep them grouped by lecture in the hub.
-  if (!extras.children.length) {
-    const note = document.createElement('p');
-    note.textContent = 'Worked examples and practice questions are collected above.';
-    extras.appendChild(note);
+  // File the standalone numerical drill under the lectures it covers, leaving the hub as a locator.
+  if (numericalSection) {
+    const drillBody = $('.section-body', numericalSection);
+    const panelFor = new Map();
+    const getPanel = lectureId => {
+      if (panelFor.has(lectureId)) return panelFor.get(lectureId);
+      const lecture = lectures.find(item => item.id === lectureId);
+      const theoryView = lecture && $('.lecture-theory-view', lecture);
+      if (!theoryView) return null;
+      const panel = document.createElement('section');
+      panel.className = 'lecture-topic-section lecture-numerical-practice';
+      const heading = document.createElement('h3');
+      heading.className = 'lecture-topic-heading';
+      heading.textContent = 'Extra numerical practice';
+      panel.appendChild(heading);
+      theoryView.appendChild(panel);
+      panelFor.set(lectureId, panel);
+      return panel;
+    };
+    if (drillBody) {
+      const blocks = [...drillBody.querySelectorAll(':scope > .mcq-block')];
+      const staticNodes = [...drillBody.children].filter(node => !node.matches('.mcq-block') && !(node.matches('h3') && /solved problems/i.test(node.textContent)));
+      staticNodes.forEach(node => {
+        const lectureId = node.matches('.callout-danger') ? 'lec13' : 'lec14';
+        getPanel(lectureId)?.appendChild(node);
+      });
+      blocks.forEach(block => {
+        const badge = $('.badge', block)?.textContent.trim() || '';
+        const number = Number(badge.match(/N(\d+)/i)?.[1]);
+        const lectureId = number === 8 ? 'lec13' : number === 9 || number === 11 ? 'lec2' : number === 10 ? 'lec11' : 'lec14';
+        getPanel(lectureId)?.appendChild(block);
+      });
+      const note = document.createElement('p');
+      note.textContent = 'The numerical drill has been filed under Lectures 2, 11, 13 and 14.';
+      drillBody.replaceChildren(note);
+    }
+  }
+
+  const diagramsSection = $('#diagrams');
+  const diagramsBody = diagramsSection && $('.section-body', diagramsSection);
+  if (diagramsBody) {
+    const extraDiagrams = {
+      lec13: [{ title: 'IPv4 address and CIDR prefix', source: `flowchart LR
+  IP["IPv4 address · 32 bits"] --> Prefix["Network prefix · /24"]
+  IP --> Host["Host bits · 32 − prefix"]
+  Prefix --> Network["Network address"]
+  Host --> Hosts["Host capacity · 2^h"]
+  Network --> Aggregate["CIDR aggregation"]` }],
+      lec15: [{ title: 'DHCP DORA and outbound NAT/PAT', source: `sequenceDiagram
+  participant C as Client
+  participant D as DHCP server
+  participant R as Router / NAT
+  participant I as Internet
+  C->>D: Discover
+  D-->>C: Offer · IP, mask, gateway, DNS
+  C->>D: Request
+  D-->>C: ACK · lease starts
+  C->>R: Private source IP:port
+  R->>R: PAT maps to public IP:port
+  R->>I: Route to destination` }],
+      lec16: [{ title: 'Traceroute uses TTL and ICMP', source: `sequenceDiagram
+  participant U as User
+  participant R1 as Router 1
+  participant R2 as Router 2
+  participant D as Destination
+  U->>R1: Probe · TTL 1
+  R1-->>U: ICMP Time Exceeded
+  U->>R1: Probe · TTL 2
+  R1->>R2: TTL decreases to 1
+  R2-->>U: ICMP Time Exceeded
+  U->>D: Probe · larger TTL
+  D-->>U: Reply identifies destination
+  Note over U,D: IPv6 uses 128-bit addresses and ICMPv6` }],
+      lec17: [{ title: 'Link-state and distance-vector routing', source: `flowchart LR
+  subgraph LS[Link state]
+    LSInfo["Flood link information"] --> Map["Build topology map"] --> Dij["Dijkstra"] --> LSRoute["Lowest total cost"]
+  end
+  subgraph DV[Distance vector]
+    Neigh["Exchange distances with neighbours"] --> Bell["Bellman-Ford"] --> DVRoute["Lowest advertised hop/cost"]
+  end
+  Failure["Link failure"] --> LSInfo
+  Failure --> Neigh` }],
+      lec18: [{ title: 'RIP, OSPF and BGP roles', source: `flowchart TD
+  AS["Autonomous system"] --> IGP["Inside the AS · IGP"]
+  IGP --> RIP["RIP · hop count"]
+  IGP --> OSPF["OSPF · link cost + Dijkstra"]
+  AS --> BGP["Between ASes · BGP"]
+  BGP --> Prefix["Advertise IP prefixes"]
+  Prefix --> Policy["AS_PATH + operator policy"]` }],
+      lec19: [{ title: 'Subnet filters and stateful security groups', source: `flowchart LR
+  Internet --> NACL["Subnet NACL · stateless"]
+  NACL --> SG["Instance security group · stateful"]
+  SG --> EC2["EC2 instance"]
+  EC2 --> Reply["Reply traffic"]
+  Reply --> SG
+  Reply --> NACL
+  NACL -.->|check outbound rule too| Internet
+  SG -.->|tracked reply allowed| Internet` }],
+      lec20: [{ title: 'Network attacks and AWS protections', source: `flowchart LR
+  Threats["Threats"] --> MITM["MITM"]
+  Threats --> DDoS["DDoS"]
+  MITM --> TLS["ACM certificates + TLS"]
+  DDoS --> Shield["AWS Shield"]
+  Requests["Web requests"] --> WAF["AWS WAF · inspect/filter"]
+  WAF --> App["Application"]
+  Events["VPC Flow Logs"] --> Audit["Visibility + investigation"]` }],
+      lec21: [{ title: 'ARP resolution and Ethernet delivery', source: `sequenceDiagram
+  participant A as Host A
+  participant LAN as Local network
+  participant B as Host B
+  A->>LAN: ARP broadcast · who has target IP?
+  B-->>LAN: ARP reply · target MAC address
+  A->>B: Ethernet frame · destination MAC
+  Note over A,B: IP routes between networks; MAC delivers on one link` }],
+      lec22: [{ title: 'Wi-Fi CSMA/CA and frame error detection', source: `flowchart TD
+  Sense["Sense channel"] --> Idle{"Channel idle?"}
+  Idle -- no --> Wait["Wait / freeze backoff"] --> Sense
+  Idle -- yes --> Backoff["Random backoff reaches zero"]
+  Backoff --> Send["Transmit frame"] --> CRC["Receiver checks FCS / CRC"]
+  CRC --> Good{"Frame valid?"}
+  Good -- yes --> ACK["ACK"]
+  Good -- no --> Retry["Retry with new backoff"] --> Sense` }],
+      lec23: [{ title: 'Physical media and channel capacity', source: `flowchart LR
+  Bits["Bits"] --> Encode["Encode as signal"]
+  Encode --> Medium{"Transmission medium"}
+  Medium --> Copper["Copper · electrical"]
+  Medium --> Fibre["Fibre · light"]
+  Medium --> Radio["Wireless · radio"]
+  Copper --> Receive["Receiver decodes bits"]
+  Fibre --> Receive
+  Radio --> Receive
+  Capacity["Shannon: C = B log₂(1 + S/N)"] -.->|upper bound| Medium` }],
+      lec24: [
+        { title: 'VPC peering and Transit Gateway', source: `flowchart LR
+  A["VPC A"] <-->|direct, non-transitive| B["VPC B"]
+  A --> TGW["Transit Gateway"]
+  B --> TGW
+  C["VPC C"] --> TGW
+  TGW --> Routes["Central route tables"]` },
+        { title: 'CloudFront request path', source: `sequenceDiagram
+  participant U as User
+  participant R as Route 53
+  participant E as CloudFront edge
+  participant A as ALB
+  participant S as EC2 service
+  U->>R: Resolve domain
+  R-->>U: Edge address
+  U->>E: HTTPS request
+  alt Cache hit
+    E-->>U: Cached response
+  else Cache miss / dynamic
+    E->>A: Forward to origin
+    A->>S: Route to service
+    S-->>U: Response via edge
+  end` }
+      ]
+    };
+    const catalog = document.createElement('div');
+    catalog.className = 'lecture-diagram-catalog';
+    const catalogHeading = document.createElement('h3');
+    catalogHeading.textContent = 'Lecture-wise diagrams';
+    const catalogIntro = document.createElement('p');
+    catalogIntro.textContent = 'Open a unit, then choose a lecture to review its diagrams.';
+    const unitGrid = document.createElement('div');
+    unitGrid.className = 'diagram-unit-grid';
+    catalog.append(catalogHeading, catalogIntro, unitGrid);
+    for (let unitIndex = 0; unitIndex < 6; unitIndex++) {
+      const unit = document.createElement('details');
+      unit.className = 'diagram-unit';
+      const unitSummary = document.createElement('summary');
+      const firstLecture = unitIndex * 4 + 1;
+      const lastLecture = firstLecture + 3;
+      unitSummary.textContent = `Unit ${unitIndex + 1} · Lectures ${firstLecture}–${lastLecture}`;
+      unit.appendChild(unitSummary);
+      for (let lectureNumber = firstLecture; lectureNumber <= lastLecture; lectureNumber++) {
+        const lectureId = `lec${lectureNumber}`;
+        const lecture = lectures.find(item => item.id === lectureId);
+        if (!lecture) continue;
+        const entry = document.createElement('details');
+        entry.className = 'diagram-lecture';
+        const titleNode = $('.section-title', lecture)?.cloneNode(true);
+        titleNode?.querySelectorAll('svg, .section-tag').forEach(node => node.remove());
+        const title = titleNode?.textContent.replace(/\s+/g, ' ').trim() || `Lecture ${lectureNumber}`;
+        const summary = document.createElement('summary');
+        summary.textContent = title;
+        const content = document.createElement('div');
+        content.className = 'diagram-lecture-content';
+        const lectureSources = $$('pre.mermaid', lecture).map((pre, index) => ({
+          title: pre.closest('.tab-content')?.querySelector('h3, h4')?.textContent.replace(/\s+/g, ' ').trim() || `Lecture ${lectureNumber} diagram ${index + 1}`,
+          source: pre.textContent.trim()
+        }));
+        const diagrams = lectureSources.length ? lectureSources : (extraDiagrams[lectureId] || []);
+        diagrams.forEach(diagram => {
+          const card = document.createElement('article');
+          card.className = 'lecture-diagram-card';
+          const heading = document.createElement('h4');
+          heading.textContent = diagram.title;
+          const pre = document.createElement('pre');
+          pre.className = 'mermaid';
+          pre.textContent = diagram.source;
+          card.append(heading, pre);
+          content.appendChild(card);
+        });
+        if (!diagrams.length) {
+          const note = document.createElement('p');
+          note.textContent = 'No separate diagram is in this lecture yet.';
+          content.appendChild(note);
+        }
+        entry.append(summary, content);
+        unit.appendChild(entry);
+      }
+      unitGrid.appendChild(unit);
+    }
+    const tabBar = $('.tab-bar', diagramsBody);
+    diagramsBody.insertBefore(catalog, tabBar || null);
   }
 
   const srcSelect = $('#mcqSrc');
@@ -388,10 +633,6 @@
   };
   window.updateScore();
 
-  // Move each lecture's focused calculation tabs into the Numericals mode.
-  const numericHeading = document.createElement('h3');
-  numericHeading.textContent = 'Worked examples by lecture';
-  extras.prepend(numericHeading);
   const notesSections = sections.filter(section => !['allmcq', 'numericals', 'mcqs'].includes(section.id));
 
   // Keep topic completion separate from quiz answers, following the MCA dashboard pattern.
@@ -431,6 +672,13 @@
         badge.innerHTML = icon('check');
         link.appendChild(badge);
       } else if (!done && badge) badge.remove();
+    });
+    $$('.nav-unit', firstNav).forEach(unit => {
+      const lectureIds = unit.dataset.lectureIds.split(' ');
+      const unitDone = lectureIds.length === 4 && lectureIds.every(id => !!completedTopics[id]);
+      unit.classList.toggle('unit-done', unitDone);
+      const mark = $('.nav-unit-done-mark', unit);
+      if (mark) mark.hidden = !unitDone;
     });
     $$('.recommended-study-order-list a[href^="#lec"]', document).forEach(link => {
       const lectureId = link.getAttribute('href').slice(1);
@@ -563,6 +811,7 @@
       item.classList.remove('collapsed');
     });
     $$('.nav-pill', firstNav).forEach(link => link.classList.toggle('active', link.dataset.topicId === section.id));
+    $$('.nav-unit', firstNav).forEach(unit => unit.classList.toggle('active-unit', Boolean($('.nav-pill.active[data-topic-id]', unit))));
     if (target && target.closest('.tab-content')) {
       const targetTab = $$('.tab', section).find(tab => (tab.getAttribute('onclick') || '').includes(`'${target.closest('.tab-content').id}'`));
       if (targetTab && typeof window.showTab === 'function') window.showTab(targetTab, target.closest('.tab-content').id);
