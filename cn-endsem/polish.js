@@ -12,6 +12,9 @@
       cross: '<path d="m6 6 12 12M18 6 6 18"/>',
       reset: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/>',
       book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/>',
+      clipboard: '<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4.5h6a1.5 1.5 0 0 0-3-1.5 1.5 1.5 0 0 0-3 1.5ZM8 11h8m-8 4h8m-8 4h5"/>',
+      list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
       hub: '<rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="8.5" y="15" width="7" height="6" rx="1"/><path d="M6.5 10v2h11v-2M12 12v3"/>',
       network: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m10.8 7.2-4.5 8.6m6.9-8.6 4.5 8.6M7.5 18h9"/>',
       code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4m-2-11-4 14"/>'
@@ -53,6 +56,7 @@
     oldReset.innerHTML = `${icon('reset')}<span>Reset quiz</span>`;
     oldReset.title = 'Clear saved MCQ answers';
     oldReset.onclick = () => window.resetMcqProgress();
+    oldReset.hidden = true;
   }
   if (search) {
     search.placeholder = 'Search notes, code, numericals, MCQs…';
@@ -60,7 +64,10 @@
     const searchMark = $('.search-bar > span:first-child');
     if (searchMark) searchMark.innerHTML = icon('search');
   }
-  if (score) score.setAttribute('aria-live', 'polite');
+  if (score) {
+    score.setAttribute('aria-live', 'polite');
+    score.hidden = true;
+  }
 
   const sourceLinks = $$('.nav-stack .nav-pill');
   const linkLabels = new Map(sourceLinks.map(a => [a.getAttribute('href')?.slice(1), a.textContent.trim().replace(/\s+/g, ' ')]));
@@ -139,6 +146,24 @@
     }
     firstNav.appendChild(unitGrid);
   }
+
+  const pdfToolbarLinks = [
+    ['Notes PDF', 'CN-D%20Doodle%20Notes.pdf', 'book', 'CN-D Doodle Notes'],
+    ['Sample Paper', 'https://nst5.vercel.app/CN/Sample%20practice%20paper.pdf', 'clipboard', 'Sample Practice Paper'],
+    ['Syllabus', 'https://nst5.vercel.app/CN/CN%20-%20End-Semester%20Exam%20Syllabus.pdf', 'list', 'End-Semester Exam Syllabus']
+  ];
+  const toolbarSearchBar = heroRight && $('.search-bar', heroRight);
+  if (heroRight) pdfToolbarLinks.forEach(([label, href, glyph, description]) => {
+    const link = document.createElement('a');
+    link.className = 'pdf-toolbar-link';
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.title = description;
+    link.setAttribute('aria-label', `${description} PDF`);
+    link.innerHTML = `${icon(glyph)}<span>${label}</span>`;
+    heroRight.insertBefore(link, toolbarSearchBar || null);
+  });
 
   const sections = $$('.main .section');
   const lectures = sections.filter(s => /^lec\d+$/.test(s.id));
@@ -727,7 +752,7 @@
       openSection(id, true);
     });
   });
-  $$('.nav-more-panel .nav-pill', firstNav).forEach(link => link.addEventListener('click', event => {
+  $$('.nav-more-panel .nav-pill[data-topic-id]', firstNav).forEach(link => link.addEventListener('click', event => {
     event.preventDefault();
     firstNav.querySelector('.nav-more').open = false;
     openSection(link.dataset.topicId, true);
@@ -791,7 +816,7 @@
   $('[data-map-expand]',topicMap).onclick=()=>$$('.tm-topic:not([hidden])',mapList).forEach(d=>d.open=true);
   $('[data-map-collapse]',topicMap).onclick=()=>$$('.tm-topic',mapList).forEach(d=>d.open=false);
   if (heroRight) heroRight.insertBefore(mapButton, hubButton);
-  mapButton.onclick = () => { main.hidden=true; practice.hidden=true; topicMap.hidden=false; hubButton.hidden=false; backButton.hidden=false; scrollTo(0,0); };
+  mapButton.onclick = () => { main.hidden=true; practice.hidden=true; topicMap.hidden=false; hubButton.hidden=false; backButton.hidden=false; if (score) score.hidden=true; if (oldReset) oldReset.hidden=true; scrollTo(0,0); };
   backButton.addEventListener('click', () => { topicMap.hidden=true; main.hidden=false; });
 
   function openSection(id, updateHash = false, target = null) {
@@ -804,6 +829,8 @@
     window.lastNoteSection = section.id;
     practice.hidden = true;
     main.hidden = false;
+    if (score) score.hidden = true;
+    if (oldReset) oldReset.hidden = true;
     hubButton.hidden = false;
     backButton.hidden = true;
     notesSections.forEach(item => {
@@ -836,6 +863,8 @@
     window.lastNoteSection ||= 'lec1';
     main.hidden = true;
     practice.hidden = false;
+    if (score) score.hidden = false;
+    if (oldReset) oldReset.hidden = false;
     hubButton.hidden = true;
     backButton.hidden = false;
     setPracticeMode(mode);
