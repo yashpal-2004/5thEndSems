@@ -121,6 +121,7 @@
       unit.className = 'nav-unit';
       unit.dataset.unit = String(unitIndex + 1);
       unit.setAttribute('role', 'group');
+      unit.tabIndex = 0;
       unit.setAttribute('aria-label', `Unit ${unitIndex + 1}, Lectures ${firstLecture} to ${lastLecture}`);
       const lectureList = document.createElement('div');
       lectureList.className = 'nav-unit-lectures';
@@ -132,13 +133,12 @@
         unit.dataset.lectureIds = [...lectureList.querySelectorAll('[data-topic-id]')].map(link => link.dataset.topicId).join(' ');
         const label = document.createElement('div');
         label.className = 'nav-unit-label';
-        label.textContent = `UNIT ${unitIndex + 1} · LECTURES ${firstLecture}–${lastLecture}`;
+        label.innerHTML = `<span class="nav-unit-full">UNIT ${unitIndex + 1} · LECTURES ${firstLecture}–${lastLecture}</span><span class="nav-unit-short">UNIT ${unitIndex + 1}</span>`;
         const doneMark = document.createElement('span');
         doneMark.className = 'nav-unit-done-mark';
         doneMark.hidden = true;
-        doneMark.setAttribute('role', 'img');
-        doneMark.setAttribute('aria-label', `Unit ${unitIndex + 1} complete`);
-        doneMark.appendChild(document.createTextNode('✓'));
+        doneMark.setAttribute('aria-hidden', 'true');
+        doneMark.innerHTML = icon('check');
         label.appendChild(doneMark);
         unit.append(label, lectureList);
         unitGrid.appendChild(unit);
@@ -148,18 +148,23 @@
   }
 
   const pdfToolbarLinks = [
-    ['Notes PDF', 'CN-D%20Doodle%20Notes.pdf', 'book', 'CN-D Doodle Notes'],
-    ['Sample Paper', 'https://nst5.vercel.app/CN/Sample%20practice%20paper.pdf', 'clipboard', 'Sample Practice Paper'],
-    ['Syllabus', 'https://nst5.vercel.app/CN/CN%20-%20End-Semester%20Exam%20Syllabus.pdf', 'list', 'End-Semester Exam Syllabus']
+    ['Notes PDF', 'CN-D%20Doodle%20Notes.pdf', 'book', 'CN-D Doodle Notes', '112px'],
+    ['Sample Paper', 'https://nst5.vercel.app/CN/Sample%20practice%20paper.pdf', 'clipboard', 'Sample Practice Paper', '132px'],
+    ['Syllabus', 'https://nst5.vercel.app/CN/CN%20-%20End-Semester%20Exam%20Syllabus.pdf', 'list', 'End-Semester Exam Syllabus', '108px']
   ];
   const toolbarSearchBar = heroRight && $('.search-bar', heroRight);
-  if (heroRight) pdfToolbarLinks.forEach(([label, href, glyph, description]) => {
+  if (toolbarSearchBar) {
+    toolbarSearchBar.classList.add('search-expand-pill');
+    toolbarSearchBar.style.setProperty('--search-expanded-width', '230px');
+  }
+  if (heroRight) pdfToolbarLinks.forEach(([label, href, glyph, description, expandedWidth]) => {
     const link = document.createElement('a');
-    link.className = 'pdf-toolbar-link';
+    link.className = 'pdf-toolbar-link expand-pill';
     link.href = href;
     link.target = '_blank';
     link.rel = 'noopener';
     link.title = description;
+    link.style.setProperty('--pill-expanded-width', expandedWidth);
     link.setAttribute('aria-label', `${description} PDF`);
     link.innerHTML = `${icon(glyph)}<span>${label}</span>`;
     heroRight.insertBefore(link, toolbarSearchBar || null);
@@ -781,12 +786,14 @@
   backButton.onclick = () => openSection(window.lastNoteSection || 'lec1', true);
   const hubButton = document.createElement('button');
   hubButton.type = 'button';
-  hubButton.className = 'practice-hub-button';
+  hubButton.className = 'practice-hub-button expand-pill';
+  hubButton.style.setProperty('--pill-expanded-width', '132px');
   hubButton.innerHTML = `${icon('hub')}<span>Practice Hub</span>`;
   hubButton.onclick = () => openPractice('quizzes', true);
   if (heroRight) heroRight.insertBefore(hubButton, oldReset || null), heroRight.appendChild(backButton);
   const mapButton = document.createElement('button');
-  mapButton.type = 'button'; mapButton.className = 'practice-hub-button';
+  mapButton.type = 'button'; mapButton.className = 'practice-hub-button expand-pill';
+  mapButton.style.setProperty('--pill-expanded-width', '112px');
   mapButton.innerHTML = `${icon('book')}<span>Topic Map</span>`;
   const topicMap = document.createElement('main'); topicMap.className = 'main cn-topic-map'; topicMap.hidden = true;
   topicMap.innerHTML = '<div class="tm-head"><h2>Topic Map</h2><span class="tm-sub">All 24 lectures grouped by course unit.</span></div><div class="tm-tools"><input type="search" class="cn-map-search" placeholder="Filter lectures or concepts" aria-label="Filter topic map"><button class="btn" type="button" data-map-expand>Expand all</button><button class="btn" type="button" data-map-collapse>Collapse all</button></div><div class="cn-map-list"></div><p class="tm-empty cn-map-empty" hidden>No matching lectures.</p>';
