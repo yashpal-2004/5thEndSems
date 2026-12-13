@@ -945,6 +945,21 @@
   dropdown.setAttribute('role', 'listbox');
   dropdown.hidden = true;
   searchBar?.appendChild(dropdown);
+  const placeSearchDropdown = () => {
+    if (dropdown.hidden || !searchBar) return;
+    const anchor = searchBar.getBoundingClientRect();
+    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+    const viewportHeight = document.documentElement.clientHeight || window.innerHeight;
+    const panelWidth = Math.min(420, viewportWidth - 20);
+    const left = Math.max(10, Math.min(anchor.left, viewportWidth - panelWidth - 10));
+    const spaceBelow = Math.max(100, viewportHeight - anchor.bottom - 10);
+    dropdown.style.left = `${left}px`;
+    dropdown.style.top = `${anchor.bottom + 6}px`;
+    dropdown.style.width = `${panelWidth}px`;
+    dropdown.style.maxHeight = `${Math.min(520, viewportHeight * .65, spaceBelow)}px`;
+  };
+  window.addEventListener('resize', placeSearchDropdown);
+  window.addEventListener('scroll', placeSearchDropdown, true);
   const searchIndex = [];
   const addSearchEntry = entry => {
     const text = (entry.node?.innerText || entry.node?.textContent || '').replace(/\s+/g, ' ').trim();
@@ -987,7 +1002,7 @@
     dropdown.replaceChildren();
     if (!query) { dropdown.hidden = true; if (searchCount) searchCount.textContent = ''; return; }
     if (!searchResults.length) {
-      const empty = document.createElement('div'); empty.className = 'search-empty'; empty.textContent = 'No results'; dropdown.appendChild(empty); dropdown.hidden = false; if (searchCount) searchCount.textContent = 'No results'; return;
+      const empty = document.createElement('div'); empty.className = 'search-empty'; empty.textContent = 'No results'; dropdown.appendChild(empty); dropdown.hidden = false; placeSearchDropdown(); if (searchCount) searchCount.textContent = 'No results'; return;
     }
     searchResults.forEach((entry, index) => {
       const button = document.createElement('button');
@@ -1002,6 +1017,7 @@
       dropdown.appendChild(button);
     });
     dropdown.hidden = false;
+    placeSearchDropdown();
     if (searchCount) searchCount.textContent = `${searchResults.length} results`;
   };
   const runSearch = () => {
