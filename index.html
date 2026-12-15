@@ -321,8 +321,14 @@
     }
 
     .subject-group[data-subject="cn"] .resource-list,
+    .subject-group[data-subject="deep-learning"] .resource-list,
     .subject-group[data-subject="tools"] .resource-list {
       grid-template-columns: 1fr;
+    }
+    .subject-group[data-subject="deep-learning"] .resource-list {
+      overflow-y: auto;
+      align-content: start;
+      scrollbar-width: thin;
     }
 
     .resource-wrap {
@@ -550,6 +556,7 @@
     const studySpaces = [
       { title: 'Deep Learning Midsem (C1)', description: 'Exam-oriented Hinglish notes, formulas and MCQ practice for Lectures 9–14.', folder: 'dl-c1-midsem', label: 'DEEP LEARNING', icon: 'neural', detail: '6 lectures · 48 MCQs', progress: { key: 'dl-c1-midsem-notes-done', ids: ['unit-1','unit-2','unit-3','unit-4','unit-5','unit-6'] } },
       { title: 'Deep Learning Contest 2', description: 'Theory, numericals and MCQ practice across seven deep learning units.', folder: 'deep-learning-contest-2', label: 'DEEP LEARNING', icon: 'neural', detail: '7 units · 140 MCQs · 11 numericals', progress: { key: 'dl-contest-2-notes-done', ids: ['unit-1','unit-2','unit-3','unit-4','unit-5','unit-6','unit-7'] } },
+      { title: 'Deep Learning EndSem', description: 'Lecture-wise Deep Learning notes, quizzes, numericals, mock exams and calculators.', folder: 'dl-endsem', label: 'DEEP LEARNING', icon: 'neural', detail: '23 lectures · Practice Hub', progress: { key: 'dl-done-', prefix: true, ids: ['perceptron','activations','loss','backprop','gd','optim','biasvar','reg','init','cnn','arch','resnet','transfer','rnn','gated','textrep','embed','seq2seq','attn','tx2','vit','ae','vae'] } },
       { title: 'MCA EndSem', description: 'A complete revision hub for digital logic, computer architecture and MIPS.', folder: 'mca-endsem', label: 'Modern Computer Architecture', icon: 'computer', detail: '18 lectures', progress: { key: 'mca_endsem_completed_lectures', ids: ['boolean','simplification','kmap','demorgan','muxdemux','adders','numsys','seqbasics','registers','shiftregs','regfile','fsm','memory','architecture','riscmips','mipsprog','parallelism','realchips'] } },
       { title: 'MCA Contest 2', description: 'A beginner-friendly revision guide for Computer Architecture Contest 2.', folder: 'mca-contest-2', label: 'Modern COMPUTER ARCHITECTURE', icon: 'computer', detail: '9 topics · 35 MCQs', progress: { key: 'mca-contest-2-topics-done', ids: ['pipe','data','branch','perf','wall','cache','policy','vm','mesi'] } },
       { title: 'CN EndSem', description: 'Computer Networks notes and exam revision in one place.', folder: 'cn-endsem', label: 'COMPUTER NETWORKS', icon: 'network', detail: '24 lectures', progress: { key: 'cn_endsem_completed_topics', ids: ['lec1','lec2','lec3','lec4','lec5','lec6','lec7','lec8','lec9','lec10','lec11','lec12','lec13','lec14','lec15','lec16','lec17','lec18','lec19','lec20','lec21','lec22','lec23','lec24'] } },
@@ -621,7 +628,7 @@
     container.addEventListener('click', event => { const button=event.target.closest('.archive-space'); if(!button)return; event.preventDefault();event.stopPropagation();const states=readArchived();const id=button.dataset.space;if(states[id])delete states[id];else states[id]=true;localStorage.setItem(archiveKey,JSON.stringify(states));renderDashboardGroups(); });
     document.querySelector('.archive-toggle').addEventListener('click', event => { showArchivedSpaces=!showArchivedSpaces;event.currentTarget.textContent=showArchivedSpaces?'Hide archived':'Show archived';renderDashboardGroups(); });
     const dashboardStorageKeys = new Set(['exam-tracker-archived-spaces','dl-c1-midsem-notes-done','dl-contest-2-notes-done','mca_endsem_completed_lectures','mca-contest-2-topics-done',cnProgressKey,legacyCnProgressKey,'dl-exam-lectures-done','aml-derivations-completion-v1','sbg_endsem_completed_lectures','sbg-done']);
-    window.addEventListener('storage', event => { if (!event.key || dashboardStorageKeys.has(event.key) || event.key.startsWith('aml-done-')) renderDashboardGroups(); });
+    window.addEventListener('storage', event => { if (!event.key || dashboardStorageKeys.has(event.key) || event.key.startsWith('aml-done-') || event.key.startsWith('dl-done-')) renderDashboardGroups(); });
     const refreshDashboardProgress = () => { if (document.visibilityState !== 'hidden') renderDashboardGroups(); };
     window.addEventListener('pageshow', refreshDashboardProgress);
     window.addEventListener('focus', refreshDashboardProgress);
