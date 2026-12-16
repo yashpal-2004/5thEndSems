@@ -78,6 +78,21 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:1.4rem 0}
 #formulasheet th{white-space:normal}
 
 table{width:100%;border-collapse:collapse;font-size:.82rem}
+/* Keep the eight-column exam pattern visible without horizontal scrolling */
+.exam-pattern-wrap{overflow:visible}
+#examPatternTable{width:100%;max-width:100%;table-layout:fixed;font-size:clamp(.62rem,.78vw,.82rem)}
+#examPatternTable th,#examPatternTable td{min-width:0;padding:.45rem .5rem;overflow-wrap:anywhere;word-break:normal;white-space:normal!important}
+#examPatternTable th{line-height:1.35;vertical-align:middle}
+#examPatternTable th:nth-child(1){width:6%}
+#examPatternTable th:nth-child(2){width:16%}
+#examPatternTable th:nth-child(3){width:10%}
+#examPatternTable th:nth-child(4){width:8%}
+#examPatternTable th:nth-child(5){width:8%}
+#examPatternTable th:nth-child(6){width:9%}
+#examPatternTable th:nth-child(7){width:18%}
+#examPatternTable th:nth-child(8){width:25%}
+@media(max-width:760px){#examPatternTable{font-size:.61rem}#examPatternTable th,#examPatternTable td{padding:.35rem .28rem}}
+
 th{background:var(--bg3);padding:.55rem .8rem;text-align:left;font-family:var(--f-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);border-bottom:1px solid var(--border);white-space:nowrap}
 td{padding:.55rem .8rem;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
 tr:last-child td{border-bottom:none}
@@ -274,16 +289,16 @@ a{color:var(--purple)}.donebox{font-family:var(--f-body)}.donebox input{accent-c
 <div class="card"><div class="card-label">Coding</div><h4>No coding questions</h4><p>No programming concepts will be tested.</p></div>
 </div>
 <h3>Examination pattern</h3>
-<div class="tablewrap"><table>
-<thead><tr><th>Section</th><th>Question type</th><th>Total questions</th><th>Attempt</th><th>Marks each</th><th>Section marks</th></tr></thead>
+<div class="tablewrap exam-pattern-wrap"><table id="examPatternTable">
+<thead><tr><th>Section</th><th>Question type</th><th>Total questions</th><th>Attempt</th><th>Marks each</th><th>Section marks</th><th>Final exam weightage (out of 40)</th><th>Marks per attempted question in final</th></tr></thead>
 <tbody>
-<tr><td>A</td><td>Multiple Choice Questions</td><td>25</td><td>Any 20</td><td>2</td><td>40</td></tr>
-<tr><td>B</td><td>True / False</td><td>7</td><td>Any 5</td><td>2</td><td>10</td></tr>
-<tr><td>C</td><td>Match the Following</td><td>3</td><td>Any 2</td><td>5</td><td>10</td></tr>
-<tr><td>D</td><td>Very Short Answer</td><td>7</td><td>Any 5</td><td>3</td><td>15</td></tr>
-<tr><td>E</td><td>Numerical Problems</td><td>5</td><td>Any 3</td><td>5</td><td>15</td></tr>
-<tr><td>F</td><td>Derivations</td><td>3</td><td>Any 2</td><td>5</td><td>10</td></tr>
-<tr><th colspan="2">TOTAL</th><th>50</th><th>37</th><th>—</th><th>100</th></tr>
+<tr><td>A</td><td>Multiple Choice Questions</td><td>25</td><td>Any 20</td><td>2</td><td>40</td><td>16</td><td>0.8</td></tr>
+<tr><td>B</td><td>True / False</td><td>7</td><td>Any 5</td><td>2</td><td>10</td><td>4</td><td>0.8</td></tr>
+<tr><td>C</td><td>Match the Following</td><td>3</td><td>Any 2</td><td>5</td><td>10</td><td>4</td><td>2</td></tr>
+<tr><td>D</td><td>Very Short Answer</td><td>7</td><td>Any 5</td><td>3</td><td>15</td><td>6</td><td>1.2</td></tr>
+<tr><td>E</td><td>Numerical Problems</td><td>5</td><td>Any 3</td><td>5</td><td>15</td><td>6</td><td>2</td></tr>
+<tr><td>F</td><td>Derivations</td><td>3</td><td>Any 2</td><td>5</td><td>10</td><td>4</td><td>2</td></tr>
+<tr><th colspan="2">TOTAL</th><th>50</th><th>37</th><th>—</th><th>100</th><th>40</th><th>—</th></tr>
 </tbody></table></div>
 <h3>Important examination instructions</h3>
 <ol>
