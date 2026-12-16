@@ -1844,7 +1844,7 @@ p = np.<span class="fn">array</span>([<span class="num">0.9</span>, <span class=
 </ol>
 <div class="callout callout-tip">This has exactly the same form as the linear regression gradient: <strong>(prediction − truth) × input</strong>. Only the prediction changes: \(\hat{p}_i=\sigma(\mathbf{x}_i^{\mathsf T}\beta)\) instead of \(\mathbf{x}_i^{\mathsf T}\beta\).</div>
 <h3>Vectorised update</h3>
-<div class="formula">\[\[\nabla_{\beta}J(\beta)=\frac{1}{n}X^{\mathsf T}(\hat{p}-y)\]\]</div><div>\[\beta\leftarrow\beta-\alpha\nabla_{\beta}J(\beta)\]</div></div>
+<div class="formula">\[\nabla_{\beta}J(\beta)=\frac{1}{n}X^{\mathsf T}(\hat{p}-y)\]</div><div class="formula">\[\beta\leftarrow\beta-\alpha\nabla_{\beta}J(\beta)\]</div></div>
 <div class="tablewrap"><table>
 <thead><tr><th>Symbol</th><th>Shape</th><th>Meaning</th></tr></thead>
 <tbody>
