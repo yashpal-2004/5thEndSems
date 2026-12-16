@@ -333,12 +333,14 @@
 
     .resource-wrap {
       position: relative;
+      display: flex;
+      flex-direction: column;
       min-width: 0;
       min-height: 0;
     }
-    .archive-space { align-self:flex-end; margin:0 12px 12px; border:1px solid var(--line); border-radius:999px; padding:6px 11px; color:var(--ink); background:#f4eee4; font:inherit; font-size:11px; cursor:pointer; }
+    .archive-space { align-self:flex-start; flex:none; margin:4px 12px 0; border:1px solid var(--line); border-radius:999px; padding:6px 11px; color:var(--ink); background:#f4eee4; font:inherit; font-size:11px; cursor:pointer; }
     .archive-space:hover { background:#e9dcc9; }
-    .resource-wrap .resource-entry { height:auto; min-height:210px; }
+    .resource-wrap .resource-entry { flex:1 1 auto; height:auto; min-height:0; }
     .resource-wrap.is-archived { display:none; }
     .resource-wrap.show-archived { display:flex; flex-direction:column; }
     .archive-toggle { border:1px solid var(--line); border-radius:999px; background:#f4eee4; color:var(--ink); padding:7px 12px; font:inherit; font-size:12px; cursor:pointer; }
