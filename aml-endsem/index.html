@@ -1881,7 +1881,7 @@ p = np.<span class="fn">array</span>([<span class="num">0.9</span>, <span class=
 <tr><td>sklearn</td><td><code>OneVsRestClassifier(LogisticRegression())</code></td><td><code>LogisticRegression(multi_class="multinomial")</code></td></tr>
 </tbody>
 </table></div>
-<div class="formula">\[\[p_k=\operatorname{softmax}(z)_k=\frac{e^{z_k}}{\sum_{j=1}^{K}e^{z_j}}\qquad L=-\sum_{k=1}^{K}y_k\ln p_k=-\ln p_{\text{true cl\\text{as}s}}\]\]</div>
+<div class="formula">\[p_k=\operatorname{softmax}(z)_k=\frac{e^{z_k}}{\sum_{j=1}^{K}e^{z_j}}\qquad L=-\sum_{k=1}^{K}y_k\ln p_k=-\ln p_{\text{true class}}\]</div>
 <p>With one-hot labels only the true-class term survives, so the loss is simply \(-\ln(p_{\text{true class}})\). Softmax outputs are positive and sum to \(1\); it reduces to the sigmoid when \(K=2\).</p>
 </div>
 
