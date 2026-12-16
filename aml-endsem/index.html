@@ -146,6 +146,13 @@ pre.code{background:var(--code-bg);border:1px solid var(--border);border-radius:
 
 .mermaid-wrap{background:var(--code-bg);border:1px solid var(--border);border-radius:2px;padding:1.2rem;margin:.8rem 0;overflow-x:auto;text-align:center}
 .mermaid{display:inline-block}
+/* Make the Time Series workflow readable at dashboard scale */
+#ts .mermaid-wrap{padding:1rem;background:var(--bg2);overflow:visible}
+#ts .mermaid{display:block;width:100%;max-width:100%;font-size:1.3rem}
+#ts .mermaid svg{display:block;width:100%!important;height:auto!important;max-width:100%;margin:0 auto}
+#ts .mermaid .nodeLabel,#ts .mermaid .edgeLabel{font-size:18px!important}
+#ts .mermaid .label foreignObject{overflow:visible}
+@media(max-width:700px){#ts .mermaid-wrap{overflow-x:auto}#ts .mermaid{min-width:760px}}
 .footer{text-align:center;padding:2rem 1rem;color:var(--text3);font-family:var(--f-mono);font-size:.72rem;border-top:1px solid var(--border);margin-top:2rem}
 @media (max-width:768px){.cards{grid-template-columns:1fr}.search-bar input{width:110px}.hero-title{font-size:1.15rem}html{scroll-padding-top:11rem}.tab-bar{top:calc(env(safe-area-inset-top,0px) + 6.8rem)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -1584,14 +1591,14 @@ ridge01 = <span class="cl">Ridge</span>(alpha=<span class="num">0.1</span>).<spa
 <h3>The full forecasting workflow</h3>
 <div class="mermaid-wrap"><div class="mermaid">
 flowchart LR
-A["Time series"] --&gt; B["Chronological split"]
-B --&gt; C["Decompose: trend / season / noise"]
-C --&gt; D{"Stationary?"}
-D -- no --&gt; E["Difference"]
-E --&gt; D
-D -- yes --&gt; F["ACF / PACF"]
-F --&gt; G["Fit AR(p) / MA(q)"]
-G --&gt; H["Forecast + check residuals"]
+A["Time series"] --> B["Chronological split"]
+B --> C["Decompose: trend / season / noise"]
+C --> D{"Stationary?"}
+D -- no --> E["Difference"]
+E --> D
+D -- yes --> F["ACF / PACF"]
+F --> G["Fit AR(p) / MA(q)"]
+G --> H["Forecast + check residuals"]
     </div></div>
 <ol>
 <li>Split <strong>chronologically</strong> (train = earlier part, test = later part).</li>
