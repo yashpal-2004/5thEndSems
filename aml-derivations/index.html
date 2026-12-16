@@ -68,6 +68,33 @@
 
 
 .top .search-control:hover input,.top .search-control:focus-within input{padding-left:27px}
+
+/* Compact AML-EndSem spacing */
+.wrap{width:100%;max-width:none;margin:0;padding:4px 14px 32px}
+.top{gap:8px 14px;margin:0;padding:4px 0 6px;min-height:40px}
+.title{display:flex;align-items:center;gap:10px;min-width:0}
+.title h1{font-size:20px;line-height:1.15;white-space:nowrap}
+.global-progress{display:inline-flex;align-items:center;margin:0;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:11px;white-space:nowrap}
+.top .tools{flex:1 1 360px;min-width:240px;gap:5px}
+.top .search-control,.top .search-control:hover,.top .search-control:focus-within{height:34px}
+.top .tools button{min-height:32px;padding:4px 10px;font-size:12px}
+.home{padding:6px 12px;font-size:13px}
+.nav-shell{margin:0 0 10px;padding:0 0 7px}
+.nav-shell .nav{gap:2px 9px;padding:5px 0 6px}
+.unit-row{gap:3px;min-height:0;padding:2px 4px}
+.unit-label{flex-basis:195px;gap:4px;padding:2px 4px;font-size:11px}
+.unit-count{padding:1px 6px;font-size:9px}
+.unit-check{width:14px;height:14px;font-size:10px}
+.unit-lectures{gap:3px}
+.nav button{padding:3px 7px;font-size:11px}
+.meta{margin:0 0 7px}
+.meta h2{font-size:19px}
+.meta span{font-size:11px}
+.derivation-filter{gap:2px;margin-bottom:8px;padding:3px 5px;border-radius:14px}
+.filter-tab{padding:4px 8px;font-size:11px}
+@media(max-width:760px){.wrap{padding:4px 10px 24px}.top{gap:6px}.top .tools{flex-basis:100%}.title{flex-wrap:wrap}.title h1{font-size:18px}}
+@media(max-width:600px){.unit-row{padding:2px}.unit-label{flex-basis:100%}.filter-tab{font-size:10px}}
+
 </style>
 <script>window.MathJax={tex:{macros:{f:['{\\tfrac{#1}{#2}}',2]},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false},startup:{typeset:false}};</script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script></head>
 <body><div class="wrap"><header class="top"><div class="title"><h1>AML Derivations</h1><span class="global-progress" id="overall-progress" aria-live="polite"></span></div><div class="tools" role="search"><label class="search-control"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Search derivations in selected lecture" aria-label="Search derivations"></label><button id="expand" type="button">Expand all</button><button id="collapse" type="button">Collapse all</button></div><a class="home" href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg>Home</a></header><div class="nav-shell"><nav class="nav" id="nav" aria-label="Lectures grouped by unit"></nav></div><main><div class="meta"><h2 id="heading"></h2><span id="total"></span></div><div id="content"></div></main></div>
